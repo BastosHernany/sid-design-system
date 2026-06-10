@@ -1,0 +1,151 @@
+<mat-card class="cardWithShadow" [ngClass]="{ 'fullscreen-grid': isFullScreen() }">
+  <mat-card-content class="p-0!">
+
+    <!-- Cabeçalho Consolidado -->
+    <div class="flex flex-wrap items-center justify-between p-6 gap-4 border-b border-border bg-light-secondary/5">
+      <div class="flex flex-wrap gap-3">
+
+        <!-- Total -->
+        <div
+          class="flex items-center gap-2 px-3 h-8 rounded-full border border-primary/20 bg-light-primary/60 backdrop-blur-sm cursor-pointer transition-all hover:border-primary/40 hover:bg-light-primary whitespace-nowrap"
+          [ngClass]="{ 'bg-primary text-white border-primary': activeTab() === 'All' }"
+          (click)="handleTabClick('All')">
+          <span class="text-[10px] uppercase font-semibold opacity-70">Total</span>
+          <span class="text-sm font-bold">{{ allItems().length }}</span>
+        </div>
+
+      </div>
+
+      <!-- Barra de Ferramentas / Ações -->
+      <div class="flex items-center gap-2">
+        <!-- Campo de Busca -->
+        <mat-form-field appearance="outline" class="hide-hint rounded-field w-full md:w-64 me-2">
+          <mat-label>Filtre por...</mat-label>
+          <input matInput (keyup)="filter($any($event.target).value)" placeholder="Filtre por...">
+          <mat-icon matSuffix class="text-muted"><i-tabler name="search" class="size-5"></i-tabler></mat-icon>
+        </mat-form-field>
+
+        <app-button-group
+          (onInsert)="onInsert($event)"
+          (onUpdate)="onUpdate($event)"
+          (onDelete)="onDelete($event)"
+          (onInactive)="onInactive($event)"
+          (onActive)="onActive($event)"
+          [isFormValid]="isFormValid && isUOSelected"
+          [actions]="{
+                  insert: { show: true, route: ['/apps/register/add-register'] },
+                  delete: { show: true },
+                  save: { disabled: true }
+                }"
+        />
+      </div>
+    </div>
+
+    <!-- Tabela -->
+    <div class="relative overflow-auto p-2 pt-0">
+      <table mat-table [dataSource]="itemList" matSort
+             class="stats-wrapper min-w-full [&_th]:py-2 [&_td]:py-2 [&_th]:px-3 [&_td]:px-3">
+
+        <ng-container matColumnDef="chk">
+          <th mat-header-cell *matHeaderCellDef class="w-12 text-center">
+            <mat-checkbox
+              [checked]="allComplete()"
+              [indeterminate]="someComplete()"
+              (change)="setAll($event.checked)"
+              color="primary">
+            </mat-checkbox>
+          </th>
+          <td mat-cell *matCellDef="let element" class="w-12 text-center">
+            <mat-checkbox
+              [(ngModel)]="element.completed"
+              (ngModelChange)="updateAllComplete()"
+              color="primary">
+            </mat-checkbox>
+          </td>
+        </ng-container>
+
+        <ng-container matColumnDef="attribute1String">
+          <th mat-header-cell *matHeaderCellDef mat-sort-header
+              class="font-bold text-xs uppercase text-muted tracking-wider">
+            Atributo 1
+          </th>
+          <td mat-cell *matCellDef="let element" class="text-sm font-medium">
+            <span class="bg-light-secondary px-2 py-0.5 rounded text-secondary border border-secondary/10">
+              {{ element.attribute1String }}
+            </span>
+          </td>
+        </ng-container>
+
+        <ng-container matColumnDef="attribute2String">
+          <th mat-header-cell *matHeaderCellDef mat-sort-header
+              class="font-bold text-xs uppercase text-muted tracking-wider">
+            Atributo 2
+          </th>
+          <td mat-cell *matCellDef="let element">
+            <div class="flex flex-col leading-tight">
+              <span class="text-sm text-secondary">{{ element.attribute2String }}</span>
+            </div>
+          </td>
+        </ng-container>
+
+        <ng-container matColumnDef="attribute3Number">
+          <th mat-header-cell *matHeaderCellDef mat-sort-header
+              class="font-bold text-xs uppercase text-muted tracking-wider">
+            Atributo 3
+          </th>
+          <td mat-cell *matCellDef="let element" class="text-sm text-secondary">
+            {{ element.attribute3Number }}
+          </td>
+        </ng-container>
+
+        <ng-container matColumnDef="action">
+          <th mat-header-cell *matHeaderCellDef
+              class="font-bold text-xs uppercase text-muted tracking-wider w-32 border-s border-border">
+            Ações
+          </th>
+          <td mat-cell *matCellDef="let element">
+            <div class="flex gap-1">
+              <a mat-icon-button color="primary"
+                 [routerLink]="['/apps/register/edit-register', element.id]"
+                 matTooltip="Editar">
+                <i-tabler name="pencil" class="size-4"></i-tabler>
+              </a>
+              <a mat-icon-button color="accent"
+                 [routerLink]="['/apps/register/view-register', element.id]"
+                 matTooltip="Visualizar">
+                <i-tabler name="eye" class="size-4"></i-tabler>
+              </a>
+              <button mat-icon-button color="warn"
+                      (click)="deleteCrudContainer(element.id)"
+                      matTooltip="Excluir">
+                <i-tabler name="trash" class="size-4"></i-tabler>
+              </button>
+            </div>
+          </td>
+        </ng-container>
+
+        <!-- HEADER -->
+        <tr mat-header-row *matHeaderRowDef="displayedColumns"
+            class="h-10 bg-zinc-100 border-b border-border">
+        </tr>
+
+        <!-- ROWS -->
+        <tr mat-row *matRowDef="let row; columns: displayedColumns"
+            class="h-11 hover:bg-light-secondary/5 transition-colors">
+        </tr>
+      </table>
+
+      <div class="border-t border-border mt-3">
+        <mat-paginator
+          [length]="itemList.data.length"
+          [pageSize]="8"
+          [pageSizeOptions]="[5, 8, 10, 20, 50]"
+          aria-label="Paginação da lista"
+          showFirstLastButtons
+          class="!bg-transparent">
+        </mat-paginator>
+      </div>
+    </div>
+    <!-- Tabela End -->
+  </mat-card-content>
+</mat-card>

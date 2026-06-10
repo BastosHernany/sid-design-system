@@ -1,0 +1,89 @@
+
+<!-- Header -->
+<div class="flex items-center justify-end p-2">
+  <!-- Mark as ... button -->
+  <div class="flex items-center">
+    @if (config.insert.show) {
+      <a mat-icon-button  [disabled]="isFormValid"
+         [routerLink]="config.insert.route" (click)="onUpdate.emit()"  matTooltip="Adicionar">
+        <mat-icon [svgIcon]="'mat_outline:add'" class="text-zinc-900 icon-size-7"></mat-icon>
+      </a>
+    }
+    @if (config.save.show) {
+      <a mat-icon-button matTooltip="Gravar">
+        <mat-icon [svgIcon]="'mat_outline:save'" class="text-zinc-800 icon-size-7"></mat-icon>
+      </a>
+    }
+
+    @if (config.edit.show) {
+      <a mat-icon-button [routerLink]="config.edit.route" (click)="onEdit.emit()"  matTooltip="Editar">
+        <mat-icon [svgIcon]="'mat_outline:edit'" class="text-zinc-800 icon-size-7"></mat-icon>
+      </a>
+    }
+
+    @if (config.goBack.show) {
+      <a mat-icon-button [routerLink]="config.goBack.route" (click)="onGoBack.emit()"  matTooltip="Voltar">
+        <mat-icon [svgIcon]="'heroicons_outline:arrow-uturn-left'" class="text-zinc-800 icon-size-7"></mat-icon>
+      </a>
+    }
+
+    <!-- More menu -->
+    <button mat-icon-button [matMenuTriggerFor]="moreMenu">
+      <mat-icon
+        [svgIcon]="'heroicons_outline:ellipsis-vertical'"
+      ></mat-icon>
+    </button>
+    <!-- Close button -->
+
+    <mat-menu #moreMenu="matMenu">
+      @if (config.active.show) {
+        <button  mat-menu-item (click)="onActive.emit()">
+          <mat-icon
+            [svgIcon]="'heroicons_outline:eye'" class="text-green-600 icon-size-6">
+          </mat-icon>
+          <span>Ativar</span>
+        </button>
+      }
+      @if (config.inactive.show) {
+        <button mat-menu-item (click)="onInactive.emit()">
+          <mat-icon
+            [svgIcon]="'heroicons_outline:eye-slash'" class="text-yellow-600 icon-size-6">
+          </mat-icon>
+          <span>Inativar</span>
+        </button>
+      }
+      @if (config.delete.show) {
+        <button  mat-menu-item (click)="onDelete.emit()">
+          <mat-icon
+            [svgIcon]="'mat_outline:delete'" class="text-red-600 icon-size-6">
+          </mat-icon>
+          <span>Excluir</span>
+        </button>
+      }
+      @if (config.pdfExport.show) {
+        <button mat-menu-item (click)="onInactive.emit()">
+          <mat-icon
+            [svgIcon]="'mat_outline:picture_as_pdf'" class="text-yellow-600 icon-size-6">
+          </mat-icon>
+          <span>Exportar para PDF</span>
+        </button>
+      }
+      @if (config.excelExport.show) {
+        <button  mat-menu-item (click)="onDelete.emit()">
+          <mat-icon
+            [svgIcon]="'heroicons_outline:table-cells'" class="text-red-600 icon-size-6">
+          </mat-icon>
+          <span>Exportar para Excel</span>
+        </button>
+      }
+      @if (config.expand.show) {
+        <button mat-menu-item (click)="onDelete.emit()">
+          <mat-icon
+            [svgIcon]="'mat_outline:fullscreen'" class="text-red-600 icon-size-6">
+          </mat-icon>
+          <span>Expandir tela</span>
+        </button>
+      }
+    </mat-menu>
+  </div>
+</div>

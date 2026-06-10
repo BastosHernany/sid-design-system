@@ -1,0 +1,25 @@
+@if(pageInfo?.['title'] != 'Modern' && pageInfo?.['title'] != 'eCommerce' && pageInfo?.['title'] != 'Music' &&
+pageInfo?.['title'] != 'General'){
+<div class="bg-gray-50 py-1 px-4 overflow-hidden">
+  <div class="grid grid-cols-12">
+    <div class="col-span-12 sm:col-span-8">
+      <div class="flex items-center overflow-hidden">
+        <ul class="breadcrumb">
+          @for (url of pageInfo?.['urls']; track url.url;let index = $index,last
+          = $last ) { @if(!last){
+
+          <li class="breadcrumb-item" [routerLink]="url.url">
+            <a [routerLink]="url.url">{{ url.title }}</a>
+          </li>
+          }@else {
+          <li class="breadcrumb-item">
+            <i-tabler name="chevron-right" class="size-6!"></i-tabler>
+          </li>
+          <li class="breadcrumb-item active text-sm">{{ url.title }}</li>
+          } }
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>
+}

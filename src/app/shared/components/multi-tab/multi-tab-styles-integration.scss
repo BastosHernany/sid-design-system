@@ -1,0 +1,21 @@
+// Estilos de integração para o multi-tab container no layout
+// Adicione este arquivo ao styles.scss principal ou importe diretamente
+
+.pageWrapper {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+
+  app-multi-tab-container {
+    display: block;
+    flex: 1;
+    height: 100%;
+  }
+}
+
+// Garante que o container de tabs ocupe toda a altura disponível
+app-multi-tab-container {
+  .multi-tab-container {
+    height: 100%;
+  }
+}

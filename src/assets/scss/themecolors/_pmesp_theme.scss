@@ -1,0 +1,93 @@
+html.pmesp_theme {
+  // Cores principais baseadas no site da PM-SP
+  --mat-sys-primary: rgb(196, 30, 58);              // Vermelho institucional
+  --mat-sys-primary-fixed-dim: rgba(196, 30, 58, 0.15);
+  --mat-sys-secondary: rgb(74, 74, 74);             // Cinza escuro
+  --mat-sys-secondary-fixed-dim: rgba(74, 74, 74, 0.15);
+  --mat-sys-tertiary: rgb(74, 74, 74);
+
+  // Aplicar diretamente no header
+  .topbar {
+    background-color: rgb(58, 58, 58) !important;
+    color: rgb(255, 255, 255) !important;
+
+    // Ícones e botões no header
+    .mat-mdc-icon-button,
+    .mdc-button {
+      color: rgba(255, 255, 255, 0.87) !important;
+    }
+
+    // Links e textos
+    a, button {
+      color: rgba(255, 255, 255, 0.87);
+    }
+  }
+
+  // Menu horizontal (sidebar)
+  .horizontal-sidebar {
+    background-color: rgb(58, 58, 58) !important;
+    color: rgba(255, 255, 255, 0.87);
+
+    .horizontal-navbar {
+      .parentBox {
+
+        // Link padrão do menu - tom de cinza claro visível
+        .menuLink {
+          color: rgba(255, 255, 255, 0.75);
+          background-color: transparent;
+          transition: all 0.2s ease-in-out;
+
+          svg {
+            color: rgba(255, 255, 255, 0.75);
+          }
+        }
+
+        // Hover - destaque sutil profissional
+        &:hover > .menuLink {
+          background-color: rgba(255, 255, 255, 0.08);
+          color: rgba(255, 255, 255, 0.95);
+
+          svg {
+            color: rgba(255, 255, 255, 0.95);
+          }
+        }
+
+        // Item ativo - APENAS quando realmente selecionado
+        .activeMenu {
+          background-color: rgb(196, 30, 58) !important;
+          color: rgb(255, 255, 255) !important;
+
+          svg {
+            color: rgb(255, 255, 255) !important;
+          }
+        }
+
+        // Hover no item ativo
+        &:hover > .activeMenu {
+          background-color: rgb(176, 10, 38) !important;
+        }
+
+        // Submenus (dropdown)
+        .childBox {
+          background-color: rgb(48, 48, 48);
+          border: 1px solid rgba(255, 255, 255, 0.1);
+
+          .ddmenu {
+            .menuLink {
+              color: rgba(255, 255, 255, 0.75);
+              font-size: 13px;
+            }
+
+            &:hover {
+              background-color: rgba(255, 255, 255, 0.08);
+
+              .menuLink {
+                color: rgba(255, 255, 255, 0.95);
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,21 @@
+<div
+    class="flex flex-col px-8 py-6 pb-4 center-screen bg-white rounded-2xl shadow-lg border border-gray-200"
+    [class.expanded]="expanded">
+    <div class="flex w-full justify-end">
+        <button mat-mini-fab aria-label="Close" (click)="onOkButtonClick()">
+            <mat-icon>close</mat-icon>
+        </button>
+    </div>
+    <div class="text-xl font-bold text-gray-800">{{ title }}</div>
+    <div class="mt-4 text-gray-600">
+        <div [innerHTML]="message"></div>
+    </div>
+    <div class="mt-4 flex justify-end">
+        <button
+            mat-button
+            color="primary"
+            (click)="expanded = !expanded">
+            {{ expanded ? 'Ver menos' : 'Ver mais' }}
+        </button>
+    </div>
+</div>

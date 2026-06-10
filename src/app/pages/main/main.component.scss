@@ -1,0 +1,14 @@
+:host {
+  display: block;
+  width: 100%;
+}
+
+// Customizações específicas da página
+.text-muted {
+  color: var(--mat-sys-on-surface-variant);
+}
+
+code {
+  font-family: 'Courier New', monospace;
+  font-size: 0.875rem;
+}

@@ -1,0 +1,105 @@
+<app-full-screen-layout>
+  <app-button-group
+    (onInsert)="onInsert($event)"
+    (onUpdate)="onUpdate($event)"
+    (onDelete)="onDelete($event)"
+    (onInactive)="onInactive($event)"
+    (onActive)="onActive($event)"
+    [isFormValid]="isFormValid && isUOSelected"
+    [actions]="{
+                  insert: { show: true, route: ['/apps/register/add-register'] },
+                  goBack: {route:['/apps/register/list']},
+                  delete: { show: true },
+                  save: { disabled: true }
+                }"
+  />
+  <form [formGroup]="addForm">
+    <mat-card>
+      <mat-card-content class="p-4">
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-3 form-compact">
+
+          <h4 class="col-span-2 font-semibold text-zinc-400 text-sm pb-1 mb-1">Dados Principais</h4>
+
+          <mat-form-field class="w-full" appearance="outline" subscriptSizing="dynamic">
+            <mat-label>attribute1String</mat-label>
+            <input matInput formControlName="attribute1String" placeholder="Ex: Valor 1">
+            <mat-error *ngIf="addForm.get('attribute1String')?.hasError('required')">Campo obrigatório</mat-error>
+          </mat-form-field>
+
+          <mat-form-field class="w-full" appearance="outline" subscriptSizing="dynamic">
+            <mat-label>attribute2String</mat-label>
+            <input matInput formControlName="attribute2String" placeholder="Ex: Valor 2">
+          </mat-form-field>
+
+          <mat-form-field class="w-full" appearance="outline" subscriptSizing="dynamic">
+            <mat-label>attribute3Number</mat-label>
+            <input matInput formControlName="attribute3Number" type="number" placeholder="Ex: 100">
+          </mat-form-field>
+
+          <mat-form-field class="w-full" appearance="outline" subscriptSizing="dynamic">
+            <mat-label>attribute4Number</mat-label>
+            <input matInput formControlName="attribute4Number" type="number" placeholder="Ex: 200">
+          </mat-form-field>
+
+          <mat-form-field class="w-full col-span-2" appearance="outline" subscriptSizing="dynamic">
+            <mat-label>attribute10String</mat-label>
+            <input matInput formControlName="attribute10String" placeholder="Ex: Texto adicional">
+          </mat-form-field>
+
+          <mat-form-field class="w-full col-span-2" appearance="outline" subscriptSizing="dynamic">
+            <mat-label>attribute11String</mat-label>
+            <input matInput formControlName="attribute11String" placeholder="Ex: Mais um texto">
+          </mat-form-field>
+
+          <h4 class="col-span-2 font-semibold text-sm text-zinc-400 pb-1 mt-3 mb-1">Contato (attribute16/17) e Endereço (attribute13Object)</h4>
+
+          <mat-form-field class="w-full" appearance="outline" subscriptSizing="dynamic">
+            <mat-label>attribute16String (Telefone)</mat-label>
+            <input matInput formControlName="attribute16String" placeholder="(11) 1234-5678" type="tel">
+          </mat-form-field>
+
+          <mat-form-field class="w-full" appearance="outline" subscriptSizing="dynamic">
+            <mat-label>attribute17String (E-mail)</mat-label>
+            <input matInput formControlName="attribute17String" placeholder="email@exemplo.com.br" type="email">
+          </mat-form-field>
+
+          <mat-form-field class="w-full col-span-2" appearance="outline" subscriptSizing="dynamic">
+            <mat-label>subAttribute1String (Logradouro)</mat-label>
+            <input matInput formControlName="subAttribute1String" placeholder="Rua, Avenida, etc.">
+          </mat-form-field>
+
+          <mat-form-field class="w-full" appearance="outline" subscriptSizing="dynamic">
+            <mat-label>subAttribute2String (Número)</mat-label>
+            <input matInput formControlName="subAttribute2String">
+          </mat-form-field>
+
+          <mat-form-field class="w-full" appearance="outline" subscriptSizing="dynamic">
+            <mat-label>subAttribute6String (CEP)</mat-label>
+            <input matInput formControlName="subAttribute6String" placeholder="00000-000">
+          </mat-form-field>
+
+          <mat-form-field class="w-full" appearance="outline" subscriptSizing="dynamic">
+            <mat-label>subAttribute3String (Bairro)</mat-label>
+            <input matInput formControlName="subAttribute3String">
+          </mat-form-field>
+
+          <mat-form-field class="w-full" appearance="outline" subscriptSizing="dynamic">
+            <mat-label>subAttribute4String (Cidade)</mat-label>
+            <input matInput formControlName="subAttribute4String">
+          </mat-form-field>
+
+          <mat-form-field class="w-full" appearance="outline" subscriptSizing="dynamic">
+            <mat-label>subAttribute5String (Estado)</mat-label>
+            <input matInput formControlName="subAttribute5String" placeholder="SP">
+          </mat-form-field>
+
+          <mat-form-field class="w-full" appearance="outline" subscriptSizing="dynamic">
+            <mat-label>subAttribute7String (Complemento)</mat-label>
+            <input matInput formControlName="subAttribute7String">
+          </mat-form-field>
+
+        </div>
+      </mat-card-content>
+    </mat-card>
+  </form>
+</app-full-screen-layout>

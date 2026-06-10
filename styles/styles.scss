@@ -1,0 +1,27 @@
+/* ----------------------------------------------------------------------------------------------------- */
+/*  @ Import/write your custom styles here.
+/*  @ Styles from this file will override 'vendors.scss' and Fuse's base styles.
+/* ----------------------------------------------------------------------------------------------------- */
+.mat-mdc-text-field-wrapper {
+    height: 40px !important;
+    .mat-mdc-form-field-flex {
+        margin-top: 0 !important;
+    }
+}
+.mat-mdc-form-field-subscript-wrapper,
+.mat-mdc-form-field-bottom-align::before {
+    height: 0px !important;
+    margem: 0px !important;
+}
+
+.mat-mdc-button,
+.mat-mdc-raised-button,
+.mat-mdc-outlined-button,
+.mat-mdc-unelevated-button {
+    padding:  20px !important;
+    border-radius: 5px !important;
+    margin: 2px;
+}
+
+
+

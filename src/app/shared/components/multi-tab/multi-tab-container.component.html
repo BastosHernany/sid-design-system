@@ -1,0 +1,71 @@
+<div class="multi-tab-container">
+  @if (tabs.length > 0) {
+  <mat-tab-group [(selectedIndex)]="selectedIndex" (selectedIndexChange)="onTabChange($event)" animationDuration="300ms"
+    class="custom-tab-group">
+
+    @for (tab of tabs; track tab.id; let i = $index) {
+    <mat-tab>
+      <!-- Label customizado com ícone e botão fechar -->
+      <ng-template mat-tab-label>
+        <div
+          class="tab-label-content flex items-center justify-between w-full h-full pr-2 pl-9 rounded-t-md transition-colors"
+          [ngClass]="selectedIndex === i ? 'bg-transparent shadow-inner selected-tab' : 'bg-transparent hover:bg-slate-100/50 unselected-tab'">
+          <!-- Left side: Icon and title -->
+          <div class="flex items-center gap-2 max-w-[250px] overflow-hidden">
+            @if (tab.icon) {
+            <mat-icon class="tab-icon">{{ tab.icon }}</mat-icon>
+            }
+            <div class="tab-title-wrapper flex-1 overflow-hidden">
+              <span class="tab-title" [title]="tab.title">{{ tab.title }}</span>
+            </div>
+          </div>
+
+          <!-- Menu de opções -->
+          <button mat-icon-button class="tab-menu-button hidden" [matMenuTriggerFor]="tabMenu"
+            (click)="$event.stopPropagation()" matTooltip="Opções">
+            <mat-icon class="small-icon">more_vert</mat-icon>
+          </button>
+
+          <mat-menu #tabMenu="matMenu">
+            <button mat-menu-item (click)="closeOtherTabs(tab.id)">
+              <mat-icon>tab_unselected</mat-icon>
+              <span>Fechar outras tabs</span>
+            </button>
+            <button mat-menu-item (click)="closeAllTabs()">
+              <mat-icon>close</mat-icon>
+              <span>Fechar todas</span>
+            </button>
+          </mat-menu>
+
+          <!-- Left side: external div for close button -->
+          @if (tab.closable !== false) {
+          <div class="absolute left-1 top-1/2 -translate-y-1/2 flex items-center justify-center">
+            <button mat-icon-button class="tab-close-button transition-colors"
+              [ngClass]="selectedIndex === i ? 'hover:bg-slate-600' : 'hover:bg-slate-200'"
+              (click)="onCloseTab($event, tab.id, i)" matTooltip="Fechar tab">
+              <mat-icon class="small-icon"
+                [ngClass]="selectedIndex === i ? 'text-black hover:text-white' : 'text-black hover:text-rose-700'">close</mat-icon>
+            </button>
+          </div>
+          }
+        </div>
+      </ng-template>
+
+      <!-- Conteúdo da tab é gerenciado pelo RouteReuseStrategy, portanto omitido aqui dentro do loop -->
+    </mat-tab>
+    }
+  </mat-tab-group>
+
+  <!-- Renderizador Único -->
+  <div class="tab-content-wrapper p-4">
+    <router-outlet></router-outlet>
+  </div>
+  } @else {
+  <!-- Mensagem quando não há tabs -->
+  <div class="no-tabs-message">
+    <mat-icon class="no-tabs-icon">tab</mat-icon>
+    <h3>Nenhuma tab aberta</h3>
+    <p>Clique em um item do menu para abrir uma nova tab</p>
+  </div>
+  }
+</div>

@@ -1,0 +1,15 @@
+<div class="h-screen w-full flex flex-col bg-slate-100">
+  <!--    <div class="p-8 bg-white shadow-md m-4 rounded-lg flex-none" style="max-height: 50vh; overflow-y: auto;">-->
+  <!--        <h2 class="text-xl font-bold mb-4 text-slate-800">Preview do TreeView Component (Root)</h2>-->
+  <!--        <app-tree-view-->
+  <!--            [data]="treeData"-->
+  <!--            [showCheckboxes]="true"-->
+  <!--            [cascadeSelection]="false"-->
+  <!--            (selectionChange)="onTreeSelectionChange($event)">-->
+  <!--        </app-tree-view>-->
+  <!--    </div>-->
+
+    <div class="flex-1 relative overflow-auto">
+        <router-outlet></router-outlet>
+    </div>
+</div>

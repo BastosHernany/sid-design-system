@@ -1,0 +1,147 @@
+<mat-card class="cardWithShadow">
+  <mat-card-content>
+    @if(itemDetail()){
+    <div class="flex justify-between items-center mb-6">
+      <div class="flex items-center gap-3">
+        <h4 class="text-2xl font-bold text-primary flex items-center gap-2">
+          <i-tabler name="file-description" class="size-7"></i-tabler>
+          {{ itemDetail()?.attribute1String }}
+        </h4>
+        <span class="rounded-pill bg-light-primary text-primary px-3 py-1 text-sm font-semibold">
+          {{ itemDetail()?.attribute2String }}
+        </span>
+      </div>
+      <app-button-group
+        [actions]="{
+                  insert: { show: false, route: ['/apps/register/add-register'] },
+                  goBack: { route:['/apps/register/list']},
+                  delete: { show: true },
+                  save: { disabled: true }
+                }"
+      />
+    </div>
+
+    <mat-divider></mat-divider>
+
+    <div class="grid grid-cols-12 gap-6 py-6">
+
+      <!-- Seção: Dados Principais -->
+      <div class="col-span-12 lg:col-span-6">
+        <div class="bg-light-secondary/20 p-4 rounded-lg">
+          <h5 class="text-primary font-bold mb-4 flex items-center gap-2">
+            <i-tabler name="info-circle" class="size-5"></i-tabler> Dados Principais
+          </h5>
+          <div class="space-y-3">
+            <div class="flex justify-between border-b border-dashed pb-2">
+              <span class="text-muted font-medium">Atributo 1:</span>
+              <span class="font-bold">{{ itemDetail()?.attribute1String }}</span>
+            </div>
+            <div class="flex justify-between border-b border-dashed pb-2">
+              <span class="text-muted font-medium">Atributo 2:</span>
+              <span class="font-semibold">{{ itemDetail()?.attribute2String }}</span>
+            </div>
+            <div class="flex justify-between border-b border-dashed pb-2">
+              <span class="text-muted font-medium">Atributo 3 (Número):</span>
+              <span class="font-semibold">{{ itemDetail()?.attribute3Number }}</span>
+            </div>
+            <div class="flex justify-between">
+              <span class="text-muted font-medium">Atributo 4 (Número):</span>
+              <span class="font-bold">{{ itemDetail()?.attribute4Number }}</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Seção: Endereço (attribute13Object) -->
+      <div class="col-span-12 lg:col-span-6">
+        <div class="bg-light-primary/20 p-4 rounded-lg">
+          <h5 class="text-primary font-bold mb-4 flex items-center gap-2">
+            <i-tabler name="map-pin-check" class="size-5"></i-tabler> Endereço (attribute13Object)
+          </h5>
+          <div class="space-y-3">
+            <div class="flex flex-col border-b border-dashed pb-2">
+              <span class="text-muted font-medium text-xs mb-1">Logradouro / Número:</span>
+              <span class="font-semibold">
+                {{ itemDetail()?.attribute13Object?.subAttribute1String }},
+                {{ itemDetail()?.attribute13Object?.subAttribute2String }}
+                {{ itemDetail()?.attribute13Object?.subAttribute7String ? '- ' + itemDetail()?.attribute13Object?.subAttribute7String : '' }}
+              </span>
+            </div>
+            <div class="flex justify-between border-b border-dashed pb-2">
+              <span class="text-muted font-medium">Bairro:</span>
+              <span class="font-semibold">{{ itemDetail()?.attribute13Object?.subAttribute3String }}</span>
+            </div>
+            <div class="flex justify-between border-b border-dashed pb-2">
+              <span class="text-muted font-medium">Cidade / UF:</span>
+              <span class="font-semibold">{{ itemDetail()?.attribute13Object?.subAttribute4String }} / {{ itemDetail()?.attribute13Object?.subAttribute5String }}</span>
+            </div>
+            <div class="flex justify-between">
+              <span class="text-muted font-medium">CEP:</span>
+              <span class="font-semibold">{{ itemDetail()?.attribute13Object?.subAttribute6String }}</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Seção: Contato (attribute16/17) -->
+      <div class="col-span-12">
+        <div class="bg-light-warning/10 p-4 rounded-lg border border-warning/10">
+          <h5 class="text-warning font-bold mb-4 flex items-center gap-2">
+            <i-tabler name="device-landline-phone" class="size-5"></i-tabler> Contato
+          </h5>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div class="flex items-center gap-3">
+              <div class="size-10 rounded bg-warning/20 flex items-center justify-center text-warning">
+                <i-tabler name="phone" class="size-6"></i-tabler>
+              </div>
+              <div>
+                <p class="text-xs text-muted font-medium mb-0">Telefone (attribute16String)</p>
+                <p class="font-bold mb-0">{{ itemDetail()?.attribute16String || 'N/A' }}</p>
+              </div>
+            </div>
+            <div class="flex items-center gap-3">
+              <div class="size-10 rounded bg-primary/20 flex items-center justify-center text-primary">
+                <i-tabler name="mail" class="size-6"></i-tabler>
+              </div>
+              <div>
+                <p class="text-xs text-muted font-medium mb-0">E-mail (attribute17String)</p>
+                <p class="font-bold mb-0 lowercase">{{ itemDetail()?.attribute17String || 'N/A' }}</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Seção: Listas -->
+      <div class="col-span-12 md:col-span-6">
+        <h6 class="font-bold text-muted uppercase text-xs mb-3 tracking-wider">attribute7ArrayString</h6>
+        <div class="flex flex-wrap gap-2">
+          @for(item of itemDetail()?.attribute7ArrayString; track item) {
+            <span class="bg-gray-100 dark:bg-gray-800 px-2 py-1 rounded text-xs">{{ item }}</span>
+          } @empty {
+            <span class="text-muted italic text-sm">Nenhum item</span>
+          }
+        </div>
+      </div>
+      <div class="col-span-12 md:col-span-6">
+        <h6 class="font-bold text-muted uppercase text-xs mb-3 tracking-wider">attribute8ArrayString</h6>
+        <div class="flex flex-wrap gap-2">
+          @for(item of itemDetail()?.attribute8ArrayString; track item) {
+            <span class="bg-gray-100 dark:bg-gray-800 px-2 py-1 rounded text-xs">{{ item }}</span>
+          } @empty {
+            <span class="text-muted italic text-sm">Nenhum item</span>
+          }
+        </div>
+      </div>
+
+    </div>
+
+    } @else {
+      <div class="flex flex-col items-center justify-center py-20">
+        <i-tabler name="search-off" class="size-16 text-muted mb-4"></i-tabler>
+        <h3 class="text-xl font-semibold text-muted">Item não encontrado</h3>
+        <a routerLink="/apps/register/list" mat-flat-button color="primary" class="mt-4">Voltar para a Lista</a>
+      </div>
+    }
+  </mat-card-content>
+</mat-card>

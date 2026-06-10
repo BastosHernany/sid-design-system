@@ -1,0 +1,250 @@
+/* multi-tab-container.component.scss */
+
+:host {
+  display: block;
+  height: 100%;
+}
+
+.multi-tab-container {
+  /* Substituir @apply por estilos css crus + variaveis tailwind onde possível */
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  width: 100%;
+  overflow: hidden;
+  background-color: transparent;
+  border-radius: 0.5rem;
+
+  /* Safari-like glassmorphism */
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  background-color: rgba(255, 255, 255, 0.4);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+}
+
+.custom-tab-group {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+
+  ::ng-deep {
+    .mat-mdc-tab-group {
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .mat-mdc-tab-header {
+      /* Borda fininha vermelha (rose-500) */
+      border-bottom: 2px solid rgba(244, 63, 94, 0.5);
+      background-color: transparent;
+    }
+
+    .mat-mdc-tab-body-wrapper {
+      flex: 1;
+      overflow: auto;
+    }
+
+    .mat-mdc-tab {
+      min-width: 200px;
+      max-width: 350px;
+      padding: 0;
+      height: 48px;
+      justify-content: flex-start;
+      flex-grow: 0 !important;
+
+      &.mat-mdc-tab-disabled {
+        opacity: 0.5;
+      }
+
+      /* Faz com que o rótulo da aba, texto e ícones fiquem na mesma cor do mat-icon-button (que usa inherit/on-surface-variant) */
+      .mdc-tab__text-label,
+      .tab-title,
+      .tab-icon {
+        color: var(--mdc-icon-button-icon-color, inherit);
+      }
+    }
+
+    .mat-mdc-tab-header-pagination-chevron {
+      border-color: #e11d48;
+    }
+
+    .mdc-tab-indicator__content--underline {
+      border-color: #e11d48;
+      border-width: 1px;
+    }
+  }
+}
+
+// Label customizado da tab
+.tab-label-content {
+  position: relative;
+
+  &:hover {
+    .tab-close-button {
+      opacity: 1;
+    }
+  }
+}
+
+.tab-icon {
+  font-size: 18px;
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+// Controle do fade out para títulos compridos
+.tab-title-wrapper {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+  max-width: 300px;
+  height: 100%;
+  display: flex;
+  align-items: center;
+}
+
+.tab-title {
+  font-size: 0.875rem;
+  font-weight: 500;
+  white-space: nowrap;
+  overflow: hidden;
+  line-height: 1.25;
+  width: 100%;
+
+  /* Gradiente para criar o efeito fade no texto do tab para textos maiores que 250px */
+  -webkit-mask-image: linear-gradient(to right, black 85%, transparent 100%);
+  mask-image: linear-gradient(to right, black 85%, transparent 100%);
+}
+
+// Botao de fechar no extremo direito centralizado verticalmente
+.tab-close-button {
+  transition: opacity 0.2s;
+  width: 24px;
+  height: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 9999px;
+
+  .small-icon {
+    font-size: 16px;
+    width: 16px;
+    height: 16px;
+    line-height: 1;
+    color: #000000 !important;
+    /* Força o ícone para preto */
+  }
+}
+
+::ng-deep .mat-mdc-tab.mdc-tab--active {
+  .tab-close-button {
+    opacity: 1;
+  }
+
+  /* Impede que o texto fique branco no hover da tab selecionada, usando um vermelho escuro (rose-950) */
+  &:hover {
+
+    .mdc-tab__text-label,
+    .tab-title,
+    .tab-icon {
+      color: #4c0519 !important;
+    }
+  }
+}
+
+// Conteúdo da tab - Safari like area
+.tab-content-wrapper {
+  flex: 1;
+  height: 100%;
+  overflow-y: auto;
+  overflow-x: hidden;
+  padding: 1rem;
+  background-color: transparent;
+}
+
+// Mensagem quando não há tabs
+.no-tabs-message {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  color: #9ca3af;
+  text-align: center;
+  padding: 2.5rem;
+
+  .no-tabs-icon {
+    font-size: 3.75rem;
+    width: 4rem;
+    height: 4rem;
+    margin-bottom: 1rem;
+    opacity: 0.3;
+  }
+
+  h3 {
+    margin: 0.5rem 0;
+    font-size: 1.125rem;
+    font-weight: 500;
+    color: #6b7280;
+  }
+
+  p {
+    margin: 0.5rem 0;
+    font-size: 0.875rem;
+    color: #9ca3af;
+  }
+}
+
+// Tema escuro
+@media (prefers-color-scheme: dark) {
+  .multi-tab-container {
+    background-color: rgba(0, 0, 0, 0.3);
+    border-color: rgba(255, 255, 255, 0.1);
+  }
+
+  .custom-tab-group ::ng-deep {
+    .mat-mdc-tab-header {
+      border-bottom-color: rgba(244, 63, 94, 0.3);
+    }
+
+    .mdc-tab-indicator__content--underline {
+      border-color: #e11d48;
+    }
+  }
+
+  .tab-close-button .small-icon {
+    color: #9ca3af;
+  }
+
+  ::ng-deep .mat-mdc-tab.mdc-tab--active .tab-title {
+    color: #f43f5e;
+  }
+
+  .tab-content-wrapper {
+    background-color: transparent;
+  }
+}
+
+// Animações
+.tab-label-content {
+  animation: fadeIn 0.15s ease-out;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(-2px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
