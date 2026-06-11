@@ -36,6 +36,16 @@ export class MultiTabContainerComponent implements OnInit, OnDestroy {
   ngOnInit(): void {
     console.log('🟢 MultiTabContainer inicializado');
 
+    // Abre automaticamente a aba padrão se não há tabs abertas
+    if (this.tabService.getAllTabs().length === 0) {
+      this.tabService.openTab({
+        title: 'Minhas Solicitações',
+        route: '/main',
+        icon: 'folder',
+        closable: true,
+      });
+    }
+
     // Inscreve-se nas mudanças de estado das tabs
     this.tabService.tabState$
       .pipe(takeUntil(this.destroy$))

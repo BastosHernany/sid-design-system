@@ -1,0 +1,31 @@
+<section class="full-screen-content">
+    <mat-card>
+        <div class="flex justify-between px-5 py-4">
+            <h1 class="text-xl ">Informações do Policial Militar</h1>
+            <app-button-group [actions]="{ 
+                goBack: { show: true, route: ['/main'] },
+                insert: { show: false},
+                save:   { show: false },
+                edit:   { show: false }
+}" />
+        </div>
+        <mat-divider></mat-divider>
+
+        <div class="m-2">
+            <mat-form-field appearance="outline" class="hide-hint rounded-field w-72 px-3.5 py-8">
+                <mat-label>Buscar por nome ou RE...</mat-label>
+                <input matInput formControlName="busca" placeholder="Buscar por nome ou RE...">
+            </mat-form-field>
+
+            <button class="cursor-pointer bg-[#C41E3A]  w-40 h-10 rounded-lg text-amber-50">Buscar</button>
+        </div>
+
+        <div class="px-5"> 
+            <mat-divider/>
+        </div>
+
+        <div>
+            <p>teste</p>
+        </div>
+    </mat-card>
+</section>

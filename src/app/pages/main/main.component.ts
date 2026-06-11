@@ -4,6 +4,7 @@ import {MatButtonModule} from '@angular/material/button';
 import {MatFormFieldModule} from '@angular/material/form-field';
 import {MatInputModule} from '@angular/material/input';
 import {FullScreenLayoutComponent} from "../../layouts/content-layouts/full-screen/full-screen-layout.component";
+import { MinhaSolicitacoesComponent } from "@app/pages/minha-solicitacoes/minha-solicitacoes.component";
 
 @Component({
   selector: 'app-main',
@@ -14,7 +15,8 @@ import {FullScreenLayoutComponent} from "../../layouts/content-layouts/full-scre
     MatFormFieldModule,
     MatInputModule,
     FullScreenLayoutComponent,
-  ],
+    MinhaSolicitacoesComponent
+],
   templateUrl: './main.component.html',
   styleUrls: ['./main.component.scss']
 })

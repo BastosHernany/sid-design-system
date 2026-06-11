@@ -4,7 +4,7 @@
   <!-- Mark as ... button -->
   <div class="flex items-center">
     @if (config.insert.show) {
-      <a mat-icon-button  [disabled]="isFormValid"
+      <a mat-icon-button  [disabled]="!isFormValid"
          [routerLink]="config.insert.route" (click)="onUpdate.emit()"  matTooltip="Adicionar">
         <mat-icon [svgIcon]="'mat_outline:add'" class="text-zinc-900 icon-size-7"></mat-icon>
       </a>

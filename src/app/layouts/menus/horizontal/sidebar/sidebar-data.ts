@@ -1,28 +1,40 @@
-  import { NavItem } from '../../vertical/sidebar/nav-item/nav-item';
+import { NavItem } from '../../vertical/sidebar/nav-item/nav-item';
 
 export const navItems: NavItem[] = [
   {
     navCap: 'Home',
   },
   {
-    displayName: 'Página Principal',
-    iconName: 'solar:home-smile-bold-duotone',
+    displayName: 'Minhas Solicitações',
+    iconName: 'solar:add-folder-bold',
     route: '/main',
   },
   {
-    displayName: 'Teste',
-    iconName: 'hugeicons:node-add',
-    route: '/list',
+    displayName: 'Pendentes P-1',
+    iconName: 'solar:clock-circle-bold',
+    route: '/apps/register/pendentes',
   },
   {
     navCap: 'Other',
   },
   {
-    displayName: 'Inativar OPM',
-    iconName: 'hugeicons:node-remove',
-    route: '/apps/register/list',
-    // disabled: true,
+    displayName: 'Em Homologação',
+    iconName: 'solar:checklist-minimalistic-bold',
+    route: '/apps/register/homologacao',
   },
+  {
+    displayName: 'Publicados',
+    iconName: 'solar:archive-bold',
+    route: '/apps/register/publicados',
+  },
+  {
+    displayName: 'Relatórios',
+    iconName: 'solar:bill-list-bold',
+    route: '/apps/register/relatorios',
+  },
+
+
+  /*
   {
     displayName: 'Relatórios',
     iconName: 'solar:layers-linear',
@@ -41,4 +53,5 @@ export const navItems: NavItem[] = [
       },
     ],
   },
+  */
 ];

@@ -1,0 +1,16 @@
+<section>
+    <div class="flex justify-between">
+        <h1 class="text-xl">Minhas Solicitações</h1>
+        <app-button-group [actions]="{
+    insert: { show: true, route: ['/solicitacoes/nova-solicitacao'] },
+    goBack: { show: false },
+    save:   { show: false },
+    edit:   { show: false }
+  }" />
+
+    </div>
+    <div>
+        <app-tabela-solicitacoes class="px-9" [solicitacoes]="solicitacoes"
+            (abrirSolicitacao)="onAbrir($event)"></app-tabela-solicitacoes>
+    </div>
+</section>
