@@ -1,0 +1,90 @@
+# Namespace alvo do deploy: frontend-afastamentos
+replicaCount: 1
+
+# Nome do container no pod (terminal/logs: kubectl logs ... -c nginx)
+containerName: nginx
+
+image:
+  repository: harbor.intranet.policiamilitar.sp.gov.br/sgp/afastamentos_pmp_118
+  # POC: IfNotPresent reduz pulls simultâneos no Harbor (ver README webapis-dp-ssl)
+  pullPolicy: IfNotPresent
+  tag: "1.0.0"
+
+imagePullSecrets:
+  - name: registrydp-creds
+
+nameOverride: ""
+fullnameOverride: "afastamentos-pmp-118"
+
+serviceAccount:
+  create: true
+  automount: true
+  annotations: {}
+  name: ""
+
+podAnnotations: {}
+podLabels: {}
+
+podSecurityContext: {}
+securityContext: {}
+
+service:
+  type: ClusterIP
+  port: 80
+
+ingress:
+  enabled: true
+  className: nginx
+  annotations:
+    nginx.ingress.kubernetes.io/ssl-redirect: "true"
+  hosts:
+    - host: afastamentos.intranet.policiamilitar.sp.gov.br
+      paths:
+        - path: /
+          pathType: Prefix
+  tls:
+    - secretName: afastamentos-tls
+      hosts:
+        - afastamentos.intranet.policiamilitar.sp.gov.br
+
+resources:
+  limits:
+    cpu: 200m
+    memory: 256Mi
+  requests:
+    cpu: 50m
+    memory: 128Mi
+
+livenessProbe:
+  httpGet:
+    path: /
+    port: http
+  initialDelaySeconds: 10
+  periodSeconds: 20
+  failureThreshold: 3
+  timeoutSeconds: 3
+
+readinessProbe:
+  httpGet:
+    path: /
+    port: http
+  initialDelaySeconds: 5
+  periodSeconds: 10
+  failureThreshold: 3
+  timeoutSeconds: 3
+
+autoscaling:
+  enabled: false
+  minReplicas: 1
+  maxReplicas: 3
+  targetCPUUtilizationPercentage: 70
+
+nodeSelector:
+  node-role.kubernetes.io/worker: "true"
+
+tolerations: []
+affinity: {}
+
+env:
+  - name: TZ
+    value: "America/Sao_Paulo"

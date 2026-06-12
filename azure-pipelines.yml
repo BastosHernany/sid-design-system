@@ -1,0 +1,94 @@
+# Afastamentos-PMP-118 — Angular 21 + helm/ na raiz
+# Azure DevOps: FRONT-END - COMPOSABLES → /azure-pipelines.yml
+# Pool: DP-POOL-LINUX | Harbor: harborCorpInfra
+
+trigger:
+  branches:
+    include:
+      - main
+      - feature/*
+      - develop
+
+pool: 'DP-POOL-LINUX'
+
+parameters:
+  - name: harborConnection
+    displayName: 'Service connection Docker (Harbor)'
+    type: string
+    default: 'harborCorpInfra'
+  - name: runDeploy
+    displayName: 'Executar helm upgrade no cluster'
+    type: boolean
+    default: true
+
+variables:
+  - name: imageRepository
+    value: 'sgp/afastamentos_pmp_118'
+  - name: imageTag
+    value: '$(Build.BuildId)'
+  - name: appPath
+    value: '$(System.DefaultWorkingDirectory)'
+  - name: helmChartPath
+    value: '$(System.DefaultWorkingDirectory)/helm'
+  - name: valuesFile
+    value: '$(helmChartPath)/values.yaml'
+  - name: helmReleaseName
+    value: 'afastamentos-pmp-118'
+  - name: k8sNamespace
+    value: 'frontend-afastamentos'
+  - name: deploymentName
+    value: 'afastamentos-pmp-118'
+
+stages:
+- stage: Dockerize
+  displayName: 'Build e Push Harbor'
+  jobs:
+  - job: Docker
+    workspace:
+      clean: all
+    steps:
+    - checkout: self
+    - script: |
+        test -f "$(appPath)/Dockerfile" || exit 1
+        test -f "$(appPath)/package.json" || exit 1
+        test -f "$(helmChartPath)/Chart.yaml" || exit 1
+      displayName: 'Validar estrutura'
+    - task: Docker@2
+      displayName: 'Docker build'
+      inputs:
+        command: 'build'
+        Dockerfile: '$(appPath)/Dockerfile'
+        buildContext: '$(appPath)'
+        repository: '$(imageRepository)'
+        tags: '$(imageTag)'
+        containerRegistry: '${{ parameters.harborConnection }}'
+        arguments: '--no-cache'
+    - task: Docker@2
+      displayName: 'Docker push Harbor'
+      inputs:
+        command: 'push'
+        repository: '$(imageRepository)'
+        tags: '$(imageTag)'
+        containerRegistry: '${{ parameters.harborConnection }}'
+    - script: |
+        echo "Imagem: harbor.intranet.policiamilitar.sp.gov.br/$(imageRepository):$(imageTag)"
+      displayName: 'Resumo'
+
+- stage: Deploy
+  displayName: 'Deploy Helm'
+  dependsOn: Dockerize
+  condition: and(succeeded(), eq('${{ parameters.runDeploy }}', true))
+  jobs:
+  - job: Deploy
+    steps:
+    - checkout: self
+    - script: |
+        sed -i "s/^  tag: .*/  tag: \"$(imageTag)\"/" $(valuesFile)
+        helm upgrade $(helmReleaseName) $(helmChartPath) \
+          --install --namespace $(k8sNamespace) \
+          --create-namespace \
+          -f $(valuesFile)
+        kubectl rollout status deployment/$(deploymentName) -n $(k8sNamespace) --timeout=300s
+      displayName: 'Helm upgrade'
+      env:
+        KUBECONFIG: '$(HOME)/.kube/config'
