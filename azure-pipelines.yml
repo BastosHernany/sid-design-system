@@ -63,12 +63,13 @@ stages:
         docker build --no-cache -f "$(appPath)/Dockerfile" -t "$IMAGE" "$(appPath)"
       displayName: 'Docker build'
     - task: Docker@2
-      displayName: 'Docker push Harbor'
+      displayName: 'Docker login Harbor'
       inputs:
-        command: 'push'
-        repository: '$(imageRepository)'
-        tags: '$(imageTag)'
+        command: 'login'
         containerRegistry: '${{ parameters.harborConnection }}'
+    - script: |
+        docker push "$(harborRegistry)/$(imageRepository):$(imageTag)"
+      displayName: 'Docker push Harbor'
     - script: |
         echo "Imagem: harbor.intranet.policiamilitar.sp.gov.br/$(imageRepository):$(imageTag)"
       displayName: 'Resumo'
