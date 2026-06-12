@@ -5,12 +5,12 @@ export const navItems: NavItem[] = [
     navCap: 'Home',
   },
   {
-    displayName: 'Página Principal',
+    displayName: 'Minhas Solicitações',
     iconName: 'solar:home-smile-bold-duotone',
     route: '/main',
   },
   {
-    displayName: 'Cadastro de Unidade Organizacional',
+    displayName: 'Pendentes P-1',
     iconName: 'hugeicons:node-add',
     route: '/cadastro-unidade',
   },

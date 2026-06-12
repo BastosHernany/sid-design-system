@@ -1,21 +1,20 @@
-# Introduction 
-TODO: Give a short introduction of your project. Let this section explain the objectives or the motivation behind this project. 
+# 📖 Manual de Instalação e Configuração: Projeto Angular v21
 
-# Getting Started
-TODO: Guide users through getting your code up and running on their own system. In this section you can talk about:
-1.	Installation process
-2.	Software dependencies
-3.	Latest releases
-4.	API references
+Este guia fornece o passo a passo para instalar, criar e estruturar uma nova aplicação Angular utilizando o ecossistema corporativo e os *schematics* customizados. Este documento foi desenhado para ser intuitivo e de fácil entendimento por desenvolvedores de todos os níveis (Júnior, Pleno e Sênior).
 
-# Build and Test
-TODO: Describe and show how to build your code and run the tests. 
+---
 
-# Contribute
-TODO: Explain how other users and developers can contribute to make your code better. 
+## 🛠️ Pré-requisitos
+Antes de iniciar, certifique-se de ter instalado em sua máquina:
+- **Node.js** (versão LTS recomendada compatível com o Angular 21)
+- **NPM** (instalado automaticamente com o Node.js)
+- **VS Code** (ou outra IDE de sua preferência)
 
-If you want to learn more about creating good readme files then refer the following [guidelines](https://docs.microsoft.com/en-us/azure/devops/repos/git/create-a-readme?view=azure-devops). You can also seek inspiration from the below readme files:
-- [ASP.NET Core](https://github.com/aspnet/Home)
-- [Visual Studio Code](https://github.com/Microsoft/vscode)
-- [Chakra Core](https://github.com/Microsoft/ChakraCore)
->>>>>>> 3dd9696fca0d57a3b30136bb9d5e90a53a7dd391
+---
+
+## 🚀 Passo a Passo
+
+### Passo 1: Instalação Global do Angular CLI
+Para garantir que você possui a interface de linha de comando do Angular instalada globalmente, execute:
+```bash
+npm install -g @angular/cli
