@@ -1,0 +1,12 @@
+Front Angular Publicacao instalado.
+
+{{- if .Values.ingress.enabled }}
+URL (ajuste DNS / hosts conforme ambiente):
+{{- range $host := .Values.ingress.hosts }}
+{{- range .paths }}
+  https://{{ $host.host }}{{ .path }}
+{{- end }}
+{{- end }}
+{{- else }}
+  kubectl port-forward svc/{{ include "afastamentos.fullname" . }} 8080:{{ .Values.service.port }} -n {{ .Release.Namespace }}
+{{- end }}
