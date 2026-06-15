@@ -1,0 +1,22 @@
+<nav aria-label="Progresso do formulário" class="flex items-center w-full px-5 py-4">
+    @for (step of steps(); track step.label; let i = $index; let last = $last) {
+    @if (i === activeStep()) {
+    <div class="flex items-center gap-2 bg-[#C41E3A] text-white rounded-lg px-5 py-2 font-medium text-[14px] select-none"
+        [attr.aria-current]="'step'" [attr.aria-label]="'Passo ' + (i + 1) + ': ' + step.label + ' (atual)'"
+        role="listitem">
+        <span aria-hidden="true">{{ i + 1 }}</span>
+        <span>{{ step.label }}</span>
+    </div>
+    } @else {
+    <div class="flex items-center gap-2 text-gray-400 font-medium text-[14px] px-5 py-2 select-none"
+        [attr.aria-label]="'Passo ' + (i + 1) + ': ' + step.label" role="listitem">
+        <span aria-hidden="true">{{ i + 1 }}</span>
+        <span>{{ step.label }}</span>
+    </div>
+    }
+
+    @if (!last) {
+    <div class="flex-1 min-w-6 border-2 border-dashed border-gray-300" aria-hidden="true"></div>
+    }
+    }
+</nav>

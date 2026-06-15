@@ -1,7 +1,8 @@
 import { Routes } from '@angular/router';
 import { FullComponent } from './layouts/menus/full.component';
 import { MainComponent } from './pages/main/main.component';
-import { NovaSolicitacaoComponent } from './components/nova-solicitacao/nova-solicitacao.component';
+import { NovaSolicitacaoComponent } from './pages/nova-solicitacao/nova-solicitacao.component';
+
 
 
 export const routes: Routes = [
