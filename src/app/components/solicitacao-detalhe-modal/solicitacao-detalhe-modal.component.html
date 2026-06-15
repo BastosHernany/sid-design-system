@@ -6,27 +6,26 @@
         <div class="flex items-center">
             <div class="flex flex-col items-center gap-1.5">
                 <div class="w-7 h-7 rounded-full flex items-center justify-center text-xs font-bold shrink-0 transition-colors"
-                    [class]="isFaseAtingida(i) ? 'bg-[#C41E3A] text-white' : 'bg-gray-200 text-gray-400'">
+                    [class]="FaseAtingida(i) ? 'bg-[#C41E3A] text-white' : 'bg-gray-200 text-gray-400'">
                     {{ i + 1 }}
                 </div>
                 <span class="text-[11px] text-center leading-tight w-20 transition-colors"
-                    [class]="isFaseAtingida(i) ? 'text-[#C41E3A] font-semibold' : 'text-gray-400'">
+                    [class]="FaseAtingida(i) ? 'text-[#C41E3A] font-semibold' : 'text-gray-400'">
                     {{ fase.label }}
                 </span>
             </div>
             @if (!last) {
             <div class="h-0.5 w-14 mb-6 mx-1 transition-colors"
-                [class]="isFaseAtingida(i + 1) ? 'bg-[#C41E3A]' : 'bg-gray-200'">
+                [class]="FaseAtingida(i + 1) ? 'bg-[#C41E3A]' : 'bg-gray-200'">
             </div>
             }
         </div>
         }
     </div>
 
-    <!-- Detalhes -->
     <div class="px-6 py-5 flex flex-col gap-5">
 
-        <!-- Policial -->
+
         <div>
             <p class="text-xs font-semibold uppercase text-muted tracking-wider mb-3">Policial Militar</p>
             <div class="grid grid-cols-2 gap-x-6 gap-y-3">
@@ -51,7 +50,7 @@
 
         <mat-divider />
 
-        <!-- Afastamento -->
+
         <div>
             <p class="text-xs font-semibold uppercase text-muted tracking-wider mb-3">Dados do Afastamento</p>
             <div class="grid grid-cols-2 gap-x-6 gap-y-3">
@@ -88,11 +87,11 @@
 
 </mat-dialog-content>
 
-<mat-dialog-actions align="end" class="px-6 pb-4 gap-2">
+<mat-dialog-actions class="px-6 pb-4 pt-4 gap-2">
     @if (podeDeletar) {
-    <button mat-flat-button color="warn" (click)="onExcluir()" aria-label="Excluir solicitação">
+    <button mat-flat-button (click)="Excluir()" aria-label="Excluir solicitação">
         Excluir Rascunho
     </button>
     }
-    <button mat-stroked-button (click)="onFechar()" aria-label="Fechar detalhes">Fechar</button>
+    <button mat-stroked-button (click)="Fechar()" aria-label="Fechar detalhes">Fechar</button>
 </mat-dialog-actions>

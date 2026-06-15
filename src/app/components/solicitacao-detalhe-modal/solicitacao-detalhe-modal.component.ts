@@ -33,15 +33,15 @@ export class SolicitacaoDetalheModalComponent {
     return this.solicitacao.status === 'RASCUNHO';
   }
 
-  isFaseAtingida(index: number): boolean {
+  FaseAtingida(index: number): boolean {
     return index <= this.faseAtualIndex;
   }
 
-  onFechar(): void {
+  Fechar(): void {
     this.dialogRef.close();
   }
 
-  onExcluir(): void {
+  Excluir(): void {
     this.dialogRef.close({ excluir: true });
   }
 }
