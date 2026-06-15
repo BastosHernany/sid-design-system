@@ -12,4 +12,14 @@ export interface PM {
     situacao: string
 }
 
+export interface Policial {
+    id: string;
+    re: string;
+    nomeCompleto: string;
+    postoGraduacao: string;
+    tipo: 'oficial' | 'praca';
+    cpf: string;
+    opm: string;
+}
+
 

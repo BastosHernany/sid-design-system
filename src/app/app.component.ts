@@ -1,5 +1,6 @@
 import {Component, inject, Injectable } from '@angular/core';
 import {RouterOutlet} from '@angular/router';
+import { ToastComponent } from './shared/components/toast/toast.component';
 import {TreeNode} from './shared/components/tree-view';
 import { MatIconRegistry } from '@angular/material/icon';
 import { DomSanitizer } from '@angular/platform-browser';
@@ -7,7 +8,7 @@ import { DomSanitizer } from '@angular/platform-browser';
 
 @Component({
   selector: 'app-root',
-  imports: [RouterOutlet],
+  imports: [RouterOutlet, ToastComponent],
   standalone: true,
   templateUrl: './app.component.html'
 })

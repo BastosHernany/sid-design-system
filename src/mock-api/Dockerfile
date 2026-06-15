@@ -4,8 +4,8 @@ WORKDIR /app
 
 RUN npm install -g json-server
 
-COPY api-escala.json .
+COPY api-afastamentos.json .
 
 EXPOSE 3000
 
-CMD ["json-server", "--host", "0.0.0.0", "--watch", "api-escala.json"]
+CMD ["json-server", "--host", "0.0.0.0", "--watch", "api-afastamentos.json"]

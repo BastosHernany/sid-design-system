@@ -1,0 +1,32 @@
+{
+  "solicitacoes": [],
+  "policiais": [
+    {
+      "id": "1",
+      "re": "115757",
+      "nomeCompleto": "RODRIGO SANTOS CARDOSO",
+      "postoGraduacao": "1º Ten PM",
+      "tipo": "oficial",
+      "cpf": "310.912.848-90",
+      "opm": "Seção de Informática e Desenvolvimento - SID"
+    },
+    {
+      "id": "2",
+      "re": "192486",
+      "nomeCompleto": "HERNANY BASTOS VALIM",
+      "postoGraduacao": "Sd PM",
+      "tipo": "praca",
+      "cpf": "405.005.488-46",
+      "opm": "Batalhão de Choque - BChq"
+    },
+    {
+      "id": "3",
+      "re": "999999",
+      "nomeCompleto": "TESTE01",
+      "postoGraduacao": "Sd PM",
+      "tipo": "praca",
+      "cpf": "579.783.430-81",
+      "opm": "18.BPM/M"
+    }
+  ]
+}

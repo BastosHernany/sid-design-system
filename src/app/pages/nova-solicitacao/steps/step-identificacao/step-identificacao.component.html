@@ -1,0 +1,55 @@
+<div class="flex justify-between px-5 py-4">
+    <h1 class="text-xl">Informações do Policial Militar</h1>
+    <app-button-group [actions]="{
+        goBack: { show: true, route: ['/main'] },
+        insert: { show: false },
+        save:   { show: false },
+        edit:   { show: false }
+    }" />
+</div>
+<mat-divider></mat-divider>
+
+<div class="m-2 py-4 flex items-center">
+    <mat-form-field appearance="outline" class="hide-hint rounded-field w-72 px-3.5">
+        <mat-label>Buscar por RE</mat-label>
+        <input matInput [formControl]="reValidacao" placeholder="Digite o RE..." maxlength="6" (keyup.enter)="buscar()">
+    </mat-form-field>
+    <button class="cursor-pointer bg-[#C41E3A] w-40 h-10 rounded-lg text-amber-50" (click)="buscar()">Buscar</button>
+
+</div>
+
+<div class="px-5">
+    <mat-divider />
+</div>
+
+@if (policial(); as dadosPolicial) {
+<div class="px-5 my-3.5">
+    <h3>Dados do Policial</h3>
+    <div>
+        <mat-form-field appearance="outline" class="hide-hint rounded-field w-75 px-3.5 py-8 pointer-events-none">
+            <mat-label>RE</mat-label>
+            <input matInput [value]="dadosPolicial.re" readonly>
+        </mat-form-field>
+        <mat-form-field appearance="outline" class="hide-hint rounded-field w-75 px-3.5 py-8 pointer-events-none">
+            <mat-label>{{ labelPostoGraduacao() }}</mat-label>
+            <input matInput [value]="dadosPolicial.postoGraduacao" readonly>
+        </mat-form-field>
+        <mat-form-field appearance="outline" class="hide-hint rounded-field w-90 px-3.5 py-8 pointer-events-none">
+            <mat-label>Nome do Policial</mat-label>
+            <input matInput [value]="dadosPolicial.nomeCompleto" readonly>
+        </mat-form-field>
+        <mat-form-field appearance="outline" class="hide-hint rounded-field w-75 px-3.5 py-8 pointer-events-none">
+            <mat-label>CPF do Policial</mat-label>
+            <input matInput [value]="dadosPolicial.cpf" readonly>
+        </mat-form-field>
+        <mat-form-field appearance="outline" class="hide-hint rounded-field w-90 px-3.5 py-8 pointer-events-none">
+            <mat-label>OPM</mat-label>
+            <input matInput [value]="dadosPolicial.opm" readonly>
+        </mat-form-field>
+        <button class="cursor-pointer bg-[#C41E3A] w-40 h-10 rounded-lg text-amber-50"
+            (click)="Continuar()">Continuar</button>
+    </div>
+</div>
+} @else if (buscaRealizada()) {
+<p class="px-5 text-[#C41E3A] font-medium">Nenhum policial encontrado para o RE informado.</p>
+}

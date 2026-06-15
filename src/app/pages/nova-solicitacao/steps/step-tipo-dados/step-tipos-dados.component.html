@@ -1,0 +1,81 @@
+<section>
+    <section>
+        <div class="mb-4 mx-5">
+            <h2 class="mt-2">Tipo de Afastamento</h2>
+            <mat-form-field appearance="outline" class="hide-hint rounded-field w-90 px-5 py-3.5">
+                <mat-label>Selecione o tipo</mat-label>
+                <mat-select [formControl]="tipoAfastamentoControl">
+                    @for (tipo of tiposAfastamento; track tipo.value) {
+                    <mat-option [value]="tipo.value">{{ tipo.label }}</mat-option>
+                    }
+                </mat-select>
+            </mat-form-field>
+        </div>
+
+        <div class="px-8">
+            <mat-divider />
+        </div>
+    </section>
+
+    <section>
+        <div class="pt-4 mx-5">
+            <h2>Dados do Afastamento</h2>
+            <div class="flex gap-3 px-5">
+                <mat-form-field appearance="outline" class="hide-hint rounded-field py-5 w-90">
+                    <mat-label>Data de Início</mat-label>
+                    <input matInput [matDatepicker]="pickerInicio" [formControl]="dataInicioControl"
+                        placeholder="dd/MM/aaaa">
+                    <mat-datepicker-toggle matIconSuffix [for]="pickerInicio"
+                        aria-label="Abrir calendário de data de início" />
+                    <mat-datepicker #pickerInicio />
+                </mat-form-field>
+                <mat-form-field appearance="outline" class="hide-hint rounded-field py-5 w-90">
+                    <mat-label>Data de Término</mat-label>
+                    <input matInput [matDatepicker]="pickerTermino" [formControl]="dataTerminoControl"
+                        [max]="maxDataTermino()" placeholder="dd/MM/aaaa">
+                    <mat-datepicker-toggle matIconSuffix [for]="pickerTermino"
+                        aria-label="Abrir calendário de data de término" />
+                    <mat-datepicker #pickerTermino />
+                </mat-form-field>
+                <mat-form-field appearance="outline" class="hide-hint rounded-field py-5 w-90">
+                    <mat-label>Número de dias</mat-label>
+                    <input matInput type="number" min="1" [formControl]="numeroDiasControl" placeholder="Ex: 15">
+                </mat-form-field>
+            </div>
+        </div>
+    </section>
+
+    <div class="px-8">
+        <mat-divider />
+    </div>
+
+    <section>
+        <div class="pt-4 mx-5">
+            <h2>Observações</h2>
+            <mat-form-field appearance="outline" class="rounded-field w-full py-4 px-5">
+                <mat-label>
+                    Observações
+                    @if (isDispensaServico()) {
+                    <span aria-hidden="true"> *</span>
+                    }
+                </mat-label>
+                <textarea matInput rows="4" [formControl]="observacaoControl"
+                    placeholder="Digite o motivo da solicitação"
+                    [attr.aria-required]="isDispensaServico()"></textarea>
+                @if (observacaoControl.touched && observacaoControl.hasError('required')) {
+                <mat-error>Observações é obrigatório para Dispensa do Serviço</mat-error>
+                }
+            </mat-form-field>
+        </div>
+    </section>
+
+    <div class="flex justify-between">
+        <button class="cursor-pointer bg-[#F0F0F2] w-40 h-10 rounded-lg text-[#757575] mx-5 mt-8 mb-5"
+            (click)="voltar.emit()">Voltar</button>
+        <div class="gap-1.5 mx-8 mt-8 mb-5">
+            <button class="cursor-pointer w-40 h-10 rounded-lg text-[#C41E3A]" (click)="salvarRascunho()">Salvar rascunho</button>
+            <button class="cursor-pointer bg-[#C41E3A] w-40 h-10 rounded-lg text-amber-50"
+                (click)="irParaRevisao()">Revisão</button>
+        </div>
+    </div>
+</section>

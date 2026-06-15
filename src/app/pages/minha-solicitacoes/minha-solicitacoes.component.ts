@@ -1,66 +1,43 @@
-import { Component } from '@angular/core';
+import { ChangeDetectionStrategy, Component, OnInit, inject, signal } from '@angular/core';
+import { MatDialog } from '@angular/material/dialog';
 import { TabelaSolicitacoesComponent } from '@app/components/tabela-solicitacoes/tabela-solicitacoes.component';
-import { RouterLink } from "@angular/router";
+import { ButtonGroupComponent } from '@app/shared/components/button-group/button-group.component';
 import { Solicitacao } from '@app/components/tabela-solicitacoes/interfaces/solicitacoes.interface';
-import { ButtonGroupComponent } from "@app/shared/components/button-group/button-group.component";
-
+import { AfastamentoService } from '@app/services/afastamento.service';
+import { SolicitacaoDetalheModalComponent } from '@app/components/solicitacao-detalhe-modal/solicitacao-detalhe-modal.component';
 
 @Component({
   selector: 'app-minha-solicitacoes',
-  imports: [TabelaSolicitacoesComponent, ButtonGroupComponent, RouterLink],
+  imports: [TabelaSolicitacoesComponent, ButtonGroupComponent],
   templateUrl: './minha-solicitacoes.component.html',
   styleUrl: './minha-solicitacoes.component.scss',
+  changeDetection: ChangeDetectionStrategy.OnPush,
 })
-export class MinhaSolicitacoesComponent {
+export class MinhaSolicitacoesComponent implements OnInit {
+  private readonly afastamentoService = inject(AfastamentoService);
+  private readonly dialog = inject(MatDialog);
 
-  solicitacoes: Solicitacao[] = [
-    {id: 1,
-      nomePM: '1º Ten PM Rodrigo Cardoso',
-      re:'99060-0', 
-      tipoAfastamento: 'Licença Prêmio',
-      dataPedido: '10/06/2026',
-      periodo: '30 dia(s)',
-      status: 'PENDENTE P-1',
-    },
-        {id: 1,
-      nomePM: 'Sd PM Hernany Bastos Valim',
-      re:'192486-9', 
-      tipoAfastamento: 'Dispensa do Serviço',
-      dataPedido: '12/06/2026',
-      periodo: '1 dia(s)',
-      status: 'EM HOMOLOGACAO',
-    },
-        {id: 1,
-      nomePM: 'Cb PM Paulo das Neves Coelho',
-      re:'145872-0', 
-      tipoAfastamento: 'Licença Prêmio',
-      dataPedido: '09/06/2026',
-      periodo: '30 dia(s)',
-      status: 'PUBLICADO',
-    },
-        {id: 1,
-      nomePM: '1º Sgt PM Lúcio de Assis',
-      re:'156879-0', 
-      tipoAfastamento: 'Nupcias',
-      dataPedido: '01/06/2026',
-      periodo: '08 dia(s)',
-      status: 'RASCUNHO',
-    },
-        {id: 1,
-      nomePM: 'Cap PM José Beraldo de Souza',
-      re:'133478-0', 
-      tipoAfastamento: 'Férias sobrestadas',
-      dataPedido: '10/06/2026',
-      periodo: '12 dia(s)',
-      status: 'PENDENTE P-1',
-    },
-]
+  readonly solicitacoes = signal<Solicitacao[]>([]);
 
-onAbrir(solicitacao: Solicitacao): void{
-  console.log("Abrir", solicitacao)
-}
+  ngOnInit(): void {
+    this.afastamentoService.listarSolicitacoes().subscribe(data => {
+      this.solicitacoes.set(data);
+    });
+  }
 
-onInsert():void {
+  onAbrir(solicitacao: Solicitacao): void {
+    const ref = this.dialog.open(SolicitacaoDetalheModalComponent, {
+      data: solicitacao,
+      width: '560px',
+      maxWidth: '95vw',
+    });
 
-}
+    ref.afterClosed().subscribe((result?: { excluir: boolean }) => {
+      if (result?.excluir) {
+        this.afastamentoService.deletarSolicitacao(solicitacao.id).subscribe(() => {
+          this.solicitacoes.update(lista => lista.filter(s => s.id !== solicitacao.id));
+        });
+      }
+    });
+  }
 }

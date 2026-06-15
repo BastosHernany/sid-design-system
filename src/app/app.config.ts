@@ -1,5 +1,6 @@
 import { ApplicationConfig, importProvidersFrom, provideZoneChangeDetection, } from '@angular/core';
 import { provideHttpClient, HttpClient, withInterceptorsFromDi } from '@angular/common/http';
+import { MAT_DATE_LOCALE, provideNativeDateAdapter } from '@angular/material/core';
 import { Observable } from 'rxjs';
 import { routes } from './app.routes';
 import {
@@ -39,6 +40,8 @@ export const appConfig: ApplicationConfig = {
   providers: [
     { provide: RouteReuseStrategy, useClass: CustomRouteReuseStrategy },
     provideAnimationsAsync(), // required animations providers
+    provideNativeDateAdapter(),
+    { provide: MAT_DATE_LOCALE, useValue: 'pt-BR' },
     provideZoneChangeDetection({ eventCoalescing: true }),
     provideRouter(
       routes,

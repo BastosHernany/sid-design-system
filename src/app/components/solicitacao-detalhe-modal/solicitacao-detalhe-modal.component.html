@@ -1,0 +1,98 @@
+<mat-dialog-content class="p-0!">
+
+    <!-- Step Indicator -->
+    <div class="flex items-start justify-center px-6 py-6 bg-gray-50 border-b border-border">
+        @for (fase of fases; track fase.status; let i = $index; let last = $last) {
+        <div class="flex items-center">
+            <div class="flex flex-col items-center gap-1.5">
+                <div class="w-7 h-7 rounded-full flex items-center justify-center text-xs font-bold shrink-0 transition-colors"
+                    [class]="isFaseAtingida(i) ? 'bg-[#C41E3A] text-white' : 'bg-gray-200 text-gray-400'">
+                    {{ i + 1 }}
+                </div>
+                <span class="text-[11px] text-center leading-tight w-20 transition-colors"
+                    [class]="isFaseAtingida(i) ? 'text-[#C41E3A] font-semibold' : 'text-gray-400'">
+                    {{ fase.label }}
+                </span>
+            </div>
+            @if (!last) {
+            <div class="h-0.5 w-14 mb-6 mx-1 transition-colors"
+                [class]="isFaseAtingida(i + 1) ? 'bg-[#C41E3A]' : 'bg-gray-200'">
+            </div>
+            }
+        </div>
+        }
+    </div>
+
+    <!-- Detalhes -->
+    <div class="px-6 py-5 flex flex-col gap-5">
+
+        <!-- Policial -->
+        <div>
+            <p class="text-xs font-semibold uppercase text-muted tracking-wider mb-3">Policial Militar</p>
+            <div class="grid grid-cols-2 gap-x-6 gap-y-3">
+                <div>
+                    <p class="text-xs text-muted">Nome</p>
+                    <p class="text-sm font-medium">{{ solicitacao.nomePM }}</p>
+                </div>
+                <div>
+                    <p class="text-xs text-muted">RE</p>
+                    <p class="text-sm font-medium">{{ solicitacao.re }}</p>
+                </div>
+                <div>
+                    <p class="text-xs text-muted">Posto / Graduação</p>
+                    <p class="text-sm font-medium">{{ solicitacao.postoGraduacao }}</p>
+                </div>
+                <div>
+                    <p class="text-xs text-muted">OPM</p>
+                    <p class="text-sm font-medium">{{ solicitacao.opm }}</p>
+                </div>
+            </div>
+        </div>
+
+        <mat-divider />
+
+        <!-- Afastamento -->
+        <div>
+            <p class="text-xs font-semibold uppercase text-muted tracking-wider mb-3">Dados do Afastamento</p>
+            <div class="grid grid-cols-2 gap-x-6 gap-y-3">
+                <div class="col-span-2">
+                    <p class="text-xs text-muted">Tipo de Afastamento</p>
+                    <p class="text-sm font-medium">{{ solicitacao.tipoAfastamento }}</p>
+                </div>
+                <div>
+                    <p class="text-xs text-muted">Data do Pedido</p>
+                    <p class="text-sm font-medium">{{ solicitacao.dataPedido | date:'dd/MM/yyyy' }}</p>
+                </div>
+                <div>
+                    <p class="text-xs text-muted">Duração</p>
+                    <p class="text-sm font-medium">{{ solicitacao.numeroDias }} dia(s)</p>
+                </div>
+                <div>
+                    <p class="text-xs text-muted">Início</p>
+                    <p class="text-sm font-medium">{{ solicitacao.dataInicio | date:'dd/MM/yyyy' }}</p>
+                </div>
+                <div>
+                    <p class="text-xs text-muted">Término</p>
+                    <p class="text-sm font-medium">{{ solicitacao.dataTermino | date:'dd/MM/yyyy' }}</p>
+                </div>
+                @if (solicitacao.observacao) {
+                <div class="col-span-2">
+                    <p class="text-xs text-muted">Observação</p>
+                    <p class="text-sm font-medium">{{ solicitacao.observacao }}</p>
+                </div>
+                }
+            </div>
+        </div>
+
+    </div>
+
+</mat-dialog-content>
+
+<mat-dialog-actions align="end" class="px-6 pb-4 gap-2">
+    @if (podeDeletar) {
+    <button mat-flat-button color="warn" (click)="onExcluir()" aria-label="Excluir solicitação">
+        Excluir Rascunho
+    </button>
+    }
+    <button mat-stroked-button (click)="onFechar()" aria-label="Fechar detalhes">Fechar</button>
+</mat-dialog-actions>

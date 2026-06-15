@@ -1,26 +1,21 @@
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
-import { FormControl, ReactiveFormsModule } from '@angular/forms';
 import { MatCard } from "@angular/material/card";
-import { MatDivider } from "@angular/material/divider";
-import { MaterialModule } from '@app/material.module';
-import { ButtonGroupComponent } from "@app/shared/components/button-group/button-group.component";
 import { Step, StepsComponent } from "@app/components/steps/steps.component";
-
-interface Policial {
-  re: string;
-}
+import { StepIdentificacaoComponent } from './steps/step-identificacao/step-identificacao.component';
+import { StepTipoDadosComponent } from './steps/step-tipo-dados/step-tipo-dados.component';
+import { StepRevisaoComponent } from './steps/step-revisao/step-revisao.component';
+import { Policial } from '@app/core/pm/pm.types';
 
 @Component({
   selector: 'app-nova-solicitacao',
-  imports: [MatCard, MatDivider, MaterialModule, ButtonGroupComponent, ReactiveFormsModule, StepsComponent],
+  imports: [MatCard, StepsComponent, StepIdentificacaoComponent, StepTipoDadosComponent, StepRevisaoComponent],
   templateUrl: './nova-solicitacao.component.html',
   styleUrl: './nova-solicitacao.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class NovaSolicitacaoComponent {
-  reControl = new FormControl('');
-  policial = signal<Policial | null>(null);
   activeStep = signal<number>(0);
+  policialAtual = signal<Policial | null>(null);
 
   readonly steps: Step[] = [
     { label: 'Identificacao' },
@@ -28,13 +23,16 @@ export class NovaSolicitacaoComponent {
     { label: 'Revisao' },
   ];
 
-  buscar(): void {
-    const re = this.reControl.value?.trim();
-    if (!re) return;
-    this.policial.set({ re });
+  avancarComPolicial(policial: Policial | null): void {
+    this.policialAtual.set(policial);
+    this.activeStep.update(s => s + 1);
   }
 
-  continuar(): void {
+  avancar(): void {
+    this.activeStep.update(s => s + 1);
+  }
 
+  voltar(): void {
+    this.activeStep.update(s => s - 1);
   }
 }

@@ -1,0 +1,38 @@
+<div class="fixed top-5 right-6 z-50 flex flex-col gap-2 pointer-events-none">
+    @for (toast of toastService.toasts(); track toast.id) {
+    <div class="toast-item pointer-events-auto w-120 rounded-md border px-4 py-3 shadow-md"
+        [class.toast-leaving]="toast.leaving"
+        [class.toast-error]="toast.type === 'error'"
+        [class.toast-warn]="toast.type === 'warn'"
+        [class.toast-success]="toast.type === 'success'"
+        role="alert"
+        [attr.aria-live]="toast.type === 'error' ? 'assertive' : 'polite'">
+        <div class="flex items-center justify-between">
+            <div class="flex items-center gap-2">
+                <i-tabler
+                    [name]="toast.type === 'error' ? 'circle-x' : toast.type === 'success' ? 'circle-check' : 'alert-triangle'"
+                    class="size-5"
+                    [class.text-red-500]="toast.type === 'error'"
+                    [class.text-amber-500]="toast.type === 'warn'"
+                    [class.text-green-600]="toast.type === 'success'" />
+                <span class="text-sm font-semibold"
+                    [class.text-red-500]="toast.type === 'error'"
+                    [class.text-amber-700]="toast.type === 'warn'"
+                    [class.text-green-700]="toast.type === 'success'">
+                    {{ toast.type === 'error' ? 'Erro' : toast.type === 'success' ? 'Sucesso' : 'Atenção' }}
+                </span>
+            </div>
+            <button (click)="toastService.dismiss(toast.id)" class="cursor-pointer"
+                [class.text-red-400]="toast.type === 'error'"
+                [class.text-amber-400]="toast.type === 'warn'"
+                [class.text-green-500]="toast.type === 'success'"
+                aria-label="Fechar notificação">
+                <i-tabler name="x" class="size-4" />
+            </button>
+        </div>
+        <p class="mt-1 ml-7 text-sm text-gray-800 font-medium">
+            {{ toast.message }}
+        </p>
+    </div>
+    }
+</div>
