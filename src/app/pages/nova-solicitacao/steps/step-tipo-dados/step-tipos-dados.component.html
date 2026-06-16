@@ -5,8 +5,8 @@
             <mat-form-field appearance="outline" class="hide-hint rounded-field w-90 px-5 py-3.5">
                 <mat-label>Selecione o tipo</mat-label>
                 <mat-select [formControl]="tipoAfastamentoControl">
-                    @for (tipo of tiposAfastamento; track tipo.value) {
-                    <mat-option [value]="tipo.value">{{ tipo.label }}</mat-option>
+                    @for (tipoAfastamento of tiposAfastamento; track tipoAfastamento.value) {
+                    <mat-option [value]="tipoAfastamento.value">{{ tipoAfastamento.label }}</mat-option>
                     }
                 </mat-select>
             </mat-form-field>

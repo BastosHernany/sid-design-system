@@ -1,20 +1,5 @@
 {
-  "solicitacoes": [
-    {
-      "nomePM": "Sd PM HERNANY BASTOS VALIM",
-      "re": "192486",
-      "postoGraduacao": "Sd PM",
-      "opm": "Batalhão de Choque - BChq",
-      "tipoAfastamento": "Dispensa do Serviço",
-      "dataInicio": "2026-06-15",
-      "dataTermino": "2026-06-16",
-      "numeroDias": 1,
-      "observacao": "Teste",
-      "dataPedido": "2026-06-15",
-      "status": "RASCUNHO",
-      "id": 1
-    }
-  ],
+  "solicitacoes": [],
   "policiais": [
     {
       "id": "1",

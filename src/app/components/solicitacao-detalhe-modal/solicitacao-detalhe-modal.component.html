@@ -1,6 +1,6 @@
 <mat-dialog-content class="p-0!">
 
-    <!-- Step Indicator -->
+
     <div class="flex items-start justify-center px-6 py-6 bg-gray-50 border-b border-border">
         @for (fase of fases; track fase.status; let i = $index; let last = $last) {
         <div class="flex items-center">
@@ -87,11 +87,12 @@
 
 </mat-dialog-content>
 
-<mat-dialog-actions class="px-6 pb-4 pt-4 gap-2">
+<mat-dialog-actions class="px-6 pb-4 pt-4 gap-2 bg-gray-200 border-t border-border">
     @if (podeDeletar) {
-    <button mat-flat-button (click)="Excluir()" aria-label="Excluir solicitação">
-        Excluir Rascunho
-    </button>
+        <button mat-flat-button (click)="Excluir()" aria-label="Excluir solicitação">
+            Excluir Rascunho
+        </button>
     }
-    <button mat-stroked-button (click)="Fechar()" aria-label="Fechar detalhes">Fechar</button>
+    <button mat-raised-button (click)="Fechar()" aria-label="Fechar detalhes">Fechar</button>
 </mat-dialog-actions>
+

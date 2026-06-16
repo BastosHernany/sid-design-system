@@ -5,15 +5,18 @@ import { ButtonGroupComponent } from '@app/shared/components/button-group/button
 import { Solicitacao } from '@app/components/tabela-solicitacoes/interfaces/solicitacoes.interface';
 import { AfastamentoService } from '@app/services/afastamento.service';
 import { SolicitacaoDetalheModalComponent } from '@app/components/solicitacao-detalhe-modal/solicitacao-detalhe-modal.component';
+import { RouterLink } from "@angular/router";
+import { ButtonPrimaryComponent } from "@app/shared/components/button-primary/button-primary.component";
 
 @Component({
   selector: 'app-minha-solicitacoes',
-  imports: [TabelaSolicitacoesComponent, ButtonGroupComponent],
+  imports: [TabelaSolicitacoesComponent, ButtonGroupComponent, RouterLink, ButtonPrimaryComponent],
   templateUrl: './minha-solicitacoes.component.html',
   styleUrl: './minha-solicitacoes.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class MinhaSolicitacoesComponent implements OnInit {
+  title = "Minhas Solicitações"
   private readonly afastamentoService = inject(AfastamentoService);
   private readonly dialog = inject(MatDialog);
 

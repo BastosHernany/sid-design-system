@@ -2,7 +2,7 @@ import { ChangeDetectionStrategy, Component, output } from '@angular/core';
 
 @Component({
   selector: 'app-step-revisao',
-  template: ``,
+  templateUrl: 'step-revisao.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class StepRevisaoComponent {

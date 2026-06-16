@@ -38,27 +38,28 @@ export class StepTipoDadosComponent {
   numeroDiasControl = new FormControl<number | null>(null);
   observacaoControl = new FormControl<string>('');
 
-  private readonly tipo = signal<string | null>(null);
+  private readonly tipoAfastamento = signal<string | null>(null);
   private readonly dataInicio = signal<Date | null>(null);
   private readonly rascunhoId = signal<number | null>(null);
 
-  readonly isDispensaServico = computed(() => this.tipo() === 'dispensa-servico');
-  private readonly limiteAtual = computed(() => LIMITE_DIAS[this.tipo() ?? ''] ?? null);
+  public readonly isDispensaServico = computed(() => this.tipoAfastamento() === 'dispensa-servico');
+  public readonly isLuto = computed(() => this.tipoAfastamento() === 'luto');
+  private readonly limiteAtual = computed(() => LIMITE_DIAS[this.tipoAfastamento() ?? ''] ?? null);
 
   readonly maxDataTermino = computed<Date | null>(() => {
-    const inicio = this.dataInicio();
+    const inicio = this.dataInicio()
     const limite = this.limiteAtual();
     if (!inicio || limite == null) return null;
-    const max = new Date(inicio);
-    max.setDate(max.getDate() + limite);
-    return max;
+    const maximoData = new Date(inicio);
+    maximoData.setDate(maximoData.getDate() + limite);
+    return maximoData;
   });
 
   constructor() {
     this.tipoAfastamentoControl.valueChanges
       .pipe(takeUntilDestroyed(this.destroyRef))
-      .subscribe(v => {
-        this.tipo.set(v);
+      .subscribe(novoTipoAfastamento => {
+        this.tipoAfastamento.set(novoTipoAfastamento);
         this.observacaoControl.setErrors(null);
         if (this.numeroDiasControl.value != null) {
           this.calcularTermino();
@@ -67,8 +68,8 @@ export class StepTipoDadosComponent {
 
     this.dataInicioControl.valueChanges
       .pipe(takeUntilDestroyed(this.destroyRef))
-      .subscribe(v => {
-        this.dataInicio.set(v);
+      .subscribe(novaDataInicio => {
+        this.dataInicio.set(novaDataInicio);
         if (this.numeroDiasControl.value != null) {
           this.calcularTermino();
         } else if (this.dataTerminoControl.value != null) {
@@ -82,10 +83,10 @@ export class StepTipoDadosComponent {
 
     this.numeroDiasControl.valueChanges
       .pipe(takeUntilDestroyed(this.destroyRef))
-      .subscribe(v => {
+      .subscribe(diasDigitados => {
         const limite = this.limiteAtual();
-        if (limite != null && v != null && v > limite) {
-          this.toastService.error(MENSAGENS_LIMITE[this.tipo()!] ?? `Este afastamento não pode ser maior de ${limite} dias`);
+        if (limite != null && diasDigitados != null && diasDigitados > limite) {
+          this.toastService.error(MENSAGENS_LIMITE[this.tipoAfastamento()!] ?? `Este afastamento não pode ser maior de ${limite} dias`);
           this.numeroDiasControl.setValue(limite, { emitEvent: false });
           this.calcularTermino();
           return;
@@ -95,13 +96,14 @@ export class StepTipoDadosComponent {
 
     this.observacaoControl.valueChanges
       .pipe(takeUntilDestroyed(this.destroyRef))
-      .subscribe(v => {
-        if (v?.trim()) {
+      .subscribe(textoObservacao => {
+        if (textoObservacao?.trim()) {
           this.observacaoControl.setErrors(null);
         }
       });
   }
 
+  //Chamado quando o usuário alterar a data de início e término, preenche automático o Número de dias
   private calcularDias(): void {
     const inicio = this.dataInicioControl.value;
     const termino = this.dataTerminoControl.value;
@@ -113,6 +115,7 @@ export class StepTipoDadosComponent {
     this.numeroDiasControl.setValue(dias > 0 ? dias : null, { emitEvent: false });
   }
 
+  //
   private calcularTermino(): void {
     const inicio = this.dataInicioControl.value;
     const limite = this.limiteAtual();
@@ -139,7 +142,7 @@ export class StepTipoDadosComponent {
 
   private construirPayload(status: StatusAfastamento): CriarSolicitacaoPayload {
     const policial = this.policial();
-    const tipo = this.tipo();
+    const tipo = this.tipoAfastamento();
     const label = this.tiposAfastamento.find(t => t.value === tipo)?.label ?? tipo ?? '';
     const inicio = this.dataInicioControl.value;
     const termino = this.dataTerminoControl.value;
@@ -185,13 +188,13 @@ export class StepTipoDadosComponent {
 
   readonly tiposAfastamento = [
     { value: 'dispensa-servico', label: 'Dispensa do Serviço' },
-    { value: 'dispensa-recompensa', label: 'Dispensa Recompensa' },
-    { value: 'licenca-premio', label: 'Licença Prêmio' },
-    { value: 'licenca-gestante', label: 'Licença Gestante' },
-    { value: 'licenca-paternidade', label: 'Licença Paternidade' },
-    { value: 'luto', label: 'Luto' },
-    { value: 'nupcias', label: 'Núpcias' },
-    { value: 'ferias-sobrestadas', label: 'Férias Sobrestadas' },
-    { value: 'licenca-premio-sobrestadas', label: 'Licença Prêmio Sobrestada' },
+    //{ value: 'dispensa-recompensa', label: 'Dispensa Recompensa' },
+    //{ value: 'licenca-premio', label: 'Licença Prêmio' },
+    //{ value: 'licenca-gestante', label: 'Licença Gestante' },
+    //{ value: 'licenca-paternidade', label: 'Licença Paternidade' },
+    //{ value: 'luto', label: 'Luto' },
+    //{ value: 'nupcias', label: 'Núpcias' },
+    //{ value: 'ferias-sobrestadas', label: 'Férias Sobrestadas' },
+    //{ value: 'licenca-premio-sobrestadas', label: 'Licença Prêmio Sobrestada' },
   ];
 }
