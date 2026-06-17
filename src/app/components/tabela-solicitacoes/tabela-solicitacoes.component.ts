@@ -13,7 +13,8 @@ export type StatusAfastamento =
   | 'RASCUNHO'
   | 'PENDENTE P-1'
   | 'EM HOMOLOGACAO'
-  | 'PUBLICADO';
+  | 'PUBLICADO'
+  | 'NEGADO';
 
 @Component({
   selector: 'app-tabela-solicitacoes',
@@ -48,6 +49,7 @@ export class TabelaSolicitacoesComponent implements AfterViewInit {
     'PENDENTE P-1',
     'EM HOMOLOGACAO',
     'PUBLICADO',
+    'NEGADO'
   ];
 
   filtros = new FormGroup({
@@ -100,6 +102,7 @@ export class TabelaSolicitacoesComponent implements AfterViewInit {
       'PENDENTE P-1': 'status-badge--pendente',
       'EM HOMOLOGACAO': 'status-badge--homologacao',
       'PUBLICADO': 'status-badge--publicado',
+      'NEGADO': 'status-badge--negado'
     };
     return map[status] ?? '';
   }

@@ -11,22 +11,26 @@
     white-space: nowrap;
 
     &--rascunho {
-        background-color: #f1f3f5;
-        color: #6c757d;
+        background-color: #E5E7EB;
+        color: #6b7079;
     }
 
     &--pendente {
-        background-color: #fff3e0;
-        color: #e65100;
+        background-color: #FFE7CE;
+        color: #FF850A;
     }
 
     &--homologacao {
-        background-color: #e3f2fd;
-        color: #1565c0;
+        background-color: #D4E7FC;
+        color: #2A89EF;
     }
 
     &--publicado {
-        background-color: #e8f5e9;
-        color: #2e7d32;
+        background-color: #D0F2E4;
+        color: #15BE78;
+    }
+        &--negado {
+        background-color: #FAD2D6;
+        color: #E61E32;
     }
 }

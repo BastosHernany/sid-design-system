@@ -23,7 +23,7 @@
                 </span>
             </div>
             <button (click)="toastService.dismiss(toast.id)" class="cursor-pointer"
-                [class.text-red-400]="toast.type === 'error'"
+                [class.text-red-500]="toast.type === 'error'"
                 [class.text-amber-400]="toast.type === 'warn'"
                 [class.text-green-500]="toast.type === 'success'"
                 aria-label="Fechar notificação">

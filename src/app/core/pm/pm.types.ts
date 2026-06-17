@@ -4,7 +4,7 @@ export interface PM {
     posto: string,
     nome: string,
     nomeGuerra: string,
-    opmAtual: number,
+    opm: number,
     opmEfetiva: number,
     opmDesricao: string,
     slgcod: number,
@@ -17,7 +17,6 @@ export interface Policial {
     re: string;
     nomeCompleto: string;
     postoGraduacao: string;
-    tipo: 'oficial' | 'praca';
     cpf: string;
     opm: string;
 }

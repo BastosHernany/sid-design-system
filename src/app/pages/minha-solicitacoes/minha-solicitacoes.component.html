@@ -1,20 +1,18 @@
 <section>
     <div class="flex justify-between">
         <h1 class="text-xl">Minhas Solicitações</h1>
-        
-<div>
-            <!-- <button class="w-44 h-11 cursor-pointer bg-[#C41E3A] rounded-xl text-amber-50" routerLink="/solicitacoes/nova-solicitacao">Nova Solicitação</button> -->
-             <app-button-primary label="XPTO" routerLink="/solicitacoes/nova-solicitacao"></app-button-primary>
-</div>
-
-<!--         <app-button-group [actions]="{
-                goBack: { show: true },
-                insert: { show: true, route: ['/solicitacoes/nova-solicitacao']},
-                save:   { show: true },
-                edit:   { show: true }
-}" /> -->
-
+        <h2 class="text-xl">Minhas Solicitações</h2>
+        <h3 class="text-xl">Minhas Solicitações</h3>
+        <h4 class="text-xl">Minhas Solicitações</h4>
+        <h5 class="text-xl">Minhas Solicitações</h5>
+        <h6 class="text-xl">Minhas Solicitações</h6>
+        <div>
+            <app-button-primary label="Nova solicitação" routerLink="/solicitacoes/nova-solicitacao" [mostrarIcone]="true" nomeIcone="save" ></app-button-primary>
+            <app-button-secondary></app-button-secondary>
+        </div>
     </div>
+
+
     <div>
         <app-tabela-solicitacoes class="px-9" [solicitacoes]="solicitacoes()"
             (abrirSolicitacao)="onAbrir($event)"></app-tabela-solicitacoes>
@@ -22,3 +20,7 @@
 </section>
 
 <app-button-group></app-button-group>
+
+<mat-checkbox></mat-checkbox>
+<mat-button-toggle></mat-button-toggle>
+<mat-slide-toggle></mat-slide-toggle>

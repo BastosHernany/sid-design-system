@@ -1,11 +1,5 @@
 <div class="flex justify-between px-5 py-4">
-    <h1 class="text-xl">Informações do Policial Militar</h1>
-<!--     <app-button-group [actions]="{
-        goBack: { show: true, route: ['/main'] },
-        insert: { show: false },
-        save:   { show: false },
-        edit:   { show: false }
-    }" /> -->
+    <h1 class="text-xl">Informações do Policial Militar</h1> 
 </div>
 <mat-divider></mat-divider>
 
@@ -31,7 +25,7 @@
             <input matInput [value]="dadosPolicial.re" readonly>
         </mat-form-field>
         <mat-form-field appearance="outline" class="hide-hint rounded-field w-75 px-3.5 py-8 pointer-events-none">
-            <mat-label>{{ labelPostoGraduacao() }}</mat-label>
+            <mat-label>Posto/Grad</mat-label>
             <input matInput [value]="dadosPolicial.postoGraduacao" readonly>
         </mat-form-field>
         <mat-form-field appearance="outline" class="hide-hint rounded-field w-90 px-3.5 py-8 pointer-events-none">

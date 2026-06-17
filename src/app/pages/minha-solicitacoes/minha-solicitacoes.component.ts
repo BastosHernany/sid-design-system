@@ -1,16 +1,21 @@
 import { ChangeDetectionStrategy, Component, OnInit, inject, signal } from '@angular/core';
 import { MatDialog } from '@angular/material/dialog';
 import { TabelaSolicitacoesComponent } from '@app/components/tabela-solicitacoes/tabela-solicitacoes.component';
-import { ButtonGroupComponent } from '@app/shared/components/button-group/button-group.component';
+
 import { Solicitacao } from '@app/components/tabela-solicitacoes/interfaces/solicitacoes.interface';
 import { AfastamentoService } from '@app/services/afastamento.service';
 import { SolicitacaoDetalheModalComponent } from '@app/components/solicitacao-detalhe-modal/solicitacao-detalhe-modal.component';
 import { RouterLink } from "@angular/router";
 import { ButtonPrimaryComponent } from "@app/shared/components/button-primary/button-primary.component";
+import { ButtonSecondaryComponent } from "@app/shared/components/button-secondary/button-secondary.component";
+import { ButtonGroupComponent } from "@app/shared/components/button-group/button-group.component";
+import { MatCheckbox } from "@angular/material/checkbox";
+import { MatButtonToggle } from "@angular/material/button-toggle";
+import { MaterialModule } from "@app/material.module";
 
 @Component({
   selector: 'app-minha-solicitacoes',
-  imports: [TabelaSolicitacoesComponent, ButtonGroupComponent, RouterLink, ButtonPrimaryComponent],
+  imports: [TabelaSolicitacoesComponent, RouterLink, ButtonPrimaryComponent, ButtonSecondaryComponent, ButtonGroupComponent, MatCheckbox, MatButtonToggle, MaterialModule],
   templateUrl: './minha-solicitacoes.component.html',
   styleUrl: './minha-solicitacoes.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,

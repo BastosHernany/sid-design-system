@@ -2,14 +2,14 @@ import { ChangeDetectionStrategy, Component, computed, inject, output, signal } 
 import { FormControl, ReactiveFormsModule, Validators } from '@angular/forms';
 import { MatDivider } from '@angular/material/divider';
 import { MaterialModule } from '@app/material.module';
-import { ButtonGroupComponent } from '@app/shared/components/button-group/button-group.component';
+
 import { AfastamentoService } from '@app/services/afastamento.service';
-import { Policial } from '@app/core/pm/pm.types';
+import { PM, Policial } from '@app/core/pm/pm.types';
 import { ToastService } from '@app/shared/components/toast/toast.service';
 
 @Component({
   selector: 'app-step-identificacao',
-  imports: [MatDivider, MaterialModule, ButtonGroupComponent, ReactiveFormsModule],
+  imports: [MatDivider, MaterialModule, ReactiveFormsModule],
   templateUrl: './step-identificacao.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
@@ -28,9 +28,10 @@ export class StepIdentificacaoComponent {
   policial = signal<Policial | null>(null);
   buscaRealizada = signal(false);
 
-  readonly labelPostoGraduacao = computed(() =>
-    this.policial()?.tipo === 'oficial' ? 'Posto' : 'Graduação'
-  );
+
+  //readonly labelPostoGraduacao = computed(() =>
+    //this.policial()?.tipo === 'oficial' ? 'Posto' : 'Graduação'
+  //);
 
   buscar(): void {
     this.reValidacao.markAsTouched();

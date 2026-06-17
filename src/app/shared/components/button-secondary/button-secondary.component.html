@@ -1,0 +1,10 @@
+<div>
+    <button
+        class="w-40 h-10 text-[16px] cursor-pointer rounded-md bg-[#FFFFFF] border border-solid border-[#C41E3A] text-[#94162B] transition-colors duration-500 hover:bg-amber-50 flex items-center justify-center gap-1"
+        [routerLink]="routerLink()" (click)="executarAcao()">
+        @if (mostrarIcone() && nomeIcone()) {
+        <span class="material-icons text-[16px]">{{ nomeIcone()}}</span>
+        }
+        {{ label() }}
+    </button>
+</div>
