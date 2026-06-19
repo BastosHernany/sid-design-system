@@ -1,10 +1,11 @@
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
 import { MatCard } from "@angular/material/card";
-import { Step, StepsComponent } from "@app/components/steps/steps.component";
+//import { Step, StepsComponent } from "@app/shared/components/long-step/long-step.component";
 import { StepIdentificacaoComponent } from './steps/step-identificacao/step-identificacao.component';
 import { StepTipoDadosComponent } from './steps/step-tipo-dados/step-tipo-dados.component';
 import { StepRevisaoComponent } from './steps/step-revisao/step-revisao.component';
 import { Policial } from '@app/core/pm/pm.types';
+import { Step, StepsComponent } from '@app/shared/components/long-step/long-step.component';
 
 @Component({
   selector: 'app-nova-solicitacao',

@@ -6,10 +6,11 @@ import { MaterialModule } from '@app/material.module';
 import { AfastamentoService } from '@app/services/afastamento.service';
 import { PM, Policial } from '@app/core/pm/pm.types';
 import { ToastService } from '@app/shared/components/toast/toast.service';
+import { ButtonPrimaryComponent } from "@app/shared/components/button-primary/button-primary.component";
 
 @Component({
   selector: 'app-step-identificacao',
-  imports: [MatDivider, MaterialModule, ReactiveFormsModule],
+  imports: [MatDivider, MaterialModule, ReactiveFormsModule, ButtonPrimaryComponent],
   templateUrl: './step-identificacao.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
@@ -52,6 +53,7 @@ export class StepIdentificacaoComponent {
       this.buscaRealizada.set(true);
       this.policial.set(policial);
     });
+
   }
 
   Continuar(): void {

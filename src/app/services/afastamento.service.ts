@@ -30,4 +30,5 @@ export class AfastamentoService {
   deletarSolicitacao(id: number): Observable<void> {
     return this.http.delete<void>(`${environment.apiUrl}/solicitacoes/${id}`);
   }
+
 }

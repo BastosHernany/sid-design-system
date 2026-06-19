@@ -11,11 +11,11 @@ export class ButtonPrimaryComponent {
 
   label = input<string>('Botão Primário');
   routerLink = input<string | any[] | null>(null);
-  mostrarIcone = input<boolean>(false);
-  nomeIcone = input<string>('');
+  showIcon = input<boolean>(false);
+  nameIcon = input<string>('');
 
   onClick = output<void>();
-  executarAcao(): void {
+  executeAction(): void {
     this.onClick.emit();
   }
 

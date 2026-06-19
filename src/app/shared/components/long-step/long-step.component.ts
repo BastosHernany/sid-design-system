@@ -6,7 +6,7 @@ export interface Step {
 
 @Component({
   selector: 'app-steps',
-  templateUrl: './steps.component.html',
+  templateUrl: './long-step.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class StepsComponent {

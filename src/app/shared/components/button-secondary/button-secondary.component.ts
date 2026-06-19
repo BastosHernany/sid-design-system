@@ -11,11 +11,11 @@ export class ButtonSecondaryComponent {
 
     label = input<string>('Botão Secundário');
     routerLink = input<string | any[] | null>(null);
-    mostrarIcone = input<boolean>(false);
-    nomeIcone = input<string>('');
+    showIcon = input<boolean>(false);
+    nameIcon = input<string>('');
 
   onClick = output<void>();
-  executarAcao(): void {
+  executeAction(): void {
     this.onClick.emit();
   }
 
