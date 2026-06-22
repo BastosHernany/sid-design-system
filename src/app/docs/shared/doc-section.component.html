@@ -1,0 +1,25 @@
+<section class="mb-10">
+  @if (title()) {
+    <h2 class="text-lg font-semibold text-slate-800 mb-3">{{ title() }}</h2>
+  }
+
+  <div class="rounded-xl border border-slate-200 overflow-hidden">
+    @if (hasPreview()) {
+      <div class="p-6 bg-white flex flex-wrap gap-4 items-center justify-center min-h-24 border-b border-slate-200">
+        <ng-content select="[preview]" />
+      </div>
+    }
+
+    @if (hasCode()) {
+      <div class="bg-slate-900 p-4 overflow-x-auto">
+        <pre class="text-sm text-slate-100 font-mono whitespace-pre"><ng-content select="[code]" /></pre>
+      </div>
+    }
+
+    @if (!hasPreview() && !hasCode()) {
+      <div class="p-6 bg-white">
+        <ng-content />
+      </div>
+    }
+  </div>
+</section>

@@ -1,0 +1,28 @@
+<div class="max-w-3xl">
+  <h1 class="text-3xl font-bold text-slate-900 mb-2">CRUD Completo</h1>
+  <p class="text-slate-500 mb-8">
+    Gera uma tela completa de cadastro com listagem, formulário e visualização
+    usando o Schematic <code class="bg-slate-100 px-1 rounded text-red-700">generate-crud</code>.
+  </p>
+
+  <app-doc-section title="Gerando via Schematic" [hasPreview]="false">
+    <div code>{{ codeSchematic }}</div>
+  </app-doc-section>
+
+  <app-doc-section title="Estrutura gerada" [hasPreview]="false" [hasCode]="false">
+    <div class="text-sm text-slate-600 font-mono space-y-1">
+      <p>📁 src/app/pages/usuarios/</p>
+      <p class="pl-4">├── list/ — listagem com paginação e filtros</p>
+      <p class="pl-4">├── form/ — formulário de criação e edição</p>
+      <p class="pl-4">└── view/ — visualização somente leitura</p>
+    </div>
+  </app-doc-section>
+
+  <app-doc-section title="Componentes usados internamente" [hasPreview]="false" [hasCode]="false">
+    <div class="text-sm text-slate-600 space-y-2">
+      <p><code class="bg-slate-100 px-1 rounded text-red-700">CrudContainerListComponent</code> — listagem com sorting e paginação</p>
+      <p><code class="bg-slate-100 px-1 rounded text-red-700">CrudContainerFormComponent</code> — formulário reativo</p>
+      <p><code class="bg-slate-100 px-1 rounded text-red-700">CrudContainerViewComponent</code> — modo leitura</p>
+    </div>
+  </app-doc-section>
+</div>

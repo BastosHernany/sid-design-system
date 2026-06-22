@@ -1,0 +1,73 @@
+<div class="max-w-3xl">
+  <h1 class="text-3xl font-bold text-slate-900 mb-2">Breadcrumb</h1>
+  <p class="text-slate-500 mb-8">
+    Indica ao usuário onde ele está na hierarquia de navegação. Exibido no topo das páginas internas.
+  </p>
+
+  <app-doc-section title="Preview" [hasCode]="false">
+    <div preview class="w-full">
+      <app-breadcrumb [items]="previewItems" />
+    </div>
+  </app-doc-section>
+
+  <app-doc-section title="Uso básico" [hasPreview]="false">
+    <div code>{{ codeBasic }}</div>
+  </app-doc-section>
+
+  <app-doc-section title="Definindo os itens no componente" [hasPreview]="false">
+    <div code>{{ codeItems }}</div>
+  </app-doc-section>
+
+  <app-doc-section title="Importação" [hasPreview]="false">
+    <div code>{{ codeImport }}</div>
+  </app-doc-section>
+
+  <app-doc-section title="API" [hasPreview]="false" [hasCode]="false">
+    <div>
+      <table class="w-full text-sm text-left">
+        <thead class="bg-slate-50 text-slate-500 uppercase text-xs">
+          <tr>
+            <th class="px-4 py-3 font-semibold">Nome</th>
+            <th class="px-4 py-3 font-semibold">Tipo</th>
+            <th class="px-4 py-3 font-semibold">Padrão</th>
+            <th class="px-4 py-3 font-semibold">Descrição</th>
+          </tr>
+        </thead>
+        <tbody class="divide-y divide-slate-100">
+          <tr>
+            <td class="px-4 py-3 font-mono text-red-700">items</td>
+            <td class="px-4 py-3 text-slate-600">BreadcrumbItem[]</td>
+            <td class="px-4 py-3 text-slate-400">[]</td>
+            <td class="px-4 py-3 text-slate-600">Lista de itens do breadcrumb. O último item é tratado como página atual (sem link)</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <p class="mt-4 text-sm text-slate-500 font-semibold">BreadcrumbItem</p>
+      <table class="w-full text-sm text-left mt-2">
+        <thead class="bg-slate-50 text-slate-500 uppercase text-xs">
+          <tr>
+            <th class="px-4 py-3 font-semibold">Propriedade</th>
+            <th class="px-4 py-3 font-semibold">Tipo</th>
+            <th class="px-4 py-3 font-semibold">Obrigatório</th>
+            <th class="px-4 py-3 font-semibold">Descrição</th>
+          </tr>
+        </thead>
+        <tbody class="divide-y divide-slate-100">
+          <tr>
+            <td class="px-4 py-3 font-mono text-red-700">label</td>
+            <td class="px-4 py-3 text-slate-600">string</td>
+            <td class="px-4 py-3 text-slate-400">Sim</td>
+            <td class="px-4 py-3 text-slate-600">Texto exibido no item</td>
+          </tr>
+          <tr>
+            <td class="px-4 py-3 font-mono text-red-700">link</td>
+            <td class="px-4 py-3 text-slate-600">string</td>
+            <td class="px-4 py-3 text-slate-400">Não</td>
+            <td class="px-4 py-3 text-slate-600">Rota de navegação. Omitir no último item (página atual)</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </app-doc-section>
+</div>

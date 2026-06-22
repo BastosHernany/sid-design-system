@@ -1,0 +1,22 @@
+<div class="max-w-3xl">
+  <h1 class="text-3xl font-bold text-slate-900 mb-2">Layouts</h1>
+  <p class="text-slate-500 mb-8">
+    Componentes de layout estrutural para organizar o conteúdo das páginas. Todos os layouts são standalone e se adaptam ao conteúdo via slots de conteúdo.
+  </p>
+
+  <app-doc-section title="Layouts disponíveis" [hasPreview]="false" [hasCode]="false">
+    <div class="space-y-4">
+      @for (layout of layouts; track layout.name) {
+        <div class="border border-slate-200 rounded-lg p-4">
+          <p class="font-semibold text-slate-800 mb-1">{{ layout.name }}</p>
+          <p class="text-sm text-slate-500 mb-2">{{ layout.description }}</p>
+          <code class="text-xs bg-slate-100 px-2 py-1 rounded text-red-700">{{ layout.selector }}</code>
+        </div>
+      }
+    </div>
+  </app-doc-section>
+
+  <app-doc-section title="Importação" [hasPreview]="false">
+    <div code>{{ "import { SidebarContentLayoutComponent } from '@app/layouts/content-layouts/sidebar-content/sidebar-content-layout.component';" }}</div>
+  </app-doc-section>
+</div>

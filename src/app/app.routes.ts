@@ -1,6 +1,6 @@
 import { Routes } from '@angular/router';
 import { FullComponent } from './layouts/menus/full.component';
-import { MainComponent } from './pages/main/main.component';
+import { DocsHomeComponent } from './docs/home/docs-home.component';
 
 export const routes: Routes = [
   {
@@ -14,7 +14,15 @@ export const routes: Routes = [
       },
       {
         path: 'main',
-        component: MainComponent,
+        component: DocsHomeComponent,
+      },
+      {
+        path: 'developers',
+        loadChildren: () => import('./docs/docs.routes').then(m => m.DOCS_DEV_ROUTES),
+      },
+      {
+        path: 'designers',
+        loadChildren: () => import('./docs/docs.routes').then(m => m.DOCS_DESIGN_ROUTES),
       },
     ],
   },

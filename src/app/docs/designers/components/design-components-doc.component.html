@@ -1,0 +1,39 @@
+<div class="max-w-3xl">
+  <h1 class="text-3xl font-bold text-slate-900 mb-2">Componentes — Visão Geral</h1>
+  <p class="text-slate-500 mb-8">
+    Todos os componentes do SID estão disponíveis no Figma e como código Angular. A correspondência é 1:1 —
+    o que você projeta no Figma é o que o desenvolvedor implementa com o mesmo nome de componente.
+  </p>
+
+  <app-doc-section title="Mapeamento Figma → Código" [hasPreview]="false" [hasCode]="false">
+    <div>
+      <table class="w-full text-sm text-left">
+        <thead class="bg-slate-50 text-slate-500 uppercase text-xs">
+          <tr>
+            <th class="px-4 py-3 font-semibold">Componente Figma</th>
+            <th class="px-4 py-3 font-semibold">Seletor Angular</th>
+            <th class="px-4 py-3 font-semibold">Seção Dev</th>
+          </tr>
+        </thead>
+        <tbody class="divide-y divide-slate-100">
+          @for (item of components; track item.figma) {
+            <tr>
+              <td class="px-4 py-3 font-semibold text-slate-700">{{ item.figma }}</td>
+              <td class="px-4 py-3 font-mono text-red-700 text-xs">{{ item.selector }}</td>
+              <td class="px-4 py-3 text-slate-500">{{ item.section }}</td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  </app-doc-section>
+
+  <app-doc-section title="Acesso ao Figma" [hasPreview]="false" [hasCode]="false">
+    <div>
+      <p class="text-sm text-slate-600">
+        Os componentes estão organizados no Figma seguindo a mesma estrutura desta documentação.
+        Solicite acesso ao arquivo Figma do SID ao seu líder de design ou ao time de UX da PMESP.
+      </p>
+    </div>
+  </app-doc-section>
+</div>

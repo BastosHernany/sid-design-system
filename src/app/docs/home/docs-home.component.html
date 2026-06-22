@@ -1,0 +1,67 @@
+<div class="flex flex-col min-h-[calc(100vh-64px)]">
+
+  <!-- Hero Section -->
+  <section class="flex-1 flex flex-col items-center justify-center px-6 py-20 text-center bg-linear-to-b from-white to-slate-50">
+<!--     <img
+      ngSrc="/assets/images/logos/Logo-sid.svg"
+      alt="SID Design System"
+      width="200"
+      height="80"
+      class="mb-8"
+      priority
+    /> -->
+
+    <h1 class="text-4xl font-bold text-slate-900 mb-4">SID Design System</h1>
+
+    <p class="text-lg text-slate-500 max-w-xl leading-relaxed mb-10">
+      Componentes, padrões e guias para times de desenvolvimento e design da Seçao de Informática e Desenvolvimento da DP.
+      Consistência e agilidade desde o protótipo até a entrega.
+    </p>
+
+    <div class="flex gap-4 flex-wrap justify-center">
+      <app-button-primary
+        label="Desenvolvedores"
+        [routerLink]="['/developers']"
+        [showIcon]="true"
+        nameIcon="code"
+      />
+      <app-button-secondary
+        label="Designers"
+        [routerLink]="['/designers']"
+        [showIcon]="true"
+        nameIcon="palette"
+      />
+    </div>
+  </section>
+
+  <!-- Tech Stack Section -->
+  <section class="py-16 px-6 bg-white border-t border-slate-100">
+    <div class="max-w-4xl mx-auto">
+      <p class="text-center text-xs font-semibold text-slate-400 uppercase tracking-widest mb-8">
+        Tecnologias utilizadas
+      </p>
+
+      <div class="flex flex-wrap items-center justify-center gap-4">
+        @for (tech of techStack; track tech.name) {
+          <div
+            class="flex items-center gap-2 px-5 py-3 rounded-xl border border-slate-200 shadow-sm"
+            [style.background-color]="tech.color"
+          >
+            @if (tech.imageSrc) {
+              <img
+                [ngSrc]="tech.imageSrc"
+                [alt]="tech.imageAlt ?? tech.name"
+                width="24"
+                height="24"
+              />
+            }
+            <span class="text-sm font-semibold" [style.color]="tech.textColor">
+              {{ tech.name }}
+            </span>
+          </div>
+        }
+      </div>
+    </div>
+  </section>
+
+</div>

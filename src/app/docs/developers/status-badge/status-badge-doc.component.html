@@ -1,0 +1,33 @@
+<div class="max-w-3xl">
+  <h1 class="text-3xl font-bold text-slate-900 mb-2">Status Badge</h1>
+  <p class="text-slate-500 mb-8">
+    Exibe o status de um registro com cor e rótulo. Suporta os estados: ativo, inativo, pendente, erro e alerta.
+  </p>
+
+  <app-doc-section title="Uso básico" [hasPreview]="false">
+    <div code>{{ codeBasic }}</div>
+  </app-doc-section>
+
+  <app-doc-section title="Importação" [hasPreview]="false">
+    <div code>{{ codeImport }}</div>
+  </app-doc-section>
+
+  <app-doc-section title="Cores disponíveis" [hasPreview]="false" [hasCode]="false">
+    <div>
+      <p class="text-sm text-slate-500 mb-3">
+        Definidas pelas variáveis CSS em <code class="bg-slate-100 px-1 rounded text-red-700">src/globals.css</code>:
+      </p>
+      <div class="flex flex-wrap gap-3">
+        @for (badge of badgeColors; track badge.name) {
+          <span
+            class="px-3 py-1 rounded-full text-xs font-semibold"
+            [style.background-color]="badge.bg"
+            [style.color]="badge.label"
+          >
+            {{ badge.name }}
+          </span>
+        }
+      </div>
+    </div>
+  </app-doc-section>
+</div>

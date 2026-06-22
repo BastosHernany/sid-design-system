@@ -1,0 +1,56 @@
+<div class="max-w-3xl">
+  <h1 class="text-3xl font-bold text-slate-900 mb-2">Schematics</h1>
+  <p class="text-slate-500 mb-8">
+    O SID Design System é distribuído como um Schematic Angular
+    (<code class="bg-slate-100 px-1 rounded text-red-700">&#64;rodrigo3v/schematics-s1d3s</code>).
+    Em vez de instalar uma lib de componentes, você adiciona o schematic ao projeto
+    e usa os geradores para criar telas completas.
+  </p>
+
+  <app-doc-section title="1. Instalar em um projeto existente" [hasPreview]="false">
+    <div code>{{ codeNgAdd }}</div>
+  </app-doc-section>
+
+  <app-doc-section title="2. Criar um novo projeto com o Schematic" [hasPreview]="false">
+    <div code>{{ codeNgNew }}</div>
+  </app-doc-section>
+
+  <app-doc-section title="Geradores disponíveis" [hasPreview]="false" [hasCode]="false">
+    <div>
+      <table class="w-full text-sm text-left">
+        <thead class="bg-slate-50 text-slate-500 uppercase text-xs">
+          <tr>
+            <th class="px-4 py-3 font-semibold">Schematic</th>
+            <th class="px-4 py-3 font-semibold">Descrição</th>
+          </tr>
+        </thead>
+        <tbody class="divide-y divide-slate-100">
+          <tr>
+            <td class="px-4 py-3 font-mono text-red-700">ng-new</td>
+            <td class="px-4 py-3 text-slate-600">Cria novo projeto Angular com estrutura SID</td>
+          </tr>
+          <tr>
+            <td class="px-4 py-3 font-mono text-red-700">ng-add</td>
+            <td class="px-4 py-3 text-slate-600">Adiciona estrutura SID a projeto existente</td>
+          </tr>
+          <tr>
+            <td class="px-4 py-3 font-mono text-red-700">generate-crud</td>
+            <td class="px-4 py-3 text-slate-600">Gera CRUD completo (list + form + view)</td>
+          </tr>
+          <tr>
+            <td class="px-4 py-3 font-mono text-red-700">generate-crud-form</td>
+            <td class="px-4 py-3 text-slate-600">Gera apenas o formulário de cadastro</td>
+          </tr>
+          <tr>
+            <td class="px-4 py-3 font-mono text-red-700">generate-crud-list</td>
+            <td class="px-4 py-3 text-slate-600">Gera apenas a listagem</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </app-doc-section>
+
+  <app-doc-section title="Exemplo: gerar CRUD de usuários" [hasPreview]="false">
+    <div code>{{ codeCrud }}</div>
+  </app-doc-section>
+</div>

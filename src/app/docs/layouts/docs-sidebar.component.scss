@@ -1,0 +1,33 @@
+ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.back-link {
+  color: #C41E3A;
+  text-decoration: none;
+
+  &:hover {
+    color: #94162B;
+  }
+}
+
+.sidebar-link {
+  display: block;
+  padding: 6px 12px;
+  border-left: 2px solid transparent;
+  color: #64748B;
+  text-decoration: none;
+  transition: color 0.15s ease, border-color 0.15s ease;
+
+  &:hover {
+    color: #C41E3A;
+  }
+
+  &.active {
+    border-left-color: #C41E3A;
+    color: #C41E3A;
+    font-weight: 600;
+  }
+}

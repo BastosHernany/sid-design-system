@@ -1,0 +1,29 @@
+<div class="max-w-3xl">
+  <h1 class="text-3xl font-bold text-slate-900 mb-2">Tipografia</h1>
+  <p class="text-slate-500 mb-8">
+    O SID utiliza a família <strong>Roboto</strong> como fonte principal, importada globalmente via <code class="bg-slate-100 px-1 rounded text-red-700">globals.css</code>.
+    A escala de tamanhos segue os utilitários do Tailwind CSS.
+  </p>
+
+  <app-doc-section title="Escala tipográfica" [hasPreview]="false" [hasCode]="false">
+    <div class="space-y-5">
+      @for (item of typographyScale; track item.class) {
+        <div class="flex items-baseline gap-4 pb-4 border-b border-slate-100 last:border-0">
+          <div class="w-28 shrink-0">
+            <code class="text-xs text-red-700 bg-slate-100 px-1 rounded">{{ item.class }}</code>
+          </div>
+          <span [class]="item.class + ' text-slate-900'">{{ item.label }}</span>
+        </div>
+      }
+    </div>
+  </app-doc-section>
+
+  <app-doc-section title="Pesos disponíveis" [hasPreview]="false" [hasCode]="false">
+    <div class="flex flex-wrap gap-6">
+      <span class="font-normal text-slate-700">font-normal — Regular</span>
+      <span class="font-medium text-slate-700">font-medium — Medium</span>
+      <span class="font-semibold text-slate-700">font-semibold — Semibold</span>
+      <span class="font-bold text-slate-700">font-bold — Bold</span>
+    </div>
+  </app-doc-section>
+</div>

@@ -1,25 +1,16 @@
-@if(pageInfo?.['title'] != 'Modern' && pageInfo?.['title'] != 'eCommerce' && pageInfo?.['title'] != 'Music' &&
-pageInfo?.['title'] != 'General'){
-<div class="bg-gray-50 py-1 px-4 overflow-hidden">
-  <div class="grid grid-cols-12">
-    <div class="col-span-12 sm:col-span-8">
-      <div class="flex items-center overflow-hidden">
-        <ul class="breadcrumb">
-          @for (url of pageInfo?.['urls']; track url.url;let index = $index,last
-          = $last ) { @if(!last){
-
-          <li class="breadcrumb-item" [routerLink]="url.url">
-            <a [routerLink]="url.url">{{ url.title }}</a>
-          </li>
-          }@else {
-          <li class="breadcrumb-item">
-            <i-tabler name="chevron-right" class="size-6!"></i-tabler>
-          </li>
-          <li class="breadcrumb-item active text-sm">{{ url.title }}</li>
-          } }
-        </ul>
-      </div>
-    </div>
-  </div>
-</div>
-}
+<nav aria-label="breadcrumb" class="bg-gray-50 py-1 px-4 overflow-hidden">
+  <ol class="breadcrumb flex items-center gap-1">
+    @for (item of items(); track item.label; let last = $last) {
+      @if (!last) {
+        <li class="breadcrumb-item">
+          <a [routerLink]="item.link" class="text-sm text-[#C41E3A] hover:text-[#C41E3A] hover:underline">{{ item.label }}</a>
+        </li>
+        <li aria-hidden="true">
+          <i-tabler name="chevron-right" class="size-4 text-[#94162B]"></i-tabler>
+        </li>
+      } @else {
+        <li class="breadcrumb-item active text-sm text-slate-500" aria-current="page">{{ item.label }}</li>
+      }
+    }
+  </ol>
+</nav>

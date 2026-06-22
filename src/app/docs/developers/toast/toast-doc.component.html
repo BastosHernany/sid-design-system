@@ -1,0 +1,59 @@
+<div class="max-w-3xl">
+  <h1 class="text-3xl font-bold text-slate-900 mb-2">Toast</h1>
+  <p class="text-slate-500 mb-8">
+    Notificações temporárias no canto da tela. Use o <code class="bg-slate-100 px-1 rounded text-red-700">ToastService</code>
+    para disparar toasts de sucesso, erro ou alerta a partir de qualquer componente.
+  </p>
+
+  <app-doc-section title="Preview (clique para disparar)" [hasCode]="false">
+    <div preview class="flex flex-wrap gap-3">
+      <app-button-primary label="Sucesso" (onClick)="showSuccess()" />
+      <app-button-primary label="Erro" (onClick)="showError()" />
+      <app-button-primary label="Alerta" (onClick)="showWarning()" />
+    </div>
+  </app-doc-section>
+
+  <app-doc-section title="1. Adicione o ToastComponent no layout raiz" [hasPreview]="false">
+    <div code>{{ codeTemplate }}</div>
+  </app-doc-section>
+
+  <app-doc-section title="2. Injete o serviço e dispare toasts" [hasPreview]="false">
+    <div code>{{ codeService }}</div>
+  </app-doc-section>
+
+  <app-doc-section title="API do ToastService" [hasPreview]="false" [hasCode]="false">
+    <div>
+      <table class="w-full text-sm text-left">
+        <thead class="bg-slate-50 text-slate-500 uppercase text-xs">
+          <tr>
+            <th class="px-4 py-3 font-semibold">Método</th>
+            <th class="px-4 py-3 font-semibold">Parâmetro</th>
+            <th class="px-4 py-3 font-semibold">Descrição</th>
+          </tr>
+        </thead>
+        <tbody class="divide-y divide-slate-100">
+          <tr>
+            <td class="px-4 py-3 font-mono text-green-700">success()</td>
+            <td class="px-4 py-3 text-slate-600">message: string</td>
+            <td class="px-4 py-3 text-slate-600">Toast verde de sucesso</td>
+          </tr>
+          <tr>
+            <td class="px-4 py-3 font-mono text-red-700">error()</td>
+            <td class="px-4 py-3 text-slate-600">message: string</td>
+            <td class="px-4 py-3 text-slate-600">Toast vermelho de erro</td>
+          </tr>
+          <tr>
+            <td class="px-4 py-3 font-mono text-yellow-700">warn()</td>
+            <td class="px-4 py-3 text-slate-600">message: string</td>
+            <td class="px-4 py-3 text-slate-600">Toast amarelo de alerta</td>
+          </tr>
+          <tr>
+            <td class="px-4 py-3 font-mono text-slate-600">dismiss()</td>
+            <td class="px-4 py-3 text-slate-600">id: number</td>
+            <td class="px-4 py-3 text-slate-600">Remove toast manualmente pelo id</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </app-doc-section>
+</div>

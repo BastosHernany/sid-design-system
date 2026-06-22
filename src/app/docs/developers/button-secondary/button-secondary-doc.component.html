@@ -1,0 +1,68 @@
+<div class="max-w-3xl">
+  <h1 class="text-3xl font-bold text-slate-900 mb-2">Button Secondary / Botão Secundário</h1>
+  <p class="text-slate-500 mb-8">
+    Botão de ação secundária. Use para ações alternativas ou menos prioritárias — geralmente cancelar, voltar ou exportar.
+  </p>
+
+  <app-doc-section title="Preview" [hasCode]="false">
+    <div preview class="flex flex-wrap gap-4">
+      <app-button-secondary label="Botão Secundário" />
+      <app-button-secondary label="Com ícone" [showIcon]="true" nameIcon="arrow_back" />
+    </div>
+  </app-doc-section>
+
+  <app-doc-section title="Uso básico" [hasPreview]="false">
+    <div code>{{ codeBasic }}</div>
+  </app-doc-section>
+
+  <app-doc-section title="Importação" [hasPreview]="false">
+    <div code>{{ codeImport }}</div>
+  </app-doc-section>
+
+  <app-doc-section title="API" [hasPreview]="false" [hasCode]="false">
+    <div>
+      <table class="w-full text-sm text-left">
+        <thead class="bg-slate-50 text-slate-500 uppercase text-xs">
+          <tr>
+            <th class="px-4 py-3 font-semibold">Nome</th>
+            <th class="px-4 py-3 font-semibold">Tipo</th>
+            <th class="px-4 py-3 font-semibold">Padrão</th>
+            <th class="px-4 py-3 font-semibold">Descrição</th>
+          </tr>
+        </thead>
+        <tbody class="divide-y divide-slate-100">
+          <tr>
+            <td class="px-4 py-3 font-mono text-red-700">label</td>
+            <td class="px-4 py-3 text-slate-600">string</td>
+            <td class="px-4 py-3 text-slate-400">'Botão Secundário'</td>
+            <td class="px-4 py-3 text-slate-600">Texto exibido no botão</td>
+          </tr>
+          <tr>
+            <td class="px-4 py-3 font-mono text-red-700">routerLink</td>
+            <td class="px-4 py-3 text-slate-600">string | any[] | null</td>
+            <td class="px-4 py-3 text-slate-400">null</td>
+            <td class="px-4 py-3 text-slate-600">Rota de navegação Angular</td>
+          </tr>
+          <tr>
+            <td class="px-4 py-3 font-mono text-red-700">showIcon</td>
+            <td class="px-4 py-3 text-slate-600">boolean</td>
+            <td class="px-4 py-3 text-slate-400">false</td>
+            <td class="px-4 py-3 text-slate-600">Exibe ícone Material à esquerda do texto</td>
+          </tr>
+          <tr>
+            <td class="px-4 py-3 font-mono text-red-700">nameIcon</td>
+            <td class="px-4 py-3 text-slate-600">string</td>
+            <td class="px-4 py-3 text-slate-400">''</td>
+            <td class="px-4 py-3 text-slate-600">Nome do ícone Material (ex: 'arrow_back', 'close')</td>
+          </tr>
+          <tr>
+            <td class="px-4 py-3 font-mono text-red-700">onClick</td>
+            <td class="px-4 py-3 text-slate-600">output&lt;void&gt;</td>
+            <td class="px-4 py-3 text-slate-400">—</td>
+            <td class="px-4 py-3 text-slate-600">Emitido ao clicar no botão</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </app-doc-section>
+</div>
