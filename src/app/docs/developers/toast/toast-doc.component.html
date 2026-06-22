@@ -1,26 +1,94 @@
 <div class="max-w-3xl">
   <h1 class="text-3xl font-bold text-slate-900 mb-2">Toast</h1>
-  <p class="text-slate-500 mb-8">
-    Notificações temporárias no canto da tela. Use o <code class="bg-slate-100 px-1 rounded text-red-700">ToastService</code>
-    para disparar toasts de sucesso, erro ou alerta a partir de qualquer componente.
+  <p class="text-slate-500 mb-2">
+    Notificações temporárias que aparecem no canto da tela para dar feedback rápido ao usuário —
+    confirmações, erros e alertas. O sistema é composto por dois elementos que trabalham juntos:
   </p>
+  <ul class="text-slate-500 mb-8 list-disc list-inside space-y-1 text-sm">
+    <li>
+      <code class="bg-slate-100 px-1 rounded text-red-700">ToastComponent</code>
+      — renderiza as notificações na tela. Colocado
+      <strong class="text-slate-700">uma única vez</strong> no layout raiz.
+    </li>
+    <li>
+      <code class="bg-slate-100 px-1 rounded text-red-700">ToastService</code>
+      — serviço global (singleton) acessível de qualquer componente para disparar os toasts.
+    </li>
+  </ul>
 
-  <app-doc-section title="Preview (clique para disparar)" [hasCode]="false">
+  <!-- ── Preview ─────────────────────────────────────────────────────────── -->
+  <app-doc-section title="Preview — clique para disparar" [hasCode]="false">
     <div preview class="flex flex-wrap gap-3">
       <app-button-primary label="Sucesso" (onClick)="showSuccess()" />
-      <app-button-primary label="Erro" (onClick)="showError()" />
-      <app-button-primary label="Alerta" (onClick)="showWarning()" />
+      <app-button-primary label="Erro"    (onClick)="showError()"   />
+      <app-button-primary label="Alerta"  (onClick)="showWarning()" />
     </div>
   </app-doc-section>
 
-  <app-doc-section title="1. Adicione o ToastComponent no layout raiz" [hasPreview]="false">
-    <div code>{{ codeTemplate }}</div>
+  <!-- ── Como funciona ────────────────────────────────────────────────────── -->
+  <div class="mb-10 rounded-xl border border-blue-100 bg-blue-50 p-5">
+    <h2 class="text-sm font-semibold text-blue-800 mb-2">Como funciona internamente</h2>
+    <p class="text-sm text-blue-700 leading-relaxed">
+      O <code class="bg-blue-100 px-1 rounded">ToastService</code> mantém uma lista de toasts
+      ativos em um <strong>signal</strong> reativo (<code class="bg-blue-100 px-1 rounded">toasts = signal&lt;Toast[]&gt;([])</code>).
+      Quando você chama <code class="bg-blue-100 px-1 rounded">toastService.success()</code>, um novo item é
+      adicionado à lista e um <code class="bg-blue-100 px-1 rounded">setTimeout</code> de 5 segundos agenda
+      a remoção automática. O <code class="bg-blue-100 px-1 rounded">ToastComponent</code> lê esse signal e
+      renderiza as notificações — como é <code class="bg-blue-100 px-1 rounded">OnPush</code>, só atualiza
+      a view quando o signal muda. A flag <code class="bg-blue-100 px-1 rounded">leaving</code> dispara a
+      animação de saída antes de remover o elemento do DOM.
+    </p>
+  </div>
+
+  <!-- ── Passo 1 ─────────────────────────────────────────────────────────── -->
+  <app-doc-section
+    title="Passo 1 — Adicione o ToastComponent no layout raiz"
+    description="Faça isso apenas uma vez, geralmente no app.component.html. Ele precisa estar sempre presente na árvore de componentes para poder exibir as notificações de qualquer página."
+    [hasPreview]="false"
+    [hasCode]="false"
+  >
+    <div codeBlock>
+      <app-code-tabs [tabs]="stepLayoutTabs" />
+    </div>
   </app-doc-section>
 
-  <app-doc-section title="2. Injete o serviço e dispare toasts" [hasPreview]="false">
-    <div code>{{ codeService }}</div>
+  <!-- ── Passo 2 ─────────────────────────────────────────────────────────── -->
+  <app-doc-section
+    title="Passo 2 — Injete o ToastService e dispare notificações"
+    description="Em qualquer componente ou serviço da aplicação, injete o ToastService e chame o método correspondente. Por ser providedIn: 'root', todos os injetores compartilham a mesma instância."
+    [hasPreview]="false"
+    [hasCode]="false"
+  >
+    <div codeBlock>
+      <app-code-tabs [tabs]="stepServiceTabs" />
+    </div>
   </app-doc-section>
 
+  <!-- ── Exemplo real ─────────────────────────────────────────────────────── -->
+  <app-doc-section
+    title="Exemplo completo — Formulário com chamada HTTP"
+    description="Padrão recomendado para a maioria dos casos: validação de formulário + feedback de sucesso/erro da API."
+    [hasPreview]="false"
+    [hasCode]="false"
+  >
+    <div codeBlock>
+      <app-code-tabs [tabs]="exampleFormTabs" />
+    </div>
+  </app-doc-section>
+
+  <!-- ── Dismiss manual ───────────────────────────────────────────────────── -->
+  <app-doc-section
+    title="Avançado — Dispensar um toast manualmente"
+    description="Use dismiss(id) quando precisar remover um toast antes do timeout de 5 segundos, por exemplo num fluxo de 'Desfazer'."
+    [hasPreview]="false"
+    [hasCode]="false"
+  >
+    <div codeBlock>
+      <app-code-block filename="exemplo-dismiss.ts" [code]="exampleDismissCode" />
+    </div>
+  </app-doc-section>
+
+  <!-- ── API ──────────────────────────────────────────────────────────────── -->
   <app-doc-section title="API do ToastService" [hasPreview]="false" [hasCode]="false">
     <div>
       <table class="w-full text-sm text-left">
@@ -28,32 +96,74 @@
           <tr>
             <th class="px-4 py-3 font-semibold">Método</th>
             <th class="px-4 py-3 font-semibold">Parâmetro</th>
+            <th class="px-4 py-3 font-semibold">Retorno</th>
             <th class="px-4 py-3 font-semibold">Descrição</th>
           </tr>
         </thead>
         <tbody class="divide-y divide-slate-100">
           <tr>
             <td class="px-4 py-3 font-mono text-green-700">success()</td>
-            <td class="px-4 py-3 text-slate-600">message: string</td>
-            <td class="px-4 py-3 text-slate-600">Toast verde de sucesso</td>
+            <td class="px-4 py-3 font-mono text-slate-500">message: string</td>
+            <td class="px-4 py-3 text-slate-400">void</td>
+            <td class="px-4 py-3 text-slate-600">Toast verde — operação concluída com êxito</td>
           </tr>
           <tr>
             <td class="px-4 py-3 font-mono text-red-700">error()</td>
-            <td class="px-4 py-3 text-slate-600">message: string</td>
-            <td class="px-4 py-3 text-slate-600">Toast vermelho de erro</td>
+            <td class="px-4 py-3 font-mono text-slate-500">message: string</td>
+            <td class="px-4 py-3 text-slate-400">void</td>
+            <td class="px-4 py-3 text-slate-600">Toast vermelho — algo deu errado</td>
           </tr>
           <tr>
             <td class="px-4 py-3 font-mono text-yellow-700">warn()</td>
-            <td class="px-4 py-3 text-slate-600">message: string</td>
-            <td class="px-4 py-3 text-slate-600">Toast amarelo de alerta</td>
+            <td class="px-4 py-3 font-mono text-slate-500">message: string</td>
+            <td class="px-4 py-3 text-slate-400">void</td>
+            <td class="px-4 py-3 text-slate-600">Toast amarelo — aviso que requer atenção</td>
           </tr>
           <tr>
             <td class="px-4 py-3 font-mono text-slate-600">dismiss()</td>
-            <td class="px-4 py-3 text-slate-600">id: number</td>
-            <td class="px-4 py-3 text-slate-600">Remove toast manualmente pelo id</td>
+            <td class="px-4 py-3 font-mono text-slate-500">id: number</td>
+            <td class="px-4 py-3 text-slate-400">void</td>
+            <td class="px-4 py-3 text-slate-600">Remove um toast específico antes dos 5 s automáticos</td>
+          </tr>
+          <tr>
+            <td class="px-4 py-3 font-mono text-slate-600">toasts</td>
+            <td class="px-4 py-3 font-mono text-slate-500">—</td>
+            <td class="px-4 py-3 font-mono text-slate-400">Signal&lt;Toast[]&gt;</td>
+            <td class="px-4 py-3 text-slate-600">Signal somente-leitura com a lista atual de toasts ativos</td>
           </tr>
         </tbody>
       </table>
+    </div>
+  </app-doc-section>
+
+  <!-- ── Boas práticas ────────────────────────────────────────────────────── -->
+  <app-doc-section title="Boas práticas" [hasPreview]="false" [hasCode]="false">
+    <div class="space-y-3 text-sm text-slate-600">
+      <div class="flex gap-3">
+        <span class="text-green-600 font-bold shrink-0">✓</span>
+        <p>Use <strong>success</strong> apenas quando uma ação do usuário foi concluída com êxito — salvar, enviar, confirmar.</p>
+      </div>
+      <div class="flex gap-3">
+        <span class="text-green-600 font-bold shrink-0">✓</span>
+        <p>Use <strong>error</strong> para falhas reais que o usuário precisa saber — erro de API, validação bloqueante.</p>
+      </div>
+      <div class="flex gap-3">
+        <span class="text-green-600 font-bold shrink-0">✓</span>
+        <p>Mantenha as mensagens <strong>curtas e no passado</strong>: "Salvo com sucesso!" em vez de "Sua operação foi concluída com êxito!".</p>
+      </div>
+      <div class="flex gap-3">
+        <span class="text-red-500 font-bold shrink-0">✗</span>
+        <p>Não use toast para informações que o usuário precisa ler ou interagir — prefira um <strong>dialog</strong> nesses casos.</p>
+      </div>
+      <div class="flex gap-3">
+        <span class="text-red-500 font-bold shrink-0">✗</span>
+        <p>Não empilhe múltiplos toasts de sucesso seguidos — agrupe a mensagem quando possível.</p>
+      </div>
+      <div class="flex gap-3">
+        <span class="text-blue-500 font-bold shrink-0">→</span>
+        <p><strong>Para seniors:</strong> o signal <code class="bg-slate-100 px-1 rounded">toastService.toasts()</code> é público e pode ser observado
+        para integrar lógica customizada, como logging ou analytics de erros.</p>
+      </div>
     </div>
   </app-doc-section>
 </div>

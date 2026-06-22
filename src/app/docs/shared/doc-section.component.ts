@@ -9,6 +9,7 @@ import { ChangeDetectionStrategy, Component, input } from '@angular/core';
 })
 export class DocSectionComponent {
   title = input<string>('');
+  description = input<string>('');
   hasPreview = input<boolean>(true);
   hasCode = input<boolean>(true);
 }

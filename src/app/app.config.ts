@@ -1,4 +1,5 @@
 import { ApplicationConfig, importProvidersFrom, provideZoneChangeDetection, } from '@angular/core';
+import { provideHighlightOptions } from 'ngx-highlightjs';
 import { provideHttpClient, HttpClient, withInterceptorsFromDi } from '@angular/common/http';
 import { MAT_DATE_LOCALE, provideNativeDateAdapter } from '@angular/material/core';
 import { Observable } from 'rxjs';
@@ -52,6 +53,9 @@ export const appConfig: ApplicationConfig = {
       withComponentInputBinding()
     ),
     provideHttpClient(withInterceptorsFromDi()),
+    provideHighlightOptions({
+      fullLibraryLoader: () => import('highlight.js'),
+    }),
     provideClientHydration(),
     provideAnimationsAsync(),
     importProvidersFrom(

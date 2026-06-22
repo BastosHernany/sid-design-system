@@ -1,5 +1,7 @@
 import { Routes } from '@angular/router';
 import { DocsLayoutComponent } from './layouts/docs-layout.component';
+
+//Rotas de Desenvolvedores
 import { ButtonPrimaryDocComponent } from './developers/button-primary/button-primary-doc.component';
 import { ButtonSecondaryDocComponent } from './developers/button-secondary/button-secondary-doc.component';
 import { ButtonGroupDocComponent } from './developers/button-group/button-group-doc.component';
@@ -15,6 +17,10 @@ import { CrudFormDocComponent } from './developers/crud-form/crud-form-doc.compo
 import { CrudListDocComponent } from './developers/crud-list/crud-list-doc.component';
 import { LayoutsDocComponent } from './developers/layouts/layouts-doc.component';
 import { SchematicsDocComponent } from './developers/schematics/schematics-doc.component';
+import { CoresDevComponent} from './developers/cores/cores.component';
+import { TipografiaComponent } from './developers/tipografia/tipografia.component';
+
+//Rotas de Designers
 import { ColorsDocComponent } from './designers/colors/colors-doc.component';
 import { TypographyDocComponent } from './designers/typography/typography-doc.component';
 import { DesignComponentsDocComponent } from './designers/components/design-components-doc.component';
@@ -39,7 +45,9 @@ export const DOCS_DEV_ROUTES: Routes = [
       { path: 'crud-form', component: CrudFormDocComponent },
       { path: 'crud-list', component: CrudListDocComponent },
       { path: 'layouts', component: LayoutsDocComponent },
-      { path: 'schematics', component: SchematicsDocComponent },
+      { path: 'instalacao', component: SchematicsDocComponent },
+      { path: 'cores', component: CoresDevComponent },
+      { path: 'tipografia', component: TipografiaComponent },
     ],
   },
 ];

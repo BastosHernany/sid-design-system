@@ -1,18 +1,116 @@
 <div class="max-w-3xl">
-  <h1 class="text-3xl font-bold text-slate-900 mb-2">Schematics</h1>
+  <h1 class="text-3xl font-bold text-slate-900 mb-2">Como instalar o SID Design System</h1>
   <p class="text-slate-500 mb-8">
-    O SID Design System é distribuído como um Schematic Angular
-    (<code class="bg-slate-100 px-1 rounded text-red-700">&#64;rodrigo3v/schematics-s1d3s</code>).
-    Em vez de instalar uma lib de componentes, você adiciona o schematic ao projeto
-    e usa os geradores para criar telas completas.
+    Siga os passos abaixo para criar um novo projeto Angular e adicionar o Schematic
+    <code class="bg-slate-100 px-1 rounded text-red-700">&#64;rodrigo3v/schematics-s1d3s</code>
+    ao seu ambiente de desenvolvimento.
   </p>
 
-  <app-doc-section title="1. Instalar em um projeto existente" [hasPreview]="false">
+  <app-doc-section title="Pré-requisitos" [hasPreview]="false" [hasCode]="false">
+    <table class="w-full text-sm text-left">
+      <thead class="bg-slate-50 text-slate-500 uppercase text-xs">
+        <tr>
+          <th class="px-4 py-3 font-semibold">Ferramenta</th>
+          <th class="px-4 py-3 font-semibold">Versão mínima</th>
+          <th class="px-4 py-3 font-semibold">Como verificar</th>
+        </tr>
+      </thead>
+      <tbody class="divide-y divide-slate-100">
+        <tr>
+          <td class="px-4 py-3 font-medium text-slate-700">Node.js</td>
+          <td class="px-4 py-3 text-slate-600">18+</td>
+          <td class="px-4 py-3 font-mono text-xs text-slate-600">node -v</td>
+        </tr>
+        <tr>
+          <td class="px-4 py-3 font-medium text-slate-700">npm</td>
+          <td class="px-4 py-3 text-slate-600">9+</td>
+          <td class="px-4 py-3 font-mono text-xs text-slate-600">npm -v</td>
+        </tr>
+        <tr>
+          <td class="px-4 py-3 font-medium text-slate-700">VS Code</td>
+          <td class="px-4 py-3 text-slate-600">Qualquer</td>
+          <td class="px-4 py-3 text-slate-400">—</td>
+        </tr>
+      </tbody>
+    </table>
+  </app-doc-section>
+
+  <app-doc-section title="Passo 1 — Instalar o Angular CLI globalmente" [hasPreview]="false">
+    <div code>{{ codeInstallCli }}</div>
+  </app-doc-section>
+
+  <app-doc-section title="Passo 2 — Verificar se o Angular foi instalado" [hasPreview]="false">
+    <div code>{{ codeVerifyCli }}</div>
+  </app-doc-section>
+
+  <app-doc-section title="Passo 3 — Criar o projeto Angular" [hasPreview]="true">
+    <div preview class="w-full text-sm text-slate-600 space-y-1">
+      <p>
+        Crie um novo projeto com a <strong>versão 21.0.3</strong> do Angular.
+        Substitua <code class="bg-slate-100 px-1 rounded text-red-700">meu-projeto</code> pelo nome da sua aplicação.
+      </p>
+    </div>
+    <div code>{{ codeCreateProject }}</div>
+  </app-doc-section>
+
+  <app-doc-section title="Passo 3 — Respostas esperadas no terminal" [hasPreview]="true">
+    <div preview class="w-full text-sm text-slate-600 space-y-1">
+      <p>Quando o CLI perguntar, selecione <strong>Sass (SCSS)</strong> para estilos e pressione <strong>N</strong> para desabilitar o SSR.</p>
+    </div>
+    <div code>{{ codeCliPrompts }}</div>
+  </app-doc-section>
+
+  <app-doc-section title="Passo 4 — Abrir o projeto no VS Code" [hasPreview]="false">
+    <div code>{{ codeOpenVsCode }}</div>
+  </app-doc-section>
+
+  <app-doc-section title="Passo 5 — Criar o arquivo .npmrc" [hasPreview]="true">
+    <div preview class="w-full">
+      <div class="w-full rounded-lg bg-amber-50 border border-amber-200 p-3 text-sm text-amber-800">
+        <strong>Atenção:</strong> Este arquivo contém um token de autenticação. Certifique-se de que
+        <code class="bg-amber-100 px-1 rounded">.npmrc</code> está listado no
+        <code class="bg-amber-100 px-1 rounded">.gitignore</code> antes de subir o projeto.
+      </div>
+    </div>
+    <div code>{{ codeNpmrc }}</div>
+  </app-doc-section>
+
+  <app-doc-section title="Passo 6 — Instalar os Schematics" [hasPreview]="false">
     <div code>{{ codeNgAdd }}</div>
   </app-doc-section>
 
-  <app-doc-section title="2. Criar um novo projeto com o Schematic" [hasPreview]="false">
-    <div code>{{ codeNgNew }}</div>
+  <app-doc-section title="Passo 7 — Responder às perguntas dos Schematics" [hasPreview]="true">
+    <div preview class="w-full text-sm text-slate-600">
+      <p>
+        Use
+        <kbd class="bg-slate-100 border border-slate-200 rounded px-1.5 py-0.5 font-mono text-xs">seta para baixo</kbd>
+        para navegar e
+        <kbd class="bg-slate-100 border border-slate-200 rounded px-1.5 py-0.5 font-mono text-xs">Espaco</kbd>
+        para selecionar. Todas as opcoes devem estar marcadas com
+        <code class="bg-slate-100 px-1 rounded">◉</code>
+        antes de pressionar Enter.
+      </p>
+    </div>
+    <div code>{{ codeSchematicsPrompts }}</div>
+  </app-doc-section>
+
+  <div class="rounded-xl border border-green-200 bg-green-50 p-5 mb-10">
+    <p class="text-green-800 font-semibold text-sm">Instalacao concluida! A aplicacao Angular esta configurada e pronta para desenvolvimento.</p>
+  </div>
+
+  <app-doc-section title="Estrutura de pastas gerada" [hasPreview]="false">
+    <div code>{{ codeFolderStructure }}</div>
+  </app-doc-section>
+
+  <app-doc-section title="Iniciando o servidor de desenvolvimento" [hasPreview]="true">
+    <div preview class="w-full text-sm text-slate-600">
+      <p>
+        Para rodar a aplicacao localmente, execute o comando abaixo e acesse
+        <code class="bg-slate-100 px-1 rounded text-red-700">http://localhost:4200</code>
+        no navegador.
+      </p>
+    </div>
+    <div code>{{ codeServe }}</div>
   </app-doc-section>
 
   <app-doc-section title="Geradores disponíveis" [hasPreview]="false" [hasCode]="false">
@@ -52,5 +150,39 @@
 
   <app-doc-section title="Exemplo: gerar CRUD de usuários" [hasPreview]="false">
     <div code>{{ codeCrud }}</div>
+  </app-doc-section>
+
+  <app-doc-section title="Problemas comuns" [hasPreview]="false" [hasCode]="false">
+    <table class="w-full text-sm text-left">
+      <thead class="bg-slate-50 text-slate-500 uppercase text-xs">
+        <tr>
+          <th class="px-4 py-3 font-semibold">Problema</th>
+          <th class="px-4 py-3 font-semibold">Possível causa</th>
+          <th class="px-4 py-3 font-semibold">Solução</th>
+        </tr>
+      </thead>
+      <tbody class="divide-y divide-slate-100">
+        <tr>
+          <td class="px-4 py-3 font-mono text-xs text-red-700">ng: command not found</td>
+          <td class="px-4 py-3 text-slate-600">CLI não instalado globalmente</td>
+          <td class="px-4 py-3 text-slate-600">Execute novamente o Passo 1</td>
+        </tr>
+        <tr>
+          <td class="px-4 py-3 text-slate-700">Erro de permissão no npm</td>
+          <td class="px-4 py-3 text-slate-600">Falta de permissões no sistema</td>
+          <td class="px-4 py-3 text-slate-600">Use <code class="bg-slate-100 px-1 rounded">sudo</code> (Linux/Mac) ou abra como Administrador (Windows)</td>
+        </tr>
+        <tr>
+          <td class="px-4 py-3 text-slate-700">Conflito de dependências</td>
+          <td class="px-4 py-3 text-slate-600"><code class="bg-slate-100 px-1 rounded">legacy-peer-deps</code> não configurado</td>
+          <td class="px-4 py-3 text-slate-600">Verifique se o <code class="bg-slate-100 px-1 rounded">.npmrc</code> foi criado corretamente no Passo 5</td>
+        </tr>
+        <tr>
+          <td class="px-4 py-3 text-slate-700">Instalação trava ou timeout</td>
+          <td class="px-4 py-3 text-slate-600">Erro de rede ou token inválido</td>
+          <td class="px-4 py-3 text-slate-600">Verifique sua conexão e o token no <code class="bg-slate-100 px-1 rounded">.npmrc</code></td>
+        </tr>
+      </tbody>
+    </table>
   </app-doc-section>
 </div>
