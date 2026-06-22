@@ -1,0 +1,42 @@
+:host {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 4px 12px;
+  border-radius: 999px;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+:host(.status-badge--verde) {
+  background-color: var(--badge-verde-background, #d0f2e4);
+  color: var(--badge-verde-label, #15be78);
+}
+
+:host(.status-badge--vermelho) {
+  background-color: var(--badge-vermelho-background, #fad2d6);
+  color: var(--badge-vermelho-label, #e61e32);
+}
+
+:host(.status-badge--laranja) {
+  background-color: var(--badge-laranja-background, #ffe7ce);
+  color: var(--badge-laranja-label, #ff850a);
+}
+
+:host(.status-badge--azul) {
+  background-color: var(--badge-azul-background, #d4e7fc);
+  color: var(--badge-azul-label, #2a89ef);
+}
+
+:host(.status-badge--cinza) {
+  background-color: var(--badge-cinza-background, #e5e7eb);
+  color: var(--badge-cinza-label, #6b7079);
+}
+
+:host(.status-badge--amarelo) {
+  background-color: var(--badge-amarelo-background, #feeecf);
+  color: var(--badge-amarelo-label, #f9ab10);
+}

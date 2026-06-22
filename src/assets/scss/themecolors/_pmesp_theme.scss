@@ -8,18 +8,18 @@ html.pmesp_theme {
 
   // Aplicar diretamente no header
   .topbar {
-    background-color: rgb(58, 58, 58) !important;
-    color: rgb(255, 255, 255) !important;
+    background-color: #FFFBEB !important;
+    color: #2A3547 !important;
 
     // Ícones e botões no header
     .mat-mdc-icon-button,
     .mdc-button {
-      color: rgba(255, 255, 255, 0.87) !important;
+      color: #2A3547 !important;
     }
 
     // Links e textos
     a, button {
-      color: rgba(255, 255, 255, 0.87);
+      color: #2A3547;
     }
   }
 

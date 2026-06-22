@@ -1,7 +1,6 @@
 /* You can add global styles to this file, and also import other style files */
-
 html, body { height: 100%; }
-body { margin: 0; font-family: Roboto, "Helvetica Neue", sans-serif; }
+body { margin: 0; font-family: Roboto, "Helvetica Neue", sans-serif; background-color: #FFFBEB; }
 
 .mat-mdc-header-row {
   height: 20px !important;
@@ -11,3 +10,17 @@ body { margin: 0; font-family: Roboto, "Helvetica Neue", sans-serif; }
   height: 23px !important;
 }
 
+:root{
+  --bagde-verde-label: #15BE78;
+  --badge-verde-background: #D0F2E4; 
+  --badge-vermelho-labe: #E61E32;
+  --badge-vermelho-background: #FAD2D6;
+  --badge-laranja-label: #FF850A;
+  --badge-laranja-background: #FFE7CE;
+  --badge-azul-label: #2A89EF;
+  --badge-azul-background: #D4E7FC;
+  --badge-cinza-label: #6B7079;
+  --badge-cinza-background: #E5E7EB;
+  --badge-amarelo-label: #F9AB10;
+  --badge-amarelo-background: #FEEECF;
+}
