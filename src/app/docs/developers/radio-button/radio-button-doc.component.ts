@@ -16,11 +16,11 @@ export class RadioButtonDocComponent {
   private readonly fb = inject(FormBuilder);
 
   readonly previewForm = this.fb.group({
-    tamanho: ['M'],
+    opcao: ['Opção 01'],
     desabilitado: ['sim'],
   });
 
-  readonly opcoesTamanho = ['P', 'M', 'G', 'GG'];
+  readonly opcoesTamanho = ['Opção 01', 'Opção 02', 'Opção 03', 'Opção 04', 'Opção 05'];
 
   readonly importCode = `import { MatRadioGroup, MatRadioButton } from '@angular/material/radio';
 import { ReactiveFormsModule } from '@angular/forms';`;

@@ -18,7 +18,7 @@ const DEV_NAV: NavGroup[] = [
     label: 'Começando',
     items: [
       { label: 'Instalação', path: 'instalacao' },
-      { label: 'Cores', path: 'cores' },
+      //{ label: 'Cores', path: 'cores' },
       { label: 'Tipografia', path: 'tipografia' },
     ],
   },

@@ -9,8 +9,8 @@
   <app-doc-section title="Preview" [hasCode]="false">
     <div preview class="flex flex-col gap-6" [formGroup]="previewForm" style="--mat-sys-primary: rgb(196, 30, 58)">
       <div>
-        <p class="text-xs text-slate-500 mb-2 font-medium uppercase tracking-wide">Tamanho</p>
-        <mat-radio-group formControlName="tamanho" class="flex gap-4">
+        <p class="text-xs text-slate-500 mb-2 font-medium uppercase tracking-wide">Opção</p>
+        <mat-radio-group formControlName="opcao" class="flex gap-4">
           @for (op of opcoesTamanho; track op) {
             <mat-radio-button [value]="op">{{ op }}</mat-radio-button>
           }

@@ -47,7 +47,7 @@ export const DOCS_DEV_ROUTES: Routes = [
       { path: 'crud-list', component: CrudListDocComponent },
       { path: 'layouts', component: LayoutsDocComponent },
       { path: 'instalacao', component: SchematicsDocComponent },
-      { path: 'cores', component: CoresDevComponent },
+      //{ path: 'cores', component: CoresDevComponent },
       { path: 'tipografia', component: TipografiaComponent },
       { path: 'checkbox', component: CheckboxDocComponent },
       { path: 'toggle', component: ToggleDocComponent },
