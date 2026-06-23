@@ -32,7 +32,7 @@ export const DOCS_DEV_ROUTES: Routes = [
     path: '',
     component: DocsLayoutComponent,
     children: [
-      { path: '', redirectTo: 'button-primary', pathMatch: 'full' },
+      { path: '', redirectTo: 'instalacao', pathMatch: 'full' },
       { path: 'button-primary', component: ButtonPrimaryDocComponent },
       { path: 'button-secondary', component: ButtonSecondaryDocComponent },
       { path: 'breadcrumb', component: BreadcrumbDocComponent },
