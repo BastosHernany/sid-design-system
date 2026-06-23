@@ -4,6 +4,7 @@
     Botão de ação principal da aplicação. Use para a ação mais importante de uma tela — geralmente o CTA principal (salvar, confirmar, avançar).
   </p>
 
+  <!-- Preview -->
   <app-doc-section title="Preview" [hasCode]="false">
     <div preview class="flex flex-wrap gap-4">
       <app-button-primary label="Botão Primário" />
@@ -11,30 +12,61 @@
     </div>
   </app-doc-section>
 
-  <app-doc-section title="Uso básico" [hasPreview]="false">
-    <div code>{{ codeBasic }}</div>
+  <!-- Como funciona -->
+  <div class="mb-10 rounded-xl border border-blue-100 bg-blue-50 p-5">
+    <h2 class="text-sm font-semibold text-blue-800 mb-2">Como funciona</h2>
+    <p class="text-sm text-blue-700 leading-relaxed">
+      O botão emite o output <code class="bg-blue-100 px-1 rounded">(onClick)</code> ao ser clicado — use-o para
+      disparar lógica no componente pai (salvar, confirmar, etc.). Quando o objetivo é navegar para outra rota,
+      passe <code class="bg-blue-100 px-1 rounded">[routerLink]</code> em vez de usar o click:
+      os dois são mutuamente exclusivos. O ícone Material é opcional e aparece à esquerda do label;
+      basta habilitar <code class="bg-blue-100 px-1 rounded">[showIcon]="true"</code> e informar
+      <code class="bg-blue-100 px-1 rounded">nameIcon</code> com o nome do ícone desejado.
+    </p>
+  </div>
+
+  <!-- Passo 1: importar -->
+  <app-doc-section
+    title="Passo 1 — Importe o componente"
+    [hasPreview]="false"
+    [hasCode]="false"
+  >
+    <div codeBlock>
+      <app-code-block filename="minha-pagina.component.ts" [code]="importCode" />
+    </div>
   </app-doc-section>
 
-  <app-doc-section title="Com ícone" [hasPreview]="false">
-    <div code>{{ codeIcon }}</div>
+  <!-- Passo 2: usar -->
+  <app-doc-section
+    title="Passo 2 — Adicione ao template"
+    description="Declare o componente nos imports e use-o no template com label e o callback ou rota desejada."
+    [hasPreview]="false"
+    [hasCode]="false"
+  >
+    <div codeBlock>
+      <app-code-tabs [tabs]="stepUseTabs" />
+    </div>
   </app-doc-section>
 
-  <app-doc-section title="Com navegação (routerLink)" [hasPreview]="false">
-    <div code>{{ codeRouter }}</div>
+  <!-- Exemplo completo -->
+  <app-doc-section
+    title="Exemplo completo — Formulário com ações"
+    description="Padrão recomendado: botão secundário (Cancelar) à esquerda e primário (Salvar) à direita, separados por um gap consistente."
+    [hasPreview]="false"
+    [hasCode]="false"
+  >
+    <div codeBlock>
+      <app-code-tabs [tabs]="exampleTabs" />
+    </div>
   </app-doc-section>
 
-  <app-doc-section title="Importação" [hasPreview]="false">
-    <div code>{{ codeImport }}</div>
-  </app-doc-section>
-
-
-  <!--Essa é a parte da API-->
+  <!-- API -->
   <app-doc-section title="API" [hasPreview]="false" [hasCode]="false">
     <div>
       <table class="w-full text-sm text-left">
         <thead class="bg-slate-50 text-slate-500 uppercase text-xs">
           <tr>
-            <th class="px-4 py-3 font-semibold">Nome</th>
+            <th class="px-4 py-3 font-semibold">Input / Output</th>
             <th class="px-4 py-3 font-semibold">Tipo</th>
             <th class="px-4 py-3 font-semibold">Padrão</th>
             <th class="px-4 py-3 font-semibold">Descrição</th>
@@ -43,36 +75,66 @@
         <tbody class="divide-y divide-slate-100">
           <tr>
             <td class="px-4 py-3 font-mono text-red-700">label</td>
-            <td class="px-4 py-3 text-slate-600">string</td>
+            <td class="px-4 py-3 font-mono text-slate-500">string</td>
             <td class="px-4 py-3 text-slate-400">'Botão Primário'</td>
             <td class="px-4 py-3 text-slate-600">Texto exibido no botão</td>
           </tr>
           <tr>
             <td class="px-4 py-3 font-mono text-red-700">routerLink</td>
-            <td class="px-4 py-3 text-slate-600">string | any[] | null</td>
+            <td class="px-4 py-3 font-mono text-slate-500">string | any[] | null</td>
             <td class="px-4 py-3 text-slate-400">null</td>
-            <td class="px-4 py-3 text-slate-600">Rota de navegação Angular</td>
+            <td class="px-4 py-3 text-slate-600">Rota Angular. Use no lugar de <code class="bg-slate-100 px-1 rounded">(onClick)</code> quando o objetivo for navegar</td>
           </tr>
           <tr>
             <td class="px-4 py-3 font-mono text-red-700">showIcon</td>
-            <td class="px-4 py-3 text-slate-600">boolean</td>
+            <td class="px-4 py-3 font-mono text-slate-500">boolean</td>
             <td class="px-4 py-3 text-slate-400">false</td>
             <td class="px-4 py-3 text-slate-600">Exibe ícone Material à esquerda do texto</td>
           </tr>
           <tr>
             <td class="px-4 py-3 font-mono text-red-700">nameIcon</td>
-            <td class="px-4 py-3 text-slate-600">string</td>
+            <td class="px-4 py-3 font-mono text-slate-500">string</td>
             <td class="px-4 py-3 text-slate-400">''</td>
-            <td class="px-4 py-3 text-slate-600">Nome do ícone Material (ex: 'save', 'add')</td>
+            <td class="px-4 py-3 text-slate-600">Nome do ícone Material (ex: <code class="bg-slate-100 px-1 rounded">'save'</code>, <code class="bg-slate-100 px-1 rounded">'add'</code>)</td>
           </tr>
           <tr>
-            <td class="px-4 py-3 font-mono text-red-700">onClick</td>
-            <td class="px-4 py-3 text-slate-600">output&lt;void&gt;</td>
+            <td class="px-4 py-3 font-mono text-red-700">(onClick)</td>
+            <td class="px-4 py-3 font-mono text-slate-500">OutputEmitterRef&lt;void&gt;</td>
             <td class="px-4 py-3 text-slate-400">—</td>
             <td class="px-4 py-3 text-slate-600">Emitido ao clicar no botão</td>
           </tr>
         </tbody>
       </table>
+    </div>
+  </app-doc-section>
+
+  <!-- Boas práticas -->
+  <app-doc-section title="Boas práticas" [hasPreview]="false" [hasCode]="false">
+    <div class="space-y-3 text-sm text-slate-600">
+      <div class="flex gap-3">
+        <span class="text-green-600 font-bold shrink-0">✓</span>
+        <p>Use o Button Primary apenas para a <strong>ação mais importante</strong> da tela — salvar, confirmar, avançar no fluxo.</p>
+      </div>
+      <div class="flex gap-3">
+        <span class="text-green-600 font-bold shrink-0">✓</span>
+        <p>Sempre forneça <code class="bg-slate-100 px-1 rounded">(onClick)</code> ou <code class="bg-slate-100 px-1 rounded">[routerLink]</code> — um botão sem ação é inútil e quebra a experiência do usuário.</p>
+      </div>
+      <div class="flex gap-3">
+        <span class="text-green-600 font-bold shrink-0">✓</span>
+        <p>Posicione o botão primário à <strong>direita</strong> do grupo de ações, com o secundário (Cancelar/Voltar) à esquerda.</p>
+      </div>
+      <div class="flex gap-3">
+        <span class="text-red-500 font-bold shrink-0">✗</span>
+        <p>Não use dois Button Primary na mesma tela — isso dilui a hierarquia visual e confunde o usuário sobre qual é a ação principal.</p>
+      </div>
+      <div class="flex gap-3">
+        <span class="text-red-500 font-bold shrink-0">✗</span>
+        <p>Não use <code class="bg-slate-100 px-1 rounded">[routerLink]</code> e <code class="bg-slate-100 px-1 rounded">(onClick)</code> ao mesmo tempo — escolha um dos dois de acordo com a natureza da ação.</p>
+      </div>
+      <div class="flex gap-3">
+        <span class="text-blue-500 font-bold shrink-0">→</span>
+        <p><strong>Para seniors:</strong> o botão já é um elemento <code class="bg-slate-100 px-1 rounded">&lt;button&gt;</code> nativo, portanto herda comportamentos de acessibilidade. Se você precisar desabilitá-lo condicionalmente, use <code class="bg-slate-100 px-1 rounded">[disabled]</code> no elemento host — isso garante que leitores de tela anunciem o estado corretamente sem precisar de ARIA adicional.</p>
+      </div>
     </div>
   </app-doc-section>
 </div>

@@ -1,17 +1,130 @@
 <div class="max-w-3xl">
   <h1 class="text-3xl font-bold text-slate-900 mb-2">CRUD List Only</h1>
   <p class="text-slate-500 mb-8">
-    Gera apenas a tela de listagem com filtros, ordenação e paginação. Útil para telas de consulta.
+    Gera apenas a tela de <strong>listagem</strong> com busca por texto, ordenação por coluna e paginação.
+    Ideal para telas de consulta onde não há formulário de cadastro nesta mesma rota.
   </p>
 
-  <app-doc-section title="Gerando via Schematic" [hasPreview]="false">
-    <div code>{{ codeSchematic }}</div>
+  <!-- Gerando via Schematic -->
+  <app-doc-section
+    title="Gerando via Schematic"
+    description="Execute o comando abaixo na raiz do projeto. Substitua 'relatorios' pelo nome do seu módulo."
+    [hasPreview]="false"
+    [hasCode]="false"
+  >
+    <div codeBlock>
+      <app-code-block filename="terminal" language="bash" [code]="schematicCode" />
+    </div>
   </app-doc-section>
 
+  <!-- Estrutura gerada -->
   <app-doc-section title="Estrutura gerada" [hasPreview]="false" [hasCode]="false">
-    <div class="text-sm text-slate-600 font-mono space-y-1">
+    <div class="text-sm text-slate-700 font-mono space-y-1 bg-slate-50 border border-slate-200 rounded-lg p-4">
+      <p class="text-slate-400 mb-2"># Arquivos criados automaticamente</p>
       <p>📁 src/app/pages/relatorios/</p>
-      <p class="pl-4">└── list/ — listagem com sorting, filtros e paginação</p>
+      <p class="pl-4">├── relatorios.routes.ts &nbsp;&nbsp;<span class="text-slate-400"># 1 rota: list</span></p>
+      <p class="pl-4">├── relatorio.types.ts &nbsp;&nbsp;&nbsp;<span class="text-slate-400"># Classe com campos genéricos — renomeie</span></p>
+      <p class="pl-4">├── relatorio.service.ts &nbsp;&nbsp;<span class="text-slate-400"># Service com mock (substitua por HTTP)</span></p>
+      <p class="pl-4">└── list/</p>
+      <p class="pl-8">└── relatorio-list.component &nbsp;<span class="text-slate-400"># Tabela com filtro, sort e paginação</span></p>
+    </div>
+  </app-doc-section>
+
+  <!-- Como funciona -->
+  <div class="mb-10 rounded-xl border border-blue-100 bg-blue-50 p-5">
+    <h2 class="text-sm font-semibold text-blue-800 mb-2">Como funciona</h2>
+    <p class="text-sm text-blue-700 leading-relaxed mb-3">
+      O componente gerado usa <code class="bg-blue-100 px-1 rounded">MatTableDataSource</code> para gerenciar os dados localmente.
+      Isso permite filtrar, ordenar e paginar sem nova chamada HTTP a cada interação.
+    </p>
+    <ul class="text-sm text-blue-700 space-y-1.5 list-disc list-inside">
+      <li>
+        <strong>Busca:</strong> filtra a lista em memória via <code class="bg-blue-100 px-1 rounded">MatTableDataSource.data</code> —
+        rápida, sem round-trip ao servidor.
+      </li>
+      <li>
+        <strong>Ordenação:</strong> <code class="bg-blue-100 px-1 rounded">MatSort</code> via <code class="bg-blue-100 px-1 rounded">@ViewChild</code> conectado ao dataSource no <code class="bg-blue-100 px-1 rounded">ngAfterViewInit</code>.
+      </li>
+      <li>
+        <strong>Paginação:</strong> <code class="bg-blue-100 px-1 rounded">MatPaginator</code> — configure os tamanhos via <code class="bg-blue-100 px-1 rounded">[pageSizeOptions]</code>.
+      </li>
+      <li>
+        <strong>Exclusão:</strong> usa <code class="bg-blue-100 px-1 rounded">ConfirmDeleteDialog</code> antes de chamar o service.
+      </li>
+    </ul>
+  </div>
+
+  <!-- Passo 1: Types -->
+  <app-doc-section
+    title="Passo 1 — Adapte o model para seu domínio"
+    description="O schematic gera campos genéricos. Renomeie-os para os campos reais da sua entidade."
+    [hasPreview]="false"
+    [hasCode]="false"
+  >
+    <div codeBlock>
+      <app-code-tabs [tabs]="typesTabs" />
+    </div>
+  </app-doc-section>
+
+  <!-- Passo 2: Service -->
+  <app-doc-section
+    title="Passo 2 — Substitua o mock pelo service HTTP"
+    description="O service gerado usa dados locais. Em produção, substitua pelos métodos HttpClient."
+    [hasPreview]="false"
+    [hasCode]="false"
+  >
+    <div codeBlock>
+      <app-code-tabs [tabs]="serviceTabs" />
+    </div>
+  </app-doc-section>
+
+  <!-- Passo 3: Rotas -->
+  <app-doc-section
+    title="Passo 3 — Registre as rotas no app.routes.ts"
+    description="A rota de listagem é gerada em arquivo separado com lazy loading já configurado."
+    [hasPreview]="false"
+    [hasCode]="false"
+  >
+    <div codeBlock>
+      <app-code-tabs [tabs]="routesTabs" />
+    </div>
+  </app-doc-section>
+
+  <!-- Componente de listagem -->
+  <app-doc-section
+    title="Componente de listagem — relatorio-list"
+    description="Tabela Material com busca em memória, ordenação por coluna, paginação e exclusão com confirmação."
+    [hasPreview]="false"
+    [hasCode]="false"
+  >
+    <div codeBlock>
+      <app-code-tabs [tabs]="listTabs" />
+    </div>
+  </app-doc-section>
+
+  <!-- Boas práticas -->
+  <app-doc-section title="Boas práticas" [hasPreview]="false" [hasCode]="false">
+    <div class="space-y-3 text-sm text-slate-600">
+      <div class="flex gap-3">
+        <span class="text-green-600 font-bold shrink-0">✓</span>
+        <p>Chame <code class="bg-slate-100 px-1 rounded">paginator?.firstPage()</code> após filtrar — sem isso o usuário pode ficar em uma página sem resultados.</p>
+      </div>
+      <div class="flex gap-3">
+        <span class="text-green-600 font-bold shrink-0">✓</span>
+        <p>Conecte <code class="bg-slate-100 px-1 rounded">sort</code> e <code class="bg-slate-100 px-1 rounded">paginator</code> no <code class="bg-slate-100 px-1 rounded">ngAfterViewInit</code>, nunca no <code class="bg-slate-100 px-1 rounded">ngOnInit</code> — o <code class="bg-slate-100 px-1 rounded">@ViewChild</code> ainda não está disponível antes do DOM ser renderizado.</p>
+      </div>
+      <div class="flex gap-3">
+        <span class="text-green-600 font-bold shrink-0">✓</span>
+        <p>Use <code class="bg-slate-100 px-1 rounded">allItems</code> como fonte da verdade e <code class="bg-slate-100 px-1 rounded">itemList.data</code> como projeção filtrada — assim o filtro pode ser revertido sem nova chamada HTTP.</p>
+      </div>
+      <div class="flex gap-3">
+        <span class="text-red-500 font-bold shrink-0">✗</span>
+        <p>Não use CRUD List para telas que precisam de formulário — use o CRUD Completo ou CRUD Form Only conforme o caso.</p>
+      </div>
+      <div class="flex gap-3">
+        <span class="text-blue-500 font-bold shrink-0">→</span>
+        <p><strong>Para seniors:</strong> para listas grandes (10k+ registros) troque o filtro em memória por <code class="bg-slate-100 px-1 rounded">filterPredicate</code> personalizado ou mova a paginação para o servidor com <code class="bg-slate-100 px-1 rounded">MatPaginatorIntl</code> e parâmetros de query.</p>
+      </div>
     </div>
   </app-doc-section>
 </div>

@@ -1,14 +1,153 @@
 <div class="max-w-3xl">
   <h1 class="text-3xl font-bold text-slate-900 mb-2">Long Step</h1>
   <p class="text-slate-500 mb-8">
-    Formulário multi-etapas com indicador de progresso. Use quando o cadastro precisa ser dividido em etapas sequenciais para guiar o usuário.
+    Indicador de progresso para formulários multi-etapas. Mostre ao usuário em qual etapa ele está
+    e quantas faltam para concluir o cadastro.
   </p>
 
-  <app-doc-section title="Uso básico" [hasPreview]="false">
-    <div code>{{ codeBasic }}</div>
+  <!-- Preview interativo -->
+  <app-doc-section title="Preview — navegue pelas etapas" [hasCode]="false">
+    <div preview class="w-full flex flex-col gap-4">
+      <app-steps [steps]="previewSteps" [activeStep]="etapaAtual()" />
+      <div class="flex justify-center gap-3">
+        <app-button-primary label="← Anterior" (onClick)="anterior()" />
+        <app-button-primary label="Próximo →"  (onClick)="proximo()"  />
+      </div>
+    </div>
   </app-doc-section>
 
-  <app-doc-section title="Importação" [hasPreview]="false">
-    <div code>{{ codeImport }}</div>
+  <!-- Como funciona -->
+  <div class="mb-10 rounded-xl border border-blue-100 bg-blue-50 p-5">
+    <h2 class="text-sm font-semibold text-blue-800 mb-2">Como funciona</h2>
+    <p class="text-sm text-blue-700 leading-relaxed">
+      O componente <strong>não controla a navegação internamente</strong> — ele apenas renderiza qual etapa
+      está ativa com base no input <code class="bg-blue-100 px-1 rounded">activeStep</code> (índice 0-based).
+      O componente pai é responsável por avançar e recuar o índice, o que dá total controle sobre
+      validação antes de mudar de etapa. O seletor correto é
+      <code class="bg-blue-100 px-1 rounded">&lt;app-steps&gt;</code>.
+    </p>
+  </div>
+
+  <!-- Passo 1: importar -->
+  <app-doc-section
+    title="Passo 1 — Importe o componente"
+    [hasPreview]="false"
+    [hasCode]="false"
+  >
+    <div codeBlock>
+      <app-code-block filename="meu-form.component.ts" [code]="importCode" />
+    </div>
+  </app-doc-section>
+
+  <!-- Passo 2: definir etapas -->
+  <app-doc-section
+    title="Passo 2 — Defina as etapas e controle o índice ativo"
+    description="Crie o array de Step[] e um signal para o índice ativo. Passe ambos para o componente no template."
+    [hasPreview]="false"
+    [hasCode]="false"
+  >
+    <div codeBlock>
+      <app-code-tabs [tabs]="stepDefineTabs" />
+    </div>
+  </app-doc-section>
+
+  <!-- Passo 3: navegação -->
+  <app-doc-section
+    title="Passo 3 — Adicione os botões de navegação"
+    description="Implemente os métodos proximo() e anterior() no componente. Use Math.min/max para não ultrapassar os limites."
+    [hasPreview]="false"
+    [hasCode]="false"
+  >
+    <div codeBlock>
+      <app-code-tabs [tabs]="stepNavTabs" />
+    </div>
+  </app-doc-section>
+
+  <!-- Exemplo completo -->
+  <app-doc-section
+    title="Exemplo completo — Formulário de cadastro com validação por etapa"
+    description="Padrão recomendado: valide o formulário da etapa atual antes de permitir avançar, e use ToastService para feedback."
+    [hasPreview]="false"
+    [hasCode]="false"
+  >
+    <div codeBlock>
+      <app-code-tabs [tabs]="exampleFullTabs" />
+    </div>
+  </app-doc-section>
+
+  <!-- API -->
+  <app-doc-section title="API" [hasPreview]="false" [hasCode]="false">
+    <div>
+      <table class="w-full text-sm text-left">
+        <thead class="bg-slate-50 text-slate-500 uppercase text-xs">
+          <tr>
+            <th class="px-4 py-3 font-semibold">Input</th>
+            <th class="px-4 py-3 font-semibold">Tipo</th>
+            <th class="px-4 py-3 font-semibold">Padrão</th>
+            <th class="px-4 py-3 font-semibold">Descrição</th>
+          </tr>
+        </thead>
+        <tbody class="divide-y divide-slate-100">
+          <tr>
+            <td class="px-4 py-3 font-mono text-red-700">steps</td>
+            <td class="px-4 py-3 font-mono text-slate-500">Step[]</td>
+            <td class="px-4 py-3 text-slate-400">[]</td>
+            <td class="px-4 py-3 text-slate-600">Array com todas as etapas do formulário</td>
+          </tr>
+          <tr>
+            <td class="px-4 py-3 font-mono text-red-700">activeStep</td>
+            <td class="px-4 py-3 font-mono text-slate-500">number</td>
+            <td class="px-4 py-3 text-slate-400">0</td>
+            <td class="px-4 py-3 text-slate-600">Índice (0-based) da etapa atualmente ativa</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <p class="mt-5 text-sm font-semibold text-slate-600 mb-2">Interface Step</p>
+      <table class="w-full text-sm text-left">
+        <thead class="bg-slate-50 text-slate-500 uppercase text-xs">
+          <tr>
+            <th class="px-4 py-3 font-semibold">Propriedade</th>
+            <th class="px-4 py-3 font-semibold">Tipo</th>
+            <th class="px-4 py-3 font-semibold">Obrigatório</th>
+            <th class="px-4 py-3 font-semibold">Descrição</th>
+          </tr>
+        </thead>
+        <tbody class="divide-y divide-slate-100">
+          <tr>
+            <td class="px-4 py-3 font-mono text-red-700">label</td>
+            <td class="px-4 py-3 font-mono text-slate-500">string</td>
+            <td class="px-4 py-3 text-slate-400">Sim</td>
+            <td class="px-4 py-3 text-slate-600">Nome exibido na etapa</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </app-doc-section>
+
+  <!-- Boas práticas -->
+  <app-doc-section title="Boas práticas" [hasPreview]="false" [hasCode]="false">
+    <div class="space-y-3 text-sm text-slate-600">
+      <div class="flex gap-3">
+        <span class="text-green-600 font-bold shrink-0">✓</span>
+        <p><strong>Valide cada etapa antes de avançar.</strong> Marque os campos como touched (<code class="bg-slate-100 px-1 rounded">markAllAsTouched()</code>) para exibir os erros.</p>
+      </div>
+      <div class="flex gap-3">
+        <span class="text-green-600 font-bold shrink-0">✓</span>
+        <p>Use labels curtos (1-3 palavras). Etiquetas longas ficam cortadas em telas menores.</p>
+      </div>
+      <div class="flex gap-3">
+        <span class="text-green-600 font-bold shrink-0">✓</span>
+        <p>Desabilite o botão "Anterior" quando <code class="bg-slate-100 px-1 rounded">etapaAtual() === 0</code> para evitar confusão.</p>
+      </div>
+      <div class="flex gap-3">
+        <span class="text-red-500 font-bold shrink-0">✗</span>
+        <p>Não use mais de 5-6 etapas — formulários muito longos aumentam a taxa de abandono.</p>
+      </div>
+      <div class="flex gap-3">
+        <span class="text-blue-500 font-bold shrink-0">→</span>
+        <p><strong>Para seniors:</strong> o seletor correto é <code class="bg-slate-100 px-1 rounded">&lt;app-steps&gt;</code> (exportado como <code class="bg-slate-100 px-1 rounded">StepsComponent</code>), não <code class="bg-slate-100 px-1 rounded">&lt;app-long-step&gt;</code>. Guarde o estado do formulário em cada etapa usando <code class="bg-slate-100 px-1 rounded">FormGroup</code> separados para isolar a validação.</p>
+      </div>
+    </div>
   </app-doc-section>
 </div>

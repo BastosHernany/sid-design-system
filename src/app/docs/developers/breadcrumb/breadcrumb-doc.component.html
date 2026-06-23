@@ -1,33 +1,72 @@
 <div class="max-w-3xl">
   <h1 class="text-3xl font-bold text-slate-900 mb-2">Breadcrumb</h1>
   <p class="text-slate-500 mb-8">
-    Indica ao usuário onde ele está na hierarquia de navegação. Exibido no topo das páginas internas.
+    Indica ao usuário onde ele está na hierarquia de navegação. Exibido no topo das páginas internas,
+    cada item (exceto o último) é um link clicável que navega para aquela rota.
   </p>
 
+  <!-- Preview -->
   <app-doc-section title="Preview" [hasCode]="false">
     <div preview class="w-full">
       <app-breadcrumb [items]="previewItems" />
     </div>
   </app-doc-section>
 
-  <app-doc-section title="Uso básico" [hasPreview]="false">
-    <div code>{{ codeBasic }}</div>
+  <!-- Como funciona -->
+  <div class="mb-10 rounded-xl border border-blue-100 bg-blue-50 p-5">
+    <h2 class="text-sm font-semibold text-blue-800 mb-2">Como funciona</h2>
+    <p class="text-sm text-blue-700 leading-relaxed">
+      Você passa um array de <code class="bg-blue-100 px-1 rounded">BreadcrumbItem</code> para o input
+      <code class="bg-blue-100 px-1 rounded">items</code>. Cada item com
+      <code class="bg-blue-100 px-1 rounded">link</code> é renderizado como âncora com
+      <code class="bg-blue-100 px-1 rounded">[routerLink]</code>. O <strong>último item</strong> do array não
+      deve ter <code class="bg-blue-100 px-1 rounded">link</code> — ele representa a página atual e é exibido como
+      texto simples com <code class="bg-blue-100 px-1 rounded">aria-current="page"</code>.
+    </p>
+  </div>
+
+  <!-- Passo 1: importar -->
+  <app-doc-section
+    title="Passo 1 — Importe o componente"
+    [hasPreview]="false"
+    [hasCode]="false"
+  >
+    <div codeBlock>
+      <app-code-block filename="minha-pagina.component.ts" [code]="importCode" />
+    </div>
   </app-doc-section>
 
-  <app-doc-section title="Definindo os itens no componente" [hasPreview]="false">
-    <div code>{{ codeItems }}</div>
+  <!-- Passo 2: usar -->
+  <app-doc-section
+    title="Passo 2 — Defina os itens e use no template"
+    description="Monte o array no TypeScript e passe-o via [items]. Lembre-se: o último item nunca tem link."
+    [hasPreview]="false"
+    [hasCode]="false"
+  >
+    <div codeBlock>
+      <app-code-tabs [tabs]="stepUseTabs" />
+    </div>
   </app-doc-section>
 
-  <app-doc-section title="Importação" [hasPreview]="false">
-    <div code>{{ codeImport }}</div>
+  <!-- Exemplo completo -->
+  <app-doc-section
+    title="Exemplo completo — Breadcrumb dinâmico"
+    description="Quando o label do último nível depende de dados da rota (modo novo vs. editar), calcule-o a partir do ActivatedRoute."
+    [hasPreview]="false"
+    [hasCode]="false"
+  >
+    <div codeBlock>
+      <app-code-tabs [tabs]="exampleFullTabs" />
+    </div>
   </app-doc-section>
 
+  <!-- API -->
   <app-doc-section title="API" [hasPreview]="false" [hasCode]="false">
     <div>
       <table class="w-full text-sm text-left">
         <thead class="bg-slate-50 text-slate-500 uppercase text-xs">
           <tr>
-            <th class="px-4 py-3 font-semibold">Nome</th>
+            <th class="px-4 py-3 font-semibold">Input</th>
             <th class="px-4 py-3 font-semibold">Tipo</th>
             <th class="px-4 py-3 font-semibold">Padrão</th>
             <th class="px-4 py-3 font-semibold">Descrição</th>
@@ -36,15 +75,15 @@
         <tbody class="divide-y divide-slate-100">
           <tr>
             <td class="px-4 py-3 font-mono text-red-700">items</td>
-            <td class="px-4 py-3 text-slate-600">BreadcrumbItem[]</td>
+            <td class="px-4 py-3 font-mono text-slate-500">BreadcrumbItem[]</td>
             <td class="px-4 py-3 text-slate-400">[]</td>
-            <td class="px-4 py-3 text-slate-600">Lista de itens do breadcrumb. O último item é tratado como página atual (sem link)</td>
+            <td class="px-4 py-3 text-slate-600">Array de itens. O último é a página atual (sem link)</td>
           </tr>
         </tbody>
       </table>
 
-      <p class="mt-4 text-sm text-slate-500 font-semibold">BreadcrumbItem</p>
-      <table class="w-full text-sm text-left mt-2">
+      <p class="mt-5 text-sm font-semibold text-slate-600 mb-2">Interface BreadcrumbItem</p>
+      <table class="w-full text-sm text-left">
         <thead class="bg-slate-50 text-slate-500 uppercase text-xs">
           <tr>
             <th class="px-4 py-3 font-semibold">Propriedade</th>
@@ -56,18 +95,44 @@
         <tbody class="divide-y divide-slate-100">
           <tr>
             <td class="px-4 py-3 font-mono text-red-700">label</td>
-            <td class="px-4 py-3 text-slate-600">string</td>
+            <td class="px-4 py-3 font-mono text-slate-500">string</td>
             <td class="px-4 py-3 text-slate-400">Sim</td>
             <td class="px-4 py-3 text-slate-600">Texto exibido no item</td>
           </tr>
           <tr>
             <td class="px-4 py-3 font-mono text-red-700">link</td>
-            <td class="px-4 py-3 text-slate-600">string</td>
+            <td class="px-4 py-3 font-mono text-slate-500">string</td>
             <td class="px-4 py-3 text-slate-400">Não</td>
-            <td class="px-4 py-3 text-slate-600">Rota de navegação. Omitir no último item (página atual)</td>
+            <td class="px-4 py-3 text-slate-600">Rota Angular. Omitir no último item (página atual)</td>
           </tr>
         </tbody>
       </table>
+    </div>
+  </app-doc-section>
+
+  <!-- Boas práticas -->
+  <app-doc-section title="Boas práticas" [hasPreview]="false" [hasCode]="false">
+    <div class="space-y-3 text-sm text-slate-600">
+      <div class="flex gap-3">
+        <span class="text-green-600 font-bold shrink-0">✓</span>
+        <p>O <strong>último item</strong> nunca deve ter <code class="bg-slate-100 px-1 rounded">link</code> — ele representa onde o usuário está agora.</p>
+      </div>
+      <div class="flex gap-3">
+        <span class="text-green-600 font-bold shrink-0">✓</span>
+        <p>Use labels curtos e no padrão da aplicação — "Usuários" em vez de "Lista de Usuários".</p>
+      </div>
+      <div class="flex gap-3">
+        <span class="text-green-600 font-bold shrink-0">✓</span>
+        <p>Prefira no máximo 4 níveis. Hierarquias mais profundas ficam difíceis de ler em telas menores.</p>
+      </div>
+      <div class="flex gap-3">
+        <span class="text-red-500 font-bold shrink-0">✗</span>
+        <p>Não use breadcrumb em páginas de primeiro nível (ex: dashboards, listas raiz) — não há hierarquia para mostrar.</p>
+      </div>
+      <div class="flex gap-3">
+        <span class="text-blue-500 font-bold shrink-0">→</span>
+        <p><strong>Para seniors:</strong> em rotas com parâmetros dinâmicos, use <code class="bg-slate-100 px-1 rounded">inject(ActivatedRoute)</code> para montar o breadcrumb de forma reativa. Evite arrays hardcoded quando o label depende de dados da API.</p>
+      </div>
     </div>
   </app-doc-section>
 </div>

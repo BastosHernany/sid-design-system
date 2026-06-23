@@ -1,28 +1,160 @@
 <div class="max-w-3xl">
   <h1 class="text-3xl font-bold text-slate-900 mb-2">CRUD Completo</h1>
   <p class="text-slate-500 mb-8">
-    Gera uma tela completa de cadastro com listagem, formulário e visualização
-    usando o Schematic <code class="bg-slate-100 px-1 rounded text-red-700">generate-crud</code>.
+    Gera uma tela completa de cadastro com <strong>listagem</strong>, <strong>formulário</strong> (criar e editar) e
+    <strong>visualização</strong> somente leitura. Um único comando cria os 4 arquivos e as 4 rotas necessárias.
   </p>
 
-  <app-doc-section title="Gerando via Schematic" [hasPreview]="false">
-    <div code>{{ codeSchematic }}</div>
-  </app-doc-section>
-
-  <app-doc-section title="Estrutura gerada" [hasPreview]="false" [hasCode]="false">
-    <div class="text-sm text-slate-600 font-mono space-y-1">
-      <p>📁 src/app/pages/usuarios/</p>
-      <p class="pl-4">├── list/ — listagem com paginação e filtros</p>
-      <p class="pl-4">├── form/ — formulário de criação e edição</p>
-      <p class="pl-4">└── view/ — visualização somente leitura</p>
+  <!-- Gerando via Schematic -->
+  <app-doc-section
+    title="Gerando via Schematic"
+    description="Execute o comando abaixo na raiz do projeto. Substitua 'produtos' pelo nome do seu módulo em camelCase ou kebab-case."
+    [hasPreview]="false"
+    [hasCode]="false"
+  >
+    <div codeBlock>
+      <app-code-block filename="terminal" language="bash" [code]="schematicCode" />
     </div>
   </app-doc-section>
 
-  <app-doc-section title="Componentes usados internamente" [hasPreview]="false" [hasCode]="false">
-    <div class="text-sm text-slate-600 space-y-2">
-      <p><code class="bg-slate-100 px-1 rounded text-red-700">CrudContainerListComponent</code> — listagem com sorting e paginação</p>
-      <p><code class="bg-slate-100 px-1 rounded text-red-700">CrudContainerFormComponent</code> — formulário reativo</p>
-      <p><code class="bg-slate-100 px-1 rounded text-red-700">CrudContainerViewComponent</code> — modo leitura</p>
+  <!-- Estrutura gerada -->
+  <app-doc-section title="Estrutura gerada" [hasPreview]="false" [hasCode]="false">
+    <div class="text-sm text-slate-700 font-mono space-y-1 bg-slate-50 border border-slate-200 rounded-lg p-4">
+      <p class="text-slate-400 mb-2"># Arquivos criados automaticamente</p>
+      <p>📁 src/app/pages/produtos/</p>
+      <p class="pl-4">├── produtos.routes.ts &nbsp;&nbsp;&nbsp;&nbsp;<span class="text-slate-400"># 4 rotas: list, add, view/:id, edit/:id</span></p>
+      <p class="pl-4">├── produto.types.ts &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="text-slate-400"># Classe CrudItem — renomeie os campos</span></p>
+      <p class="pl-4">├── produto.service.ts &nbsp;&nbsp;&nbsp;<span class="text-slate-400"># Service com mock (substitua por HTTP)</span></p>
+      <p class="pl-4">├── list/</p>
+      <p class="pl-8">└── produto-list.component &nbsp;<span class="text-slate-400"># Tabela com filtro, sort e paginação</span></p>
+      <p class="pl-4">├── form/</p>
+      <p class="pl-8">└── produto-form.component &nbsp;<span class="text-slate-400"># Formulário reativo (criar + editar)</span></p>
+      <p class="pl-4">└── view/</p>
+      <p class="pl-8">└── produto-view.component &nbsp;<span class="text-slate-400"># Tela somente leitura via :id</span></p>
+    </div>
+  </app-doc-section>
+
+  <!-- Como funciona -->
+  <div class="mb-10 rounded-xl border border-blue-100 bg-blue-50 p-5">
+    <h2 class="text-sm font-semibold text-blue-800 mb-2">Como funciona</h2>
+    <p class="text-sm text-blue-700 leading-relaxed mb-3">
+      O schematic gera 3 componentes independentes ligados por rotas lazy-loaded:
+    </p>
+    <ul class="text-sm text-blue-700 space-y-1.5 list-disc list-inside">
+      <li>
+        <code class="bg-blue-100 px-1 rounded">produto-list</code> —
+        tabela com <code class="bg-blue-100 px-1 rounded">MatTableDataSource</code>, sort, paginação e busca por texto. Exclui via <code class="bg-blue-100 px-1 rounded">ConfirmDeleteDialog</code>.
+      </li>
+      <li>
+        <code class="bg-blue-100 px-1 rounded">produto-form</code> —
+        mesmo componente para <strong>criar</strong> (rota <code class="bg-blue-100 px-1 rounded">/add</code>) e <strong>editar</strong> (rota <code class="bg-blue-100 px-1 rounded">/edit/:id</code>). Detecta o modo via <code class="bg-blue-100 px-1 rounded">ActivatedRoute</code>.
+      </li>
+      <li>
+        <code class="bg-blue-100 px-1 rounded">produto-view</code> —
+        lê o <code class="bg-blue-100 px-1 rounded">:id</code> da rota e exibe os dados em modo somente leitura.
+      </li>
+      <li>
+        <code class="bg-blue-100 px-1 rounded">produto.service.ts</code> —
+        gerado com dados mock em <code class="bg-blue-100 px-1 rounded">signal()</code>. Para produção, substitua pelos métodos HTTP.
+      </li>
+    </ul>
+  </div>
+
+  <!-- Passo 1: Types -->
+  <app-doc-section
+    title="Passo 1 — Adapte o model para seu domínio"
+    description="O schematic gera campos genéricos (attribute1String, attribute3Number…). Renomeie-os para os campos reais da sua entidade."
+    [hasPreview]="false"
+    [hasCode]="false"
+  >
+    <div codeBlock>
+      <app-code-tabs [tabs]="typesTabs" />
+    </div>
+  </app-doc-section>
+
+  <!-- Passo 2: Service -->
+  <app-doc-section
+    title="Passo 2 — Substitua o mock pelo service HTTP"
+    description="O service gerado usa signal() com dados locais. Em produção, substitua pelos métodos HttpClient correspondentes."
+    [hasPreview]="false"
+    [hasCode]="false"
+  >
+    <div codeBlock>
+      <app-code-tabs [tabs]="servicesTabs" />
+    </div>
+  </app-doc-section>
+
+  <!-- Passo 3: Rotas -->
+  <app-doc-section
+    title="Passo 3 — Registre as rotas no app.routes.ts"
+    description="As 4 rotas são geradas em um arquivo separado. Basta importar no app.routes.ts via loadChildren para habilitar o lazy loading."
+    [hasPreview]="false"
+    [hasCode]="false"
+  >
+    <div codeBlock>
+      <app-code-tabs [tabs]="routesTabs" />
+    </div>
+  </app-doc-section>
+
+  <!-- List -->
+  <app-doc-section
+    title="Componente de listagem — produto-list"
+    description="Tabela Material com filtro por texto, ordenação por coluna e paginação. Exclusão usa ConfirmDeleteDialog para confirmação."
+    [hasPreview]="false"
+    [hasCode]="false"
+  >
+    <div codeBlock>
+      <app-code-tabs [tabs]="listTabs" />
+    </div>
+  </app-doc-section>
+
+  <!-- Form -->
+  <app-doc-section
+    title="Componente de formulário — produto-form"
+    description="Formulário reativo que detecta automaticamente se está em modo de criação ou edição pela presença do :id na rota."
+    [hasPreview]="false"
+    [hasCode]="false"
+  >
+    <div codeBlock>
+      <app-code-tabs [tabs]="formTabs" />
+    </div>
+  </app-doc-section>
+
+  <!-- View -->
+  <app-doc-section
+    title="Componente de visualização — produto-view"
+    description="Tela somente leitura. Lê o :id da rota, carrega o registro do service e exibe os campos formatados."
+    [hasPreview]="false"
+    [hasCode]="false"
+  >
+    <div codeBlock>
+      <app-code-tabs [tabs]="viewTabs" />
+    </div>
+  </app-doc-section>
+
+  <!-- Boas práticas -->
+  <app-doc-section title="Boas práticas" [hasPreview]="false" [hasCode]="false">
+    <div class="space-y-3 text-sm text-slate-600">
+      <div class="flex gap-3">
+        <span class="text-green-600 font-bold shrink-0">✓</span>
+        <p>Renomeie todos os campos genéricos (<code class="bg-slate-100 px-1 rounded">attribute1String</code>, etc.) para nomes do seu domínio antes de começar a desenvolver — isso evita confusão ao longo do tempo.</p>
+      </div>
+      <div class="flex gap-3">
+        <span class="text-green-600 font-bold shrink-0">✓</span>
+        <p>Use <code class="bg-slate-100 px-1 rounded">confirmado !== true</code> no <code class="bg-slate-100 px-1 rounded">afterClosed()</code> do ConfirmDeleteDialog — isso cobre tanto o botão Cancelar quanto o ESC.</p>
+      </div>
+      <div class="flex gap-3">
+        <span class="text-green-600 font-bold shrink-0">✓</span>
+        <p>Adicione o breadcrumb na rota via <code class="bg-slate-100 px-1 rounded">data.urls</code> — o layout já lê esse campo para renderizar a navegação.</p>
+      </div>
+      <div class="flex gap-3">
+        <span class="text-red-500 font-bold shrink-0">✗</span>
+        <p>Não deixe o service com dados mock em produção — o mock usa <code class="bg-slate-100 px-1 rounded">signal()</code> em memória e os dados somem ao recarregar a página.</p>
+      </div>
+      <div class="flex gap-3">
+        <span class="text-blue-500 font-bold shrink-0">→</span>
+        <p><strong>Para seniors:</strong> o form usa <code class="bg-slate-100 px-1 rounded">patchValue()</code> para edição, o que só atualiza os campos existentes no form — campos não declarados no <code class="bg-slate-100 px-1 rounded">fb.group()</code> são ignorados silenciosamente.</p>
+      </div>
     </div>
   </app-doc-section>
 </div>

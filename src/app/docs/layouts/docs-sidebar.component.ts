@@ -27,7 +27,6 @@ const DEV_NAV: NavGroup[] = [
     items: [
       { label: 'Button Primary', path: 'button-primary' },
       { label: 'Button Secondary', path: 'button-secondary' },
-      { label: 'Button Group', path: 'button-group' },
     ],
   },
   {
@@ -39,7 +38,9 @@ const DEV_NAV: NavGroup[] = [
       { label: 'Tree View', path: 'tree-view' },
       { label: 'Long Step', path: 'long-step' },
       { label: 'Multi Tab', path: 'multi-tab' },
-      { label: 'Dialogs', path: 'dialogs' },
+      { label: 'Checkbox', path: 'checkbox' },
+      { label: 'Toggle', path: 'toggle' },
+      { label: 'Radio Button', path: 'radio-button' },
     ],
   },
   {

@@ -1,32 +1,152 @@
 <div class="max-w-3xl">
   <h1 class="text-3xl font-bold text-slate-900 mb-2">Status Badge</h1>
   <p class="text-slate-500 mb-8">
-    Exibe o status de um registro com cor e rótulo. Suporta os estados: ativo, inativo, pendente, erro e alerta.
+    Rótulo visual em formato de pílula para indicar o estado de um registro.
+    Disponível em 6 cores semânticas — cada uma comunica um significado diferente para o usuário.
   </p>
 
-  <app-doc-section title="Uso básico" [hasPreview]="false">
-    <div code>{{ codeBasic }}</div>
+  <!-- Preview -->
+  <app-doc-section title="Preview" [hasCode]="false">
+    <div preview class="flex flex-wrap gap-3">
+      <app-status-badge color="verde">Ativo</app-status-badge>
+      <app-status-badge color="vermelho">Inativo</app-status-badge>
+      <app-status-badge color="amarelo">Pendente</app-status-badge>
+      <app-status-badge color="laranja">Alerta</app-status-badge>
+      <app-status-badge color="azul">Em análise</app-status-badge>
+      <app-status-badge color="cinza">Rascunho</app-status-badge>
+    </div>
   </app-doc-section>
 
-  <app-doc-section title="Importação" [hasPreview]="false">
-    <div code>{{ codeImport }}</div>
+  <!-- Como funciona -->
+  <div class="mb-10 rounded-xl border border-blue-100 bg-blue-50 p-5">
+    <h2 class="text-sm font-semibold text-blue-800 mb-2">Como funciona</h2>
+    <p class="text-sm text-blue-700 leading-relaxed">
+      O <code class="bg-blue-100 px-1 rounded">StatusBadgeComponent</code> é um <strong>host element</strong>:
+      o próprio <code class="bg-blue-100 px-1 rounded">&lt;app-status-badge&gt;</code> recebe as classes de cor via
+      <code class="bg-blue-100 px-1 rounded">host binding</code> computado. O texto que você coloca
+      <strong>entre as tags</strong> é projetado via <code class="bg-blue-100 px-1 rounded">ng-content</code>.
+      As cores usam CSS custom properties definidas em <code class="bg-blue-100 px-1 rounded">styles.scss</code>
+      — você pode sobrescrevê-las por projeto.
+    </p>
+  </div>
+
+  <!-- Passo 1: importar -->
+  <app-doc-section
+    title="Passo 1 — Importe o componente"
+    [hasPreview]="false"
+    [hasCode]="false"
+  >
+    <div codeBlock>
+      <app-code-block filename="meu-componente.component.ts" [code]="importCode" />
+    </div>
   </app-doc-section>
 
-  <app-doc-section title="Cores disponíveis" [hasPreview]="false" [hasCode]="false">
+  <!-- Passo 2: usar -->
+  <app-doc-section
+    title="Passo 2 — Use no template"
+    description="Passe a cor pelo input [color] e o texto vai entre as tags."
+    [hasPreview]="false"
+    [hasCode]="false"
+  >
+    <div codeBlock>
+      <app-code-tabs [tabs]="stepUseTabs" />
+    </div>
+  </app-doc-section>
+
+  <!-- Exemplo em tabela -->
+  <app-doc-section
+    title="Exemplo completo — Badge dinâmico em tabela"
+    description="Padrão recomendado: mapeie o status do seu domínio para a cor semântica do badge dentro do componente TypeScript."
+    [hasPreview]="false"
+    [hasCode]="false"
+  >
+    <div codeBlock>
+      <app-code-tabs [tabs]="exampleTableTabs" />
+    </div>
+  </app-doc-section>
+
+  <!-- API -->
+  <app-doc-section title="API" [hasPreview]="false" [hasCode]="false">
     <div>
-      <p class="text-sm text-slate-500 mb-3">
-        Definidas pelas variáveis CSS em <code class="bg-slate-100 px-1 rounded text-red-700">src/globals.css</code>:
-      </p>
-      <div class="flex flex-wrap gap-3">
-        @for (badge of badgeColors; track badge.name) {
-          <span
-            class="px-3 py-1 rounded-full text-xs font-semibold"
-            [style.background-color]="badge.bg"
-            [style.color]="badge.label"
-          >
-            {{ badge.name }}
-          </span>
-        }
+      <table class="w-full text-sm text-left">
+        <thead class="bg-slate-50 text-slate-500 uppercase text-xs">
+          <tr>
+            <th class="px-4 py-3 font-semibold">Input</th>
+            <th class="px-4 py-3 font-semibold">Tipo</th>
+            <th class="px-4 py-3 font-semibold">Padrão</th>
+            <th class="px-4 py-3 font-semibold">Descrição</th>
+          </tr>
+        </thead>
+        <tbody class="divide-y divide-slate-100">
+          <tr>
+            <td class="px-4 py-3 font-mono text-red-700">color</td>
+            <td class="px-4 py-3 font-mono text-slate-500">BadgeColor</td>
+            <td class="px-4 py-3 text-slate-400">'cinza'</td>
+            <td class="px-4 py-3 text-slate-600">Define a paleta de cor do badge</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <p class="mt-5 text-sm font-semibold text-slate-600 mb-2">Valores de BadgeColor</p>
+      <table class="w-full text-sm text-left">
+        <thead class="bg-slate-50 text-slate-500 uppercase text-xs">
+          <tr>
+            <th class="px-4 py-3 font-semibold">Valor</th>
+            <th class="px-4 py-3 font-semibold">Uso sugerido</th>
+          </tr>
+        </thead>
+        <tbody class="divide-y divide-slate-100">
+          <tr>
+            <td class="px-4 py-3 font-mono text-red-700">'verde'</td>
+            <td class="px-4 py-3 text-slate-600">Ativo, aprovado, concluído</td>
+          </tr>
+          <tr>
+            <td class="px-4 py-3 font-mono text-red-700">'vermelho'</td>
+            <td class="px-4 py-3 text-slate-600">Inativo, recusado, erro</td>
+          </tr>
+          <tr>
+            <td class="px-4 py-3 font-mono text-red-700">'amarelo'</td>
+            <td class="px-4 py-3 text-slate-600">Pendente, aguardando</td>
+          </tr>
+          <tr>
+            <td class="px-4 py-3 font-mono text-red-700">'laranja'</td>
+            <td class="px-4 py-3 text-slate-600">Alerta, atenção necessária</td>
+          </tr>
+          <tr>
+            <td class="px-4 py-3 font-mono text-red-700">'azul'</td>
+            <td class="px-4 py-3 text-slate-600">Em análise, informativo</td>
+          </tr>
+          <tr>
+            <td class="px-4 py-3 font-mono text-red-700">'cinza'</td>
+            <td class="px-4 py-3 text-slate-600">Rascunho, neutro, sem status definido</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </app-doc-section>
+
+  <!-- Boas práticas -->
+  <app-doc-section title="Boas práticas" [hasPreview]="false" [hasCode]="false">
+    <div class="space-y-3 text-sm text-slate-600">
+      <div class="flex gap-3">
+        <span class="text-green-600 font-bold shrink-0">✓</span>
+        <p>Use o <strong>texto do seu domínio</strong> como conteúdo: "Ativo", "Pendente", "Em análise" — não apenas "Verde" ou "Amarelo".</p>
+      </div>
+      <div class="flex gap-3">
+        <span class="text-green-600 font-bold shrink-0">✓</span>
+        <p>Crie um método ou mapa (como <code class="bg-slate-100 px-1 rounded">badgePorStatus()</code>) para converter o status do back-end na cor correta — mantém a lógica fora do template.</p>
+      </div>
+      <div class="flex gap-3">
+        <span class="text-red-500 font-bold shrink-0">✗</span>
+        <p>Não use badges para textos longos — eles são pensados para 1 ou 2 palavras curtas.</p>
+      </div>
+      <div class="flex gap-3">
+        <span class="text-red-500 font-bold shrink-0">✗</span>
+        <p>Não confunda semântica de cor: vermelho transmite "erro/inativo", não use para alertas de atenção (use laranja).</p>
+      </div>
+      <div class="flex gap-3">
+        <span class="text-blue-500 font-bold shrink-0">→</span>
+        <p><strong>Para seniors:</strong> o tipo <code class="bg-slate-100 px-1 rounded">BadgeColor</code> é exportado pelo componente — use-o para tipar o mapa de conversão e garantir type safety ao adicionar novas cores.</p>
       </div>
     </div>
   </app-doc-section>

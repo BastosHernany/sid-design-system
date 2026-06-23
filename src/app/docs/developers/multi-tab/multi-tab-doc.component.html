@@ -1,26 +1,225 @@
 <div class="max-w-3xl">
   <h1 class="text-3xl font-bold text-slate-900 mb-2">Multi Tab Container</h1>
   <p class="text-slate-500 mb-8">
-    Gerencia múltiplas abas abertas simultaneamente com persistência de estado via
-    <code class="bg-slate-100 px-1 rounded text-red-700">CustomRouteReuseStrategy</code>.
-    Cada aba mantém o estado do formulário ao trocar entre elas.
+    Gerencia múltiplas abas abertas simultaneamente, cada uma preservando o estado do formulário ao
+    trocar entre elas. Funciona sobre o Angular Router com uma estratégia de reuso customizada.
   </p>
 
-  <app-doc-section title="Uso básico" [hasPreview]="false">
-    <div code>{{ codeBasic }}</div>
+  <!-- Aviso sem preview -->
+  <div class="mb-10 rounded-xl border border-amber-100 bg-amber-50 p-5">
+    <p class="text-sm text-amber-800">
+      <strong>Preview não disponível nesta página.</strong> O Multi Tab Container integra-se
+      diretamente com o Angular Router e o <code class="bg-amber-100 px-1 rounded">RouteReuseStrategy</code>
+      — renderizá-lo fora do layout raiz quebraria a navegação da aplicação.
+      Veja o exemplo completo abaixo para integrá-lo corretamente.
+    </p>
+  </div>
+
+  <!-- Como funciona -->
+  <div class="mb-10 rounded-xl border border-blue-100 bg-blue-50 p-5">
+    <h2 class="text-sm font-semibold text-blue-800 mb-2">Como funciona</h2>
+    <p class="text-sm text-blue-700 leading-relaxed mb-2">
+      O sistema é composto por três partes que trabalham juntas:
+    </p>
+    <ul class="text-sm text-blue-700 space-y-1 list-disc list-inside">
+      <li>
+        <code class="bg-blue-100 px-1 rounded">MultiTabContainerComponent</code> —
+        renderiza as abas Material e um <code class="bg-blue-100 px-1 rounded">router-outlet</code> interno.
+      </li>
+      <li>
+        <code class="bg-blue-100 px-1 rounded">TabService</code> —
+        mantém o estado das abas em um <code class="bg-blue-100 px-1 rounded">BehaviorSubject</code>
+        e controla abertura, fechamento e ativação.
+      </li>
+      <li>
+        <code class="bg-blue-100 px-1 rounded">CustomRouteReuseStrategy</code> —
+        intercepta o Angular Router e preserva a árvore de componentes de cada rota,
+        mantendo o estado dos formulários ao trocar de aba.
+      </li>
+    </ul>
+  </div>
+
+  <!-- Passo 1: configurar app.config -->
+  <app-doc-section
+    title="Passo 1 — Configure o CustomRouteReuseStrategy"
+    description="Registre a estratégia customizada no app.config.ts antes do provideRouter. Isso substitui o comportamento padrão do Angular Router."
+    [hasPreview]="false"
+    [hasCode]="false"
+  >
+    <div codeBlock>
+      <app-code-block filename="app.config.ts" [code]="stepConfigCode" />
+    </div>
   </app-doc-section>
 
-  <app-doc-section title="Importação" [hasPreview]="false">
-    <div code>{{ codeImport }}</div>
+  <!-- Passo 2: layout -->
+  <app-doc-section
+    title="Passo 2 — Adicione o container no layout raiz"
+    description="Substitua o <router-outlet> padrão pelo MultiTabContainerComponent. Ele já inclui o router-outlet interno."
+    [hasPreview]="false"
+    [hasCode]="false"
+  >
+    <div codeBlock>
+      <app-code-tabs [tabs]="stepLayoutTabs" />
+    </div>
   </app-doc-section>
 
-  <app-doc-section title="Observação" [hasPreview]="false" [hasCode]="false">
+  <!-- Passo 3: abrir abas -->
+  <app-doc-section
+    title="Passo 3 — Abra abas via TabService"
+    description="Em qualquer componente (sidebar, menu, botão), injete o TabService e chame openTab(). Se a rota já estiver aberta, ele apenas ativa a aba existente."
+    [hasPreview]="false"
+    [hasCode]="false"
+  >
+    <div codeBlock>
+      <app-code-tabs [tabs]="stepOpenTabTabs" />
+    </div>
+  </app-doc-section>
+
+  <!-- Exemplo completo -->
+  <app-doc-section
+    title="Exemplo completo — Configuração do projeto"
+    description="Visão geral de como app.config.ts e app.routes.ts se conectam para o Multi Tab funcionar."
+    [hasPreview]="false"
+    [hasCode]="false"
+  >
+    <div codeBlock>
+      <app-code-tabs [tabs]="exampleFullTabs" />
+    </div>
+  </app-doc-section>
+
+  <!-- Avançado -->
+  <app-doc-section
+    title="Avançado — Controle programático de abas"
+    description="O TabService expõe métodos para fechar, reordenar e observar abas via Observable."
+    [hasPreview]="false"
+    [hasCode]="false"
+  >
+    <div codeBlock>
+      <app-code-block filename="qualquer-componente.ts" [code]="advancedTabServiceCode" />
+    </div>
+  </app-doc-section>
+
+  <!-- API TabService -->
+  <app-doc-section title="API do TabService" [hasPreview]="false" [hasCode]="false">
     <div>
-      <p class="text-sm text-slate-600">
-        O Multi Tab requer que a <code class="bg-slate-100 px-1 rounded text-red-700">CustomRouteReuseStrategy</code>
-        esteja configurada no <code class="bg-slate-100 px-1 rounded text-red-700">app.config.ts</code>.
-        Isso já é feito automaticamente pelo Schematic.
-      </p>
+      <table class="w-full text-sm text-left">
+        <thead class="bg-slate-50 text-slate-500 uppercase text-xs">
+          <tr>
+            <th class="px-4 py-3 font-semibold">Método / Propriedade</th>
+            <th class="px-4 py-3 font-semibold">Parâmetro</th>
+            <th class="px-4 py-3 font-semibold">Retorno</th>
+            <th class="px-4 py-3 font-semibold">Descrição</th>
+          </tr>
+        </thead>
+        <tbody class="divide-y divide-slate-100">
+          <tr>
+            <td class="px-4 py-3 font-mono text-green-700">openTab()</td>
+            <td class="px-4 py-3 font-mono text-slate-500">Omit&lt;Tab, 'id'|'active'&gt;</td>
+            <td class="px-4 py-3 text-slate-400">void</td>
+            <td class="px-4 py-3 text-slate-600">Abre nova aba ou ativa existente pela rota</td>
+          </tr>
+          <tr>
+            <td class="px-4 py-3 font-mono text-red-700">closeTab()</td>
+            <td class="px-4 py-3 font-mono text-slate-500">tabId: string</td>
+            <td class="px-4 py-3 text-slate-400">void</td>
+            <td class="px-4 py-3 text-slate-600">Fecha uma aba pelo id</td>
+          </tr>
+          <tr>
+            <td class="px-4 py-3 font-mono text-slate-600">setActiveTab()</td>
+            <td class="px-4 py-3 font-mono text-slate-500">tabId: string</td>
+            <td class="px-4 py-3 text-slate-400">void</td>
+            <td class="px-4 py-3 text-slate-600">Ativa uma aba e navega para a rota dela</td>
+          </tr>
+          <tr>
+            <td class="px-4 py-3 font-mono text-slate-600">closeAllTabs()</td>
+            <td class="px-4 py-3 text-slate-400">—</td>
+            <td class="px-4 py-3 text-slate-400">void</td>
+            <td class="px-4 py-3 text-slate-600">Fecha todas as abas e limpa o cache de rotas</td>
+          </tr>
+          <tr>
+            <td class="px-4 py-3 font-mono text-slate-600">closeOtherTabs()</td>
+            <td class="px-4 py-3 font-mono text-slate-500">tabId: string</td>
+            <td class="px-4 py-3 text-slate-400">void</td>
+            <td class="px-4 py-3 text-slate-600">Fecha todas exceto a especificada</td>
+          </tr>
+          <tr>
+            <td class="px-4 py-3 font-mono text-slate-600">getActiveTab()</td>
+            <td class="px-4 py-3 text-slate-400">—</td>
+            <td class="px-4 py-3 font-mono text-slate-500">Tab | null</td>
+            <td class="px-4 py-3 text-slate-600">Retorna a aba atualmente ativa</td>
+          </tr>
+          <tr>
+            <td class="px-4 py-3 font-mono text-slate-600">tabState$</td>
+            <td class="px-4 py-3 text-slate-400">—</td>
+            <td class="px-4 py-3 font-mono text-slate-500">Observable&lt;TabState&gt;</td>
+            <td class="px-4 py-3 text-slate-600">Stream reativo com lista e aba ativa</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <p class="mt-5 text-sm font-semibold text-slate-600 mb-2">Interface Tab</p>
+      <table class="w-full text-sm text-left">
+        <thead class="bg-slate-50 text-slate-500 uppercase text-xs">
+          <tr>
+            <th class="px-4 py-3 font-semibold">Propriedade</th>
+            <th class="px-4 py-3 font-semibold">Tipo</th>
+            <th class="px-4 py-3 font-semibold">Obrigatório</th>
+            <th class="px-4 py-3 font-semibold">Descrição</th>
+          </tr>
+        </thead>
+        <tbody class="divide-y divide-slate-100">
+          <tr>
+            <td class="px-4 py-3 font-mono text-red-700">title</td>
+            <td class="px-4 py-3 font-mono text-slate-500">string</td>
+            <td class="px-4 py-3 text-slate-400">Sim</td>
+            <td class="px-4 py-3 text-slate-600">Texto exibido na aba</td>
+          </tr>
+          <tr>
+            <td class="px-4 py-3 font-mono text-red-700">route</td>
+            <td class="px-4 py-3 font-mono text-slate-500">string</td>
+            <td class="px-4 py-3 text-slate-400">Sim</td>
+            <td class="px-4 py-3 text-slate-600">Rota Angular que a aba representa</td>
+          </tr>
+          <tr>
+            <td class="px-4 py-3 font-mono text-red-700">icon</td>
+            <td class="px-4 py-3 font-mono text-slate-500">string</td>
+            <td class="px-4 py-3 text-slate-400">Não</td>
+            <td class="px-4 py-3 text-slate-600">Nome do ícone Material exibido na aba</td>
+          </tr>
+          <tr>
+            <td class="px-4 py-3 font-mono text-red-700">closable</td>
+            <td class="px-4 py-3 font-mono text-slate-500">boolean</td>
+            <td class="px-4 py-3 text-slate-400">Não (padrão: true)</td>
+            <td class="px-4 py-3 text-slate-600">Se false, oculta o botão de fechar</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </app-doc-section>
+
+  <!-- Boas práticas -->
+  <app-doc-section title="Boas práticas" [hasPreview]="false" [hasCode]="false">
+    <div class="space-y-3 text-sm text-slate-600">
+      <div class="flex gap-3">
+        <span class="text-green-600 font-bold shrink-0">✓</span>
+        <p>Sempre use <code class="bg-slate-100 px-1 rounded">tabService.openTab()</code> para navegar — ele evita duplicar abas com a mesma rota.</p>
+      </div>
+      <div class="flex gap-3">
+        <span class="text-green-600 font-bold shrink-0">✓</span>
+        <p>Configure o <code class="bg-slate-100 px-1 rounded">CustomRouteReuseStrategy</code> <strong>antes</strong> do <code class="bg-slate-100 px-1 rounded">provideRouter</code> no array de providers.</p>
+      </div>
+      <div class="flex gap-3">
+        <span class="text-red-500 font-bold shrink-0">✗</span>
+        <p>Não use <code class="bg-slate-100 px-1 rounded">router.navigate()</code> diretamente para rotas gerenciadas pelo Multi Tab — o estado da aba não será atualizado.</p>
+      </div>
+      <div class="flex gap-3">
+        <span class="text-red-500 font-bold shrink-0">✗</span>
+        <p>Não instancie <code class="bg-slate-100 px-1 rounded">MultiTabContainerComponent</code> em múltiplos lugares — ele deve existir uma única vez no layout raiz.</p>
+      </div>
+      <div class="flex gap-3">
+        <span class="text-blue-500 font-bold shrink-0">→</span>
+        <p><strong>Para seniors:</strong> o limite de 20 abas já é enforçado pelo <code class="bg-slate-100 px-1 rounded">TabService</code>. O <code class="bg-slate-100 px-1 rounded">tabState$</code> é um <code class="bg-slate-100 px-1 rounded">BehaviorSubject</code> — você pode combiná-lo com outros Observables para criar features como "salvar ao fechar aba".</p>
+      </div>
     </div>
   </app-doc-section>
 </div>

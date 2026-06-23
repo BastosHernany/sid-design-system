@@ -1,0 +1,182 @@
+<div class="max-w-3xl">
+  <h1 class="text-3xl font-bold text-slate-900 mb-2">Radio Button</h1>
+  <p class="text-slate-500 mb-8">
+    Botão de opção para seleção exclusiva dentro de um grupo. Ideal quando há entre 2 e 5 opções
+    visíveis simultaneamente e o usuário pode escolher <strong>apenas uma</strong>.
+  </p>
+
+  <!-- Preview -->
+  <app-doc-section title="Preview" [hasCode]="false">
+    <div preview class="flex flex-col gap-6" [formGroup]="previewForm" style="--mat-sys-primary: rgb(196, 30, 58)">
+      <div>
+        <p class="text-xs text-slate-500 mb-2 font-medium uppercase tracking-wide">Tamanho</p>
+        <mat-radio-group formControlName="tamanho" class="flex gap-4">
+          @for (op of opcoesTamanho; track op) {
+            <mat-radio-button [value]="op">{{ op }}</mat-radio-button>
+          }
+        </mat-radio-group>
+      </div>
+      <div>
+        <p class="text-xs text-slate-500 mb-2 font-medium uppercase tracking-wide">Desabilitado</p>
+        <mat-radio-group formControlName="desabilitado" class="flex gap-4">
+          <mat-radio-button value="sim" [disabled]="true">Sim</mat-radio-button>
+          <mat-radio-button value="nao" [disabled]="true">Não</mat-radio-button>
+        </mat-radio-group>
+      </div>
+    </div>
+  </app-doc-section>
+
+  <!-- Como funciona -->
+  <div class="mb-10 rounded-xl border border-blue-100 bg-blue-50 p-5">
+    <h2 class="text-sm font-semibold text-blue-800 mb-2">Como funciona</h2>
+    <p class="text-sm text-blue-700 leading-relaxed">
+      O <code class="bg-blue-100 px-1 rounded">mat-radio-group</code> é o container que recebe o
+      <code class="bg-blue-100 px-1 rounded">formControlName</code> — os
+      <code class="bg-blue-100 px-1 rounded">mat-radio-button</code> filhos definem cada opção via
+      <code class="bg-blue-100 px-1 rounded">[value]</code>.
+      Quando o usuário seleciona um botão, o valor do <code class="bg-blue-100 px-1 rounded">FormControl</code>
+      é atualizado para o <code class="bg-blue-100 px-1 rounded">value</code> desse botão.
+      O valor pode ser qualquer tipo: <code class="bg-blue-100 px-1 rounded">string</code>,
+      <code class="bg-blue-100 px-1 rounded">number</code> ou objeto.
+    </p>
+  </div>
+
+  <!-- Passo 1: importar -->
+  <app-doc-section
+    title="Passo 1 — Importe os componentes"
+    [hasPreview]="false"
+    [hasCode]="false"
+  >
+    <div codeBlock>
+      <app-code-block filename="meu-componente.component.ts" [code]="importCode" />
+    </div>
+  </app-doc-section>
+
+  <!-- Passo 2: usar -->
+  <app-doc-section
+    title="Passo 2 — Use no template"
+    description="formControlName fica no mat-radio-group (container), não nos mat-radio-button individuais."
+    [hasPreview]="false"
+    [hasCode]="false"
+  >
+    <div codeBlock>
+      <app-code-tabs [tabs]="stepUseTabs" />
+    </div>
+  </app-doc-section>
+
+  <!-- Exemplo completo -->
+  <app-doc-section
+    title="Exemplo completo — Seleção de forma de pagamento"
+    description="Padrão recomendado: itere com @for sobre um array de opções e defina o valor inicial no FormGroup."
+    [hasPreview]="false"
+    [hasCode]="false"
+  >
+    <div codeBlock>
+      <app-code-tabs [tabs]="exampleFormTabs" />
+    </div>
+  </app-doc-section>
+
+  <!-- API -->
+  <app-doc-section title="API" [hasPreview]="false" [hasCode]="false">
+    <div class="flex flex-col gap-6">
+      <div>
+        <p class="text-sm font-semibold text-slate-700 mb-2">mat-radio-group</p>
+        <table class="w-full text-sm text-left">
+          <thead class="bg-slate-50 text-slate-500 uppercase text-xs">
+            <tr>
+              <th class="px-4 py-3 font-semibold">Input / Output</th>
+              <th class="px-4 py-3 font-semibold">Tipo</th>
+              <th class="px-4 py-3 font-semibold">Padrão</th>
+              <th class="px-4 py-3 font-semibold">Descrição</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-slate-100">
+            <tr>
+              <td class="px-4 py-3 font-mono text-red-700">formControlName</td>
+              <td class="px-4 py-3 font-mono text-slate-500">string</td>
+              <td class="px-4 py-3 text-slate-400">—</td>
+              <td class="px-4 py-3 text-slate-600">Vincula o grupo ao FormControl do formulário pai</td>
+            </tr>
+            <tr>
+              <td class="px-4 py-3 font-mono text-red-700">[disabled]</td>
+              <td class="px-4 py-3 font-mono text-slate-500">boolean</td>
+              <td class="px-4 py-3 text-slate-400">false</td>
+              <td class="px-4 py-3 text-slate-600">Desabilita todos os botões do grupo</td>
+            </tr>
+            <tr>
+              <td class="px-4 py-3 font-mono text-red-700">color</td>
+              <td class="px-4 py-3 font-mono text-slate-500">'primary' | 'accent' | 'warn'</td>
+              <td class="px-4 py-3 text-slate-400">'primary'</td>
+              <td class="px-4 py-3 text-slate-600">Cor aplicada a todos os botões do grupo</td>
+            </tr>
+            <tr>
+              <td class="px-4 py-3 font-mono text-red-700">(change)</td>
+              <td class="px-4 py-3 font-mono text-slate-500">MatRadioChange</td>
+              <td class="px-4 py-3 text-slate-400">—</td>
+              <td class="px-4 py-3 text-slate-600">Emite quando a seleção muda. Contém <code class="bg-slate-100 px-1 rounded">.value</code></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <div>
+        <p class="text-sm font-semibold text-slate-700 mb-2">mat-radio-button</p>
+        <table class="w-full text-sm text-left">
+          <thead class="bg-slate-50 text-slate-500 uppercase text-xs">
+            <tr>
+              <th class="px-4 py-3 font-semibold">Input</th>
+              <th class="px-4 py-3 font-semibold">Tipo</th>
+              <th class="px-4 py-3 font-semibold">Padrão</th>
+              <th class="px-4 py-3 font-semibold">Descrição</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-slate-100">
+            <tr>
+              <td class="px-4 py-3 font-mono text-red-700">[value]</td>
+              <td class="px-4 py-3 font-mono text-slate-500">unknown</td>
+              <td class="px-4 py-3 text-slate-400">—</td>
+              <td class="px-4 py-3 text-slate-600">Valor que será atribuído ao FormControl quando este botão for selecionado</td>
+            </tr>
+            <tr>
+              <td class="px-4 py-3 font-mono text-red-700">[disabled]</td>
+              <td class="px-4 py-3 font-mono text-slate-500">boolean</td>
+              <td class="px-4 py-3 text-slate-400">false</td>
+              <td class="px-4 py-3 text-slate-600">Desabilita apenas este botão individualmente</td>
+            </tr>
+            <tr>
+              <td class="px-4 py-3 font-mono text-red-700">[labelPosition]</td>
+              <td class="px-4 py-3 font-mono text-slate-500">'before' | 'after'</td>
+              <td class="px-4 py-3 text-slate-400">'after'</td>
+              <td class="px-4 py-3 text-slate-600">Posição do label em relação ao botão</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </app-doc-section>
+
+  <!-- Boas práticas -->
+  <app-doc-section title="Boas práticas" [hasPreview]="false" [hasCode]="false">
+    <div class="space-y-3 text-sm text-slate-600">
+      <div class="flex gap-3">
+        <span class="text-green-600 font-bold shrink-0">✓</span>
+        <p>Use Radio Button para <strong>2 a 5 opções exclusivas visíveis</strong>: gênero, tamanho, forma de pagamento, nível de escolaridade.</p>
+      </div>
+      <div class="flex gap-3">
+        <span class="text-green-600 font-bold shrink-0">✓</span>
+        <p>Defina sempre um <strong>valor inicial</strong> no FormGroup para que nenhuma opção apareça sem seleção — estado "nenhum selecionado" pode confundir o usuário.</p>
+      </div>
+      <div class="flex gap-3">
+        <span class="text-red-500 font-bold shrink-0">✗</span>
+        <p>Não use Radio Button para <strong>mais de 5 opções</strong> — use um <strong>Dropdown (mat-select)</strong> para não ocupar espaço excessivo na tela.</p>
+      </div>
+      <div class="flex gap-3">
+        <span class="text-red-500 font-bold shrink-0">✗</span>
+        <p>Não coloque <code class="bg-slate-100 px-1 rounded">formControlName</code> no <code class="bg-slate-100 px-1 rounded">mat-radio-button</code> — ele pertence ao <code class="bg-slate-100 px-1 rounded">mat-radio-group</code>.</p>
+      </div>
+      <div class="flex gap-3">
+        <span class="text-blue-500 font-bold shrink-0">→</span>
+        <p><strong>Para seniors:</strong> o <code class="bg-slate-100 px-1 rounded">[value]</code> aceita objetos — mas prefira primitivos (<code class="bg-slate-100 px-1 rounded">string</code> / <code class="bg-slate-100 px-1 rounded">number</code>) para serialização segura e comparação por valor no formulário.</p>
+      </div>
+    </div>
+  </app-doc-section>
+</div>

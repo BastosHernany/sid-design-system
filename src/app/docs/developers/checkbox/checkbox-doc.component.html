@@ -1,0 +1,144 @@
+<div class="max-w-3xl">
+  <h1 class="text-3xl font-bold text-slate-900 mb-2">Checkbox</h1>
+  <p class="text-slate-500 mb-8">
+    Caixa de seleção para escolhas múltiplas ou independentes. Ideal para listas de preferências,
+    filtros e aceites — a alteração <strong>não é imediata</strong>, depende de uma ação como "Salvar".
+  </p>
+
+  <!-- Preview -->
+  <app-doc-section title="Preview" [hasCode]="false">
+    <div preview class="flex flex-col gap-4" [formGroup]="previewForm" style="--mat-sys-primary: rgb(196, 30, 58)">
+      <mat-checkbox formControlName="termos">Li e aceito os termos de uso</mat-checkbox>
+      <mat-checkbox formControlName="novidades">Quero receber novidades por e-mail</mat-checkbox>
+      <mat-checkbox formControlName="desabilitado">Opção desabilitada</mat-checkbox>
+    </div>
+  </app-doc-section>
+
+  <!-- Como funciona -->
+  <div class="mb-10 rounded-xl border border-blue-100 bg-blue-50 p-5">
+    <h2 class="text-sm font-semibold text-blue-800 mb-2">Como funciona</h2>
+    <p class="text-sm text-blue-700 leading-relaxed">
+      O <code class="bg-blue-100 px-1 rounded">mat-checkbox</code> do Angular Material suporta
+      <strong>Reactive Forms</strong> nativamente via <code class="bg-blue-100 px-1 rounded">formControlName</code>.
+      O valor do controle é <code class="bg-blue-100 px-1 rounded">boolean</code> (<code class="bg-blue-100 px-1 rounded">true</code> / <code class="bg-blue-100 px-1 rounded">false</code>).
+      Para seleção múltipla de uma lista, crie um <code class="bg-blue-100 px-1 rounded">FormControl</code>
+      por item — não use um único array. Use <code class="bg-blue-100 px-1 rounded">[indeterminate]="true"</code>
+      para o estado visual de "selecionar tudo" parcialmente marcado.
+    </p>
+  </div>
+
+  <!-- Passo 1: importar -->
+  <app-doc-section
+    title="Passo 1 — Importe o componente"
+    [hasPreview]="false"
+    [hasCode]="false"
+  >
+    <div codeBlock>
+      <app-code-block filename="meu-componente.component.ts" [code]="importCode" />
+    </div>
+  </app-doc-section>
+
+  <!-- Passo 2: usar -->
+  <app-doc-section
+    title="Passo 2 — Use no template"
+    description="Envolva com [formGroup] no elemento pai e use formControlName em cada mat-checkbox."
+    [hasPreview]="false"
+    [hasCode]="false"
+  >
+    <div codeBlock>
+      <app-code-tabs [tabs]="stepUseTabs" />
+    </div>
+  </app-doc-section>
+
+  <!-- Exemplo completo -->
+  <app-doc-section
+    title="Exemplo completo — Painel de preferências"
+    description="Padrão recomendado: um FormControl booleano por opção, submetido via (ngSubmit)."
+    [hasPreview]="false"
+    [hasCode]="false"
+  >
+    <div codeBlock>
+      <app-code-tabs [tabs]="exampleFormTabs" />
+    </div>
+  </app-doc-section>
+
+  <!-- API -->
+  <app-doc-section title="API" [hasPreview]="false" [hasCode]="false">
+    <div>
+      <table class="w-full text-sm text-left">
+        <thead class="bg-slate-50 text-slate-500 uppercase text-xs">
+          <tr>
+            <th class="px-4 py-3 font-semibold">Input / Output</th>
+            <th class="px-4 py-3 font-semibold">Tipo</th>
+            <th class="px-4 py-3 font-semibold">Padrão</th>
+            <th class="px-4 py-3 font-semibold">Descrição</th>
+          </tr>
+        </thead>
+        <tbody class="divide-y divide-slate-100">
+          <tr>
+            <td class="px-4 py-3 font-mono text-red-700">formControlName</td>
+            <td class="px-4 py-3 font-mono text-slate-500">string</td>
+            <td class="px-4 py-3 text-slate-400">—</td>
+            <td class="px-4 py-3 text-slate-600">Vincula ao FormControl booleano do formulário pai</td>
+          </tr>
+          <tr>
+            <td class="px-4 py-3 font-mono text-red-700">[checked]</td>
+            <td class="px-4 py-3 font-mono text-slate-500">boolean</td>
+            <td class="px-4 py-3 text-slate-400">false</td>
+            <td class="px-4 py-3 text-slate-600">Estado marcado (use preferencialmente com formControlName)</td>
+          </tr>
+          <tr>
+            <td class="px-4 py-3 font-mono text-red-700">[indeterminate]</td>
+            <td class="px-4 py-3 font-mono text-slate-500">boolean</td>
+            <td class="px-4 py-3 text-slate-400">false</td>
+            <td class="px-4 py-3 text-slate-600">Estado visual de seleção parcial (traço no meio)</td>
+          </tr>
+          <tr>
+            <td class="px-4 py-3 font-mono text-red-700">[disabled]</td>
+            <td class="px-4 py-3 font-mono text-slate-500">boolean</td>
+            <td class="px-4 py-3 text-slate-400">false</td>
+            <td class="px-4 py-3 text-slate-600">Desabilita a interação com o checkbox</td>
+          </tr>
+          <tr>
+            <td class="px-4 py-3 font-mono text-red-700">color</td>
+            <td class="px-4 py-3 font-mono text-slate-500">'primary' | 'accent' | 'warn'</td>
+            <td class="px-4 py-3 text-slate-400">'primary'</td>
+            <td class="px-4 py-3 text-slate-600">Cor do checkbox conforme o tema Material</td>
+          </tr>
+          <tr>
+            <td class="px-4 py-3 font-mono text-red-700">(change)</td>
+            <td class="px-4 py-3 font-mono text-slate-500">MatCheckboxChange</td>
+            <td class="px-4 py-3 text-slate-400">—</td>
+            <td class="px-4 py-3 text-slate-600">Emite quando o estado muda. Contém <code class="bg-slate-100 px-1 rounded">.checked</code></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </app-doc-section>
+
+  <!-- Boas práticas -->
+  <app-doc-section title="Boas práticas" [hasPreview]="false" [hasCode]="false">
+    <div class="space-y-3 text-sm text-slate-600">
+      <div class="flex gap-3">
+        <span class="text-green-600 font-bold shrink-0">✓</span>
+        <p>Use Checkbox para <strong>múltiplas opções independentes</strong> — o usuário pode marcar zero, uma ou várias.</p>
+      </div>
+      <div class="flex gap-3">
+        <span class="text-green-600 font-bold shrink-0">✓</span>
+        <p>Sempre adicione um label descritivo entre as tags do <code class="bg-slate-100 px-1 rounded">mat-checkbox</code> — é essencial para acessibilidade.</p>
+      </div>
+      <div class="flex gap-3">
+        <span class="text-red-500 font-bold shrink-0">✗</span>
+        <p>Não use Checkbox para <strong>estado binário imediato</strong> (ex: ligar/desligar notificações instantaneamente) — use <strong>Toggle</strong> nesses casos.</p>
+      </div>
+      <div class="flex gap-3">
+        <span class="text-red-500 font-bold shrink-0">✗</span>
+        <p>Não use Checkbox para <strong>escolha exclusiva entre opções</strong> (ex: gênero, tamanho P/M/G) — use <strong>Radio Button</strong> nesses casos.</p>
+      </div>
+      <div class="flex gap-3">
+        <span class="text-blue-500 font-bold shrink-0">→</span>
+        <p><strong>Para seniors:</strong> para implementar "Selecionar todos", use <code class="bg-slate-100 px-1 rounded">[indeterminate]</code> com um <code class="bg-slate-100 px-1 rounded">computed()</code> que verifica se a seleção é parcial — nunca sincronize manualmente o DOM.</p>
+      </div>
+    </div>
+  </app-doc-section>
+</div>

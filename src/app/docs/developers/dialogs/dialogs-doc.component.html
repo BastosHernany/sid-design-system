@@ -1,15 +1,150 @@
 <div class="max-w-3xl">
   <h1 class="text-3xl font-bold text-slate-900 mb-2">Dialogs</h1>
   <p class="text-slate-500 mb-8">
-    Diálogos modais padronizados para confirmações e feedbacks.
-    Disponíveis: <strong>AddedDialog</strong> (sucesso ao adicionar) e <strong>ConfirmDeleteDialog</strong> (confirmação de exclusão).
+    Diálogos modais padronizados para confirmação e feedback. Dois tipos disponíveis:
+    <strong>ConfirmDeleteDialog</strong> — solicita confirmação antes de excluir, retornando
+    <code class="bg-slate-100 px-1 rounded text-red-700">true</code> ou
+    <code class="bg-slate-100 px-1 rounded text-red-700">false</code>. E
+    <strong>AddedDialog</strong> — exibe mensagem de sucesso ao adicionar um registro.
   </p>
 
-  <app-doc-section title="Abrir ConfirmDeleteDialog" [hasPreview]="false">
-    <div code>{{ codeConfirmDelete }}</div>
+  <!-- Preview -->
+  <app-doc-section title="Preview — clique para abrir cada dialog" [hasCode]="false">
+    <div preview class="flex flex-col items-center gap-4 w-full">
+      <div class="flex flex-wrap gap-3 justify-center">
+        <app-button-primary label="Abrir ConfirmDeleteDialog" (onClick)="abrirConfirmDelete()" />
+        <app-button-primary label="Abrir AddedDialog"        (onClick)="abrirAdded()"         />
+      </div>
+      @if (ultimoResultado()) {
+        <p class="text-sm text-slate-600 bg-slate-50 px-4 py-2 rounded-lg border border-slate-200">
+          Resultado: <strong>{{ ultimoResultado() }}</strong>
+        </p>
+      }
+    </div>
   </app-doc-section>
 
-  <app-doc-section title="Abrir AddedDialog" [hasPreview]="false">
-    <div code>{{ codeAdded }}</div>
+  <!-- Como funciona -->
+  <div class="mb-10 rounded-xl border border-blue-100 bg-blue-50 p-5">
+    <h2 class="text-sm font-semibold text-blue-800 mb-2">Como funciona</h2>
+    <p class="text-sm text-blue-700 leading-relaxed">
+      Ambos os dialogs usam o Angular Material <code class="bg-blue-100 px-1 rounded">MatDialog</code>.
+      Você injeta o serviço, chama <code class="bg-blue-100 px-1 rounded">dialog.open(ComponenteDialog, &#123; data &#125;)</code>
+      e usa <code class="bg-blue-100 px-1 rounded">afterClosed()</code> para reagir ao resultado.
+      O <code class="bg-blue-100 px-1 rounded">data.message</code> customiza a mensagem exibida —
+      se omitido, uma mensagem padrão é usada.
+    </p>
+  </div>
+
+  <!-- ConfirmDeleteDialog -->
+  <app-doc-section
+    title="ConfirmDeleteDialog — Confirmação antes de excluir"
+    description="Abre um modal com a mensagem e dois botões: 'Delete' (retorna true) e 'Cancel' (retorna false). Fechar com ESC retorna undefined."
+    [hasPreview]="false"
+    [hasCode]="false"
+  >
+    <div codeBlock>
+      <app-code-tabs [tabs]="confirmDeleteTabs" />
+    </div>
+  </app-doc-section>
+
+  <!-- AddedDialog -->
+  <app-doc-section
+    title="AddedDialog — Feedback de sucesso"
+    description="Abre um modal com mensagem de confirmação e botão 'Ok'. Ideal para confirmar que um registro foi salvo ou adicionado."
+    [hasPreview]="false"
+    [hasCode]="false"
+  >
+    <div codeBlock>
+      <app-code-tabs [tabs]="addedDialogTabs" />
+    </div>
+  </app-doc-section>
+
+  <!-- Exemplo completo -->
+  <app-doc-section
+    title="Exemplo completo — Cadastro com salvar e excluir"
+    description="Fluxo combinado: AddedDialog após salvar, ConfirmDeleteDialog antes de excluir, com tratamento correto do undefined (ESC)."
+    [hasPreview]="false"
+    [hasCode]="false"
+  >
+    <div codeBlock>
+      <app-code-tabs [tabs]="exampleFullTabs" />
+    </div>
+  </app-doc-section>
+
+  <!-- API -->
+  <app-doc-section title="API dos Dialogs" [hasPreview]="false" [hasCode]="false">
+    <div>
+      <p class="text-sm font-semibold text-slate-600 mb-2">AppConfirmDeleteDialogComponent</p>
+      <table class="w-full text-sm text-left mb-6">
+        <thead class="bg-slate-50 text-slate-500 uppercase text-xs">
+          <tr>
+            <th class="px-4 py-3 font-semibold">Propriedade</th>
+            <th class="px-4 py-3 font-semibold">Tipo</th>
+            <th class="px-4 py-3 font-semibold">Descrição</th>
+          </tr>
+        </thead>
+        <tbody class="divide-y divide-slate-100">
+          <tr>
+            <td class="px-4 py-3 font-mono text-red-700">data.message</td>
+            <td class="px-4 py-3 font-mono text-slate-500">string (opcional)</td>
+            <td class="px-4 py-3 text-slate-600">Mensagem exibida no dialog. Padrão: "Are you sure you want to delete this item?"</td>
+          </tr>
+          <tr>
+            <td class="px-4 py-3 font-mono text-red-700">afterClosed()</td>
+            <td class="px-4 py-3 font-mono text-slate-500">true | false | undefined</td>
+            <td class="px-4 py-3 text-slate-600"><code class="bg-slate-100 px-1 rounded">true</code> = Delete, <code class="bg-slate-100 px-1 rounded">false</code> = Cancel, <code class="bg-slate-100 px-1 rounded">undefined</code> = ESC / clique fora</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <p class="text-sm font-semibold text-slate-600 mb-2">AddedDialogComponent</p>
+      <table class="w-full text-sm text-left">
+        <thead class="bg-slate-50 text-slate-500 uppercase text-xs">
+          <tr>
+            <th class="px-4 py-3 font-semibold">Propriedade</th>
+            <th class="px-4 py-3 font-semibold">Tipo</th>
+            <th class="px-4 py-3 font-semibold">Descrição</th>
+          </tr>
+        </thead>
+        <tbody class="divide-y divide-slate-100">
+          <tr>
+            <td class="px-4 py-3 font-mono text-red-700">data.message</td>
+            <td class="px-4 py-3 font-mono text-slate-500">string (opcional)</td>
+            <td class="px-4 py-3 text-slate-600">Mensagem exibida. Padrão: "Operação realizada com sucesso."</td>
+          </tr>
+          <tr>
+            <td class="px-4 py-3 font-mono text-red-700">afterClosed()</td>
+            <td class="px-4 py-3 font-mono text-slate-500">undefined</td>
+            <td class="px-4 py-3 text-slate-600">Apenas botão "Ok" — sem retorno significativo</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </app-doc-section>
+
+  <!-- Boas práticas -->
+  <app-doc-section title="Boas práticas" [hasPreview]="false" [hasCode]="false">
+    <div class="space-y-3 text-sm text-slate-600">
+      <div class="flex gap-3">
+        <span class="text-green-600 font-bold shrink-0">✓</span>
+        <p>Sempre trate o caso <code class="bg-slate-100 px-1 rounded">confirmado !== true</code> — inclui tanto "Cancelar" quanto fechar com ESC, evitando exclusões acidentais.</p>
+      </div>
+      <div class="flex gap-3">
+        <span class="text-green-600 font-bold shrink-0">✓</span>
+        <p>Personalize a mensagem via <code class="bg-slate-100 px-1 rounded">data.message</code> para deixar claro o que será excluído — "Deseja excluir o usuário João?" é melhor que uma mensagem genérica.</p>
+      </div>
+      <div class="flex gap-3">
+        <span class="text-green-600 font-bold shrink-0">✓</span>
+        <p>Use <strong>AddedDialog</strong> para confirmações de sucesso que precisam de atenção do usuário. Para feedbacks rápidos sem interação, prefira o <code class="bg-slate-100 px-1 rounded">ToastService</code>.</p>
+      </div>
+      <div class="flex gap-3">
+        <span class="text-red-500 font-bold shrink-0">✗</span>
+        <p>Não use ConfirmDeleteDialog para ações reversíveis — a cor vermelha e o rótulo "Delete" comunicam irreversibilidade.</p>
+      </div>
+      <div class="flex gap-3">
+        <span class="text-blue-500 font-bold shrink-0">→</span>
+        <p><strong>Para seniors:</strong> <code class="bg-slate-100 px-1 rounded">afterClosed()</code> emite <code class="bg-slate-100 px-1 rounded">undefined</code> quando o dialog fecha sem interação (backdrop click, ESC). Use <code class="bg-slate-100 px-1 rounded">filter(v => v === true)</code> com RxJS para ignorar cancelamentos de forma declarativa.</p>
+      </div>
+    </div>
   </app-doc-section>
 </div>

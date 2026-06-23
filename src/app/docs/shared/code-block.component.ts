@@ -8,21 +8,18 @@ import { Highlight } from 'ngx-highlightjs';
   imports: [Highlight],
   template: `
     <div class="w-full font-mono text-sm">
-      <div class="flex items-center justify-between bg-[#1e2433] px-4 py-2.5 border-b border-slate-700/60">
-        <div class="flex items-center gap-3">
-          <div class="flex gap-1.5">
-            <span class="w-2.5 h-2.5 rounded-full bg-red-500/70"></span>
-            <span class="w-2.5 h-2.5 rounded-full bg-yellow-500/70"></span>
-            <span class="w-2.5 h-2.5 rounded-full bg-green-500/70"></span>
-          </div>
+      <div class="flex items-center justify-between bg-[#1e2433] border-b border-slate-700/60 pr-2">
+        <div class="flex items-end">
           @if (filename()) {
-            <span class="text-slate-400 text-xs">{{ filename() }}</span>
+            <span class="px-4 py-2.5 text-xs text-white border-b-2 border-blue-400 bg-[#0d1117] whitespace-nowrap">
+              {{ filename() }}
+            </span>
           }
         </div>
         <button
           type="button"
           (click)="copy()"
-          class="text-xs text-slate-400 hover:text-white transition-colors px-2.5 py-1 rounded bg-slate-700/50 hover:bg-slate-600/80"
+          class="shrink-0 text-xs text-slate-400 hover:text-white transition-colors px-2.5 py-1 rounded bg-slate-700/50 hover:bg-slate-600/80 ml-2"
         >
           {{ copied() ? '✓ Copiado' : 'Copiar' }}
         </button>

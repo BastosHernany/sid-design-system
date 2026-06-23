@@ -1,17 +1,141 @@
 <div class="max-w-3xl">
   <h1 class="text-3xl font-bold text-slate-900 mb-2">CRUD Form Only</h1>
   <p class="text-slate-500 mb-8">
-    Gera apenas o formulário de cadastro, sem listagem. Ideal para criar e editar um único registro.
+    Gera apenas o <strong>formulário de cadastro</strong>, sem listagem. Ideal para telas de configuração,
+    perfil de usuário ou qualquer cadastro de registro único que não precisa de uma lista associada.
   </p>
 
-  <app-doc-section title="Gerando via Schematic" [hasPreview]="false">
-    <div code>{{ codeSchematic }}</div>
+  <!-- Gerando via Schematic -->
+  <app-doc-section
+    title="Gerando via Schematic"
+    description="Execute o comando abaixo na raiz do projeto. Substitua 'configuracoes' pelo nome do seu módulo."
+    [hasPreview]="false"
+    [hasCode]="false"
+  >
+    <div codeBlock>
+      <app-code-block filename="terminal" language="bash" [code]="schematicCode" />
+    </div>
   </app-doc-section>
 
+  <!-- Estrutura gerada -->
   <app-doc-section title="Estrutura gerada" [hasPreview]="false" [hasCode]="false">
-    <div class="text-sm text-slate-600 font-mono space-y-1">
+    <div class="text-sm text-slate-700 font-mono space-y-1 bg-slate-50 border border-slate-200 rounded-lg p-4">
+      <p class="text-slate-400 mb-2"># Arquivos criados automaticamente</p>
       <p>📁 src/app/pages/configuracoes/</p>
-      <p class="pl-4">└── form/ — formulário reativo com validação</p>
+      <p class="pl-4">├── configuracoes.routes.ts &nbsp;&nbsp;<span class="text-slate-400"># 1 rota: form</span></p>
+      <p class="pl-4">├── configuracao.types.ts &nbsp;&nbsp;&nbsp;<span class="text-slate-400"># Classe com campos genéricos — renomeie</span></p>
+      <p class="pl-4">├── configuracao.service.ts &nbsp;&nbsp;<span class="text-slate-400"># Service com mock (substitua por HTTP)</span></p>
+      <p class="pl-4">└── form/</p>
+      <p class="pl-8">└── configuracao-form.component &nbsp;<span class="text-slate-400"># Formulário reativo com validação</span></p>
+    </div>
+  </app-doc-section>
+
+  <!-- Como funciona -->
+  <div class="mb-10 rounded-xl border border-blue-100 bg-blue-50 p-5">
+    <h2 class="text-sm font-semibold text-blue-800 mb-2">Como funciona</h2>
+    <p class="text-sm text-blue-700 leading-relaxed mb-3">
+      O componente gerado usa <code class="bg-blue-100 px-1 rounded">ReactiveFormsModule</code> com
+      <code class="bg-blue-100 px-1 rounded">FormBuilder</code> para criar um formulário tipado com validações.
+    </p>
+    <ul class="text-sm text-blue-700 space-y-1.5 list-disc list-inside">
+      <li>
+        <strong>Criação:</strong> ao abrir a rota sem dados pré-carregados, o form inicia com os valores padrão do <code class="bg-blue-100 px-1 rounded">fb.group()</code>.
+      </li>
+      <li>
+        <strong>Edição:</strong> use <code class="bg-blue-100 px-1 rounded">form.patchValue()</code> no <code class="bg-blue-100 px-1 rounded">ngOnInit</code> para carregar dados existentes via service.
+      </li>
+      <li>
+        <strong>Validação:</strong> campos com <code class="bg-blue-100 px-1 rounded">Validators</code> bloqueiam o submit e exibem <code class="bg-blue-100 px-1 rounded">mat-error</code> ao tocar o campo.
+      </li>
+      <li>
+        <strong>Feedback:</strong> após salvar, abre o <code class="bg-blue-100 px-1 rounded">AddedDialogComponent</code> — ou use <code class="bg-blue-100 px-1 rounded">ToastService</code> para erros.
+      </li>
+    </ul>
+  </div>
+
+  <!-- Passo 1: Types -->
+  <app-doc-section
+    title="Passo 1 — Adapte o model para seu domínio"
+    description="O schematic gera campos genéricos. Renomeie-os para os campos reais da sua entidade."
+    [hasPreview]="false"
+    [hasCode]="false"
+  >
+    <div codeBlock>
+      <app-code-tabs [tabs]="typesTabs" />
+    </div>
+  </app-doc-section>
+
+  <!-- Passo 2: Service -->
+  <app-doc-section
+    title="Passo 2 — Substitua o mock pelo service HTTP"
+    description="O service gerado usa dados locais. Em produção, implemente as chamadas HttpClient."
+    [hasPreview]="false"
+    [hasCode]="false"
+  >
+    <div codeBlock>
+      <app-code-tabs [tabs]="serviceTabs" />
+    </div>
+  </app-doc-section>
+
+  <!-- Passo 3: Rotas -->
+  <app-doc-section
+    title="Passo 3 — Registre as rotas no app.routes.ts"
+    description="A rota do formulário é gerada em arquivo separado com lazy loading já configurado."
+    [hasPreview]="false"
+    [hasCode]="false"
+  >
+    <div codeBlock>
+      <app-code-tabs [tabs]="routesTabs" />
+    </div>
+  </app-doc-section>
+
+  <!-- Componente de formulário -->
+  <app-doc-section
+    title="Componente de formulário — configuracao-form"
+    description="Formulário reativo com validação, carregamento de dados existentes via patchValue e feedback com AddedDialog e ToastService."
+    [hasPreview]="false"
+    [hasCode]="false"
+  >
+    <div codeBlock>
+      <app-code-tabs [tabs]="formTabs" />
+    </div>
+  </app-doc-section>
+
+  <!-- Avançado: validação -->
+  <app-doc-section
+    title="Avançado — Helper para exibição de erros"
+    description="Centralize a lógica de exibição de erros num método do componente para evitar repetição no template."
+    [hasPreview]="false"
+    [hasCode]="false"
+  >
+    <div codeBlock>
+      <app-code-block filename="configuracao-form.component.ts" [code]="validationCode" />
+    </div>
+  </app-doc-section>
+
+  <!-- Boas práticas -->
+  <app-doc-section title="Boas práticas" [hasPreview]="false" [hasCode]="false">
+    <div class="space-y-3 text-sm text-slate-600">
+      <div class="flex gap-3">
+        <span class="text-green-600 font-bold shrink-0">✓</span>
+        <p>Declare os campos no <code class="bg-slate-100 px-1 rounded">fb.group()</code> com os valores padrão corretos — isso garante que o form funcione tanto para criação quanto para edição sem lógica extra.</p>
+      </div>
+      <div class="flex gap-3">
+        <span class="text-green-600 font-bold shrink-0">✓</span>
+        <p>Use <code class="bg-slate-100 px-1 rounded">patchValue()</code> (não <code class="bg-slate-100 px-1 rounded">setValue()</code>) para carregar dados — <code class="bg-slate-100 px-1 rounded">patchValue</code> ignora campos ausentes na resposta da API sem lançar erro.</p>
+      </div>
+      <div class="flex gap-3">
+        <span class="text-green-600 font-bold shrink-0">✓</span>
+        <p>Desabilite o botão de submit com <code class="bg-slate-100 px-1 rounded">[disabled]="form.invalid"</code> para evitar chamadas desnecessárias à API.</p>
+      </div>
+      <div class="flex gap-3">
+        <span class="text-red-500 font-bold shrink-0">✗</span>
+        <p>Não use <code class="bg-slate-100 px-1 rounded">UntypedFormGroup</code> (gerado pelo schematic) em código novo — prefira <code class="bg-slate-100 px-1 rounded">FormGroup</code> tipado para ter autocomplete e checagem de tipos.</p>
+      </div>
+      <div class="flex gap-3">
+        <span class="text-blue-500 font-bold shrink-0">→</span>
+        <p><strong>Para seniors:</strong> para formulários com muitas seções, quebre em sub-groups com <code class="bg-slate-100 px-1 rounded">fb.group(&#123; endereco: fb.group(&#123;...&#125;) &#125;)</code> — mantém os dados aninhados e facilita validação por seção.</p>
+      </div>
     </div>
   </app-doc-section>
 </div>

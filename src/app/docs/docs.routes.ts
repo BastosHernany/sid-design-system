@@ -4,7 +4,6 @@ import { DocsLayoutComponent } from './layouts/docs-layout.component';
 //Rotas de Desenvolvedores
 import { ButtonPrimaryDocComponent } from './developers/button-primary/button-primary-doc.component';
 import { ButtonSecondaryDocComponent } from './developers/button-secondary/button-secondary-doc.component';
-import { ButtonGroupDocComponent } from './developers/button-group/button-group-doc.component';
 import { BreadcrumbDocComponent } from './developers/breadcrumb/breadcrumb-doc.component';
 import { ToastDocComponent } from './developers/toast/toast-doc.component';
 import { StatusBadgeDocComponent } from './developers/status-badge/status-badge-doc.component';
@@ -19,6 +18,9 @@ import { LayoutsDocComponent } from './developers/layouts/layouts-doc.component'
 import { SchematicsDocComponent } from './developers/schematics/schematics-doc.component';
 import { CoresDevComponent} from './developers/cores/cores.component';
 import { TipografiaComponent } from './developers/tipografia/tipografia.component';
+import { CheckboxDocComponent } from './developers/checkbox/checkbox-doc.component';
+import { ToggleDocComponent } from './developers/toggle/toggle-doc.component';
+import { RadioButtonDocComponent } from './developers/radio-button/radio-button-doc.component';
 
 //Rotas de Designers
 import { ColorsDocComponent } from './designers/colors/colors-doc.component';
@@ -33,7 +35,6 @@ export const DOCS_DEV_ROUTES: Routes = [
       { path: '', redirectTo: 'button-primary', pathMatch: 'full' },
       { path: 'button-primary', component: ButtonPrimaryDocComponent },
       { path: 'button-secondary', component: ButtonSecondaryDocComponent },
-      { path: 'button-group', component: ButtonGroupDocComponent },
       { path: 'breadcrumb', component: BreadcrumbDocComponent },
       { path: 'toast', component: ToastDocComponent },
       { path: 'status-badge', component: StatusBadgeDocComponent },
@@ -48,6 +49,9 @@ export const DOCS_DEV_ROUTES: Routes = [
       { path: 'instalacao', component: SchematicsDocComponent },
       { path: 'cores', component: CoresDevComponent },
       { path: 'tipografia', component: TipografiaComponent },
+      { path: 'checkbox', component: CheckboxDocComponent },
+      { path: 'toggle', component: ToggleDocComponent },
+      { path: 'radio-button', component: RadioButtonDocComponent },
     ],
   },
 ];
